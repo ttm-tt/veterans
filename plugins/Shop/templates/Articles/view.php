@@ -34,6 +34,15 @@
 			<?php echo $article['price'] . '&nbsp;' . $shopSettings['currency'] ?>
 			&nbsp;
 		</dd>
+		<?php /* margin-top: 0 cancels the "dl dd { margin-top: -2rem }" pull-up for <dd>s without their own <dt> */ ?>
+		<dd style="margin-top: 0; margin-left: 0;">
+			<dl style="width: 100%;">
+			<?php foreach ($article['article_prices'] as $price) { ?>
+				<dt class="detail"><?= h($price['start'] ?? '') ?>&nbsp;</dt>
+				<dd style="text-align: left;"><span class="price"><?= h($price['price']) ?></span>&nbsp;<span class="description"><?= h($price['description'] ?? '') ?></span></dd>
+			<?php } ?>
+			</dl>
+		</dd>
 		<dt<?php if ($i % 2 == 0) echo $class;?>><?php echo __('Tax'); ?></dt>
 		<dd<?php if ($i++ % 2 == 0) echo $class;?>>
 			<?php echo $article['tax'] . '&nbsp;%' ?>

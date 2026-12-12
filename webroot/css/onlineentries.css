@@ -46,6 +46,12 @@ dl dd {
 	margin-bottom: 0.3rem;
 }
 
+/* Read-only input that looks like a normal one (Foundation greys out [readonly]) */
+input[readonly].readonly-plain {
+	background-color: #fff;
+	cursor: default;
+}
+
 div[style="display:table-cell"] {
 	padding: 6px;
 	vertical-align: middle;

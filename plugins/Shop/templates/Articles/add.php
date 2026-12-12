@@ -93,8 +93,9 @@ function addVariant() {
 		<div class="tabs-panel" id="article-cost">
 			<div>
 				<?php
-					echo $this->Form->control('price', array('after' => '&nbsp;' . $shopSettings['currency']));
+					// No current price yet: it is calculated from article_prices
 					echo $this->Form->control('tax', array('after' => '&nbsp;' . '%'));
+					echo $this->element('Shop.article_prices', ['article' => $article]);
 				?>
 			</div>
 		</div>

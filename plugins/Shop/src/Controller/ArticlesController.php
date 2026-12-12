@@ -13,6 +13,7 @@ class ArticlesController extends ShopAppController {
 		parent::initialize();
 		
 		$this->loadModel('Shop.Articles');
+		$this->loadModel('Shop.ArticlePrices');
 	}
 
 	function beforeFilter(EventInterface $event) {
@@ -34,6 +35,7 @@ class ArticlesController extends ShopAppController {
 		$tid = $this->request->getSession()->read('Tournaments.id');
 		
 		$this->paginate = array(
+			'finder' => 'withPrice',
 			'conditions' => array('Articles.tournament_id' => $tid),
 			'order' => array('Articles.sort_order' => 'ASC')
 		);
@@ -145,7 +147,10 @@ class ArticlesController extends ShopAppController {
 		$this->Articles->setLocale('en');
 		$article = $this->Articles->find('translations', [
 				'conditions' => ['Articles.id' => $id], 
-				'contain' => ['ArticleVariants']
+				'contain' => [
+					'ArticleVariants', 
+					'ArticlePrices'
+				]
 		])->first();
 		
 		$this->loadModel('Shop.OrderArticles');
@@ -185,6 +190,49 @@ class ArticlesController extends ShopAppController {
 		$this->set('article', $article);
 	}
 
+	/**
+	 * Cleans up the submitted article_prices rows (used by add and edit):
+	 * - empty strings in nullable string / text columns become NULL
+	 * - rows with neither price nor start are dropped
+	 * - at least one row remains (e.g. free articles): the first submitted
+	 *   row (with its id, if any) is kept with price 0
+	 */
+	protected function _prepareArticlePrices(array $data) : array {
+		$schema = $this->ArticlePrices->getSchema();
+		$columns = $schema->columns();
+		$submittedPrices = $data['article_prices'] ?? [];
+
+		foreach ($submittedPrices as $k => $price) {
+			foreach ($columns as $c) {
+				if (!array_key_exists($c, $price) || !is_string($price[$c]))
+					continue;
+
+				$type = $schema->getColumnType($c);
+				if (($type === 'string') || ($type === 'text')) {
+					$price[$c] = trim($price[$c]);
+					if ($price[$c] === '' && $schema->isNullable($c))
+						$price[$c] = null;
+				}
+			}
+			$submittedPrices[$k] = $price;
+		}
+
+		$data['article_prices'] =
+				array_filter($submittedPrices, function($price) {
+					$hasPrice = isset($price['price']) && trim((string)$price['price']) !== '';
+					$hasStart = isset($price['start']) && trim((string)$price['start']) !== '';
+					return $hasPrice || $hasStart;
+				});
+
+		if (empty($data['article_prices'])) {
+			$first = reset($submittedPrices) ?: [];
+			$first['price'] = 0;
+			$data['article_prices'] = [$first];
+		}
+
+		return $data;
+	}
+
 	function add() {
 		if ($this->request->getData('cancel')!== null)
 			return $this->redirect(['action' => 'index']);
@@ -220,6 +268,8 @@ class ArticlesController extends ShopAppController {
 			}
 
 			reset($data['article_variants']);
+
+			$data = $this->_prepareArticlePrices($data);
 					
 			// Remove or save photo into record
 			if ($data['photo_remove']) {
@@ -261,7 +311,10 @@ class ArticlesController extends ShopAppController {
 		}
 
 		$article = $this->Articles->find('translations', [
-			'contain' => ['ArticleVariants'],
+			'contain' => [
+				'ArticleVariants',
+				'ArticlePrices'
+			],
 			'conditions' => [
 				'Articles.id' => $id
 			]
@@ -280,6 +333,8 @@ class ArticlesController extends ShopAppController {
 				}
 			}
 			
+			$data = $this->_prepareArticlePrices($data);
+									
 			// Remove or save photo into record
 			if ($data['photo_remove']) {
 				$data['article_image'] = null;

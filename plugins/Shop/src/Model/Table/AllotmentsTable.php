@@ -32,7 +32,7 @@ class AllotmentsTable extends ShopAppModelTable {
 	
 	
 	// Application Rules
-	public function buildRulers(RulesChecker $rules) {
+	public function buildRules(RulesChecker $rules) : RulesChecker {
 		// Allotment must be unique
 		$rules->add($rules->isUnique(['article_id', 'user_id']));
 		
