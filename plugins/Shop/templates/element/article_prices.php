@@ -6,17 +6,17 @@
  * @var \Shop\Model\Entity\Article $article
  */
 
-// When start or price in the last (empty) row gets a value, append a new
-// empty row, so several prices can be entered without saving in between.
+// When start in the last (empty) row gets a value, append a new empty row,
+// so several prices can be entered without saving in between.
+// (Rows after the first one without start are ignored by the controller.)
 $this->Html->scriptStart(['block' => true]);
 ?>
 $(function() {
 	$('#article-prices-table tbody').on('change input', 'tr:last-child input', function() {
 		var $row = $(this).closest('tr');
 
-		// Same criterion as in the controller: start or price filled
 		var filled = $row.find('input').filter(function() {
-			return /\[(start|price)\]$/.test(this.name) && this.value !== '';
+			return /\[start\]$/.test(this.name) && this.value !== '';
 		}).length > 0;
 
 		if (!filled)

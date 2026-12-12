@@ -29,8 +29,12 @@ class ArticlePricesTable extends ShopAppModelTable {
 	
 	// Application Rules
 	public function buildRules(RulesChecker $rules) : RulesChecker {
-		// Allotment must be unique
-		$rules->add($rules->isUnique(['article_id', 'start']));
+		// Only one price per start date (and only one without start).
+		// Report at "start" so the error shows in the price table row.
+		$rules->add($rules->isUnique(['article_id', 'start']), 'uniqueStart', [
+			'errorField' => 'start',
+			'message' => __('There is already a price with this start date')
+		]);
 		
 		return $rules;
 	}

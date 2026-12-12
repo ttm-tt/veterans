@@ -193,9 +193,10 @@ class ArticlesController extends ShopAppController {
 	/**
 	 * Cleans up the submitted article_prices rows (used by add and edit):
 	 * - empty strings in nullable string / text columns become NULL
-	 * - rows with neither price nor start are dropped
-	 * - at least one row remains (e.g. free articles): the first submitted
-	 *   row (with its id, if any) is kept with price 0
+	 * - the first row is always kept, even without start (= valid from the
+	 *   beginning); an empty price there becomes 0 (e.g. free articles)
+	 * - all following rows without start are dropped, so there is at most
+	 *   one price without start (see isUnique rule in ArticlePricesTable)
 	 */
 	protected function _prepareArticlePrices(array $data) : array {
 		$schema = $this->ArticlePrices->getSchema();
@@ -217,18 +218,27 @@ class ArticlesController extends ShopAppController {
 			$submittedPrices[$k] = $price;
 		}
 
-		$data['article_prices'] =
-				array_filter($submittedPrices, function($price) {
-					$hasPrice = isset($price['price']) && trim((string)$price['price']) !== '';
-					$hasStart = isset($price['start']) && trim((string)$price['start']) !== '';
-					return $hasPrice || $hasStart;
-				});
+		$data['article_prices'] = [];
+		$isFirst = true;
 
-		if (empty($data['article_prices'])) {
-			$first = reset($submittedPrices) ?: [];
-			$first['price'] = 0;
-			$data['article_prices'] = [$first];
+		foreach ($submittedPrices as $price) {
+			$hasStart = isset($price['start']) && trim((string)$price['start']) !== '';
+
+			if ($isFirst) {
+				$isFirst = false;
+
+				if (!isset($price['price']) || trim((string)$price['price']) === '')
+					$price['price'] = 0;
+			} else if (!$hasStart) {
+				continue;
+			}
+
+			$data['article_prices'][] = $price;
 		}
+
+		// No rows submitted at all: create a free price valid from the beginning
+		if (empty($data['article_prices']))
+			$data['article_prices'] = [['price' => 0]];
 
 		return $data;
 	}
