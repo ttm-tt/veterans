@@ -70,6 +70,9 @@ class CartComponent extends Component {
 		$this->getController()->loadModel('Shop.ArticleVariants');
 
 		$article = $this->getController()->Articles->find('all', array(
+			'contain' => array(
+				'ArticlePrices'
+			),
 			'conditions' => array(
 				'tournament_id' => $this->getController()->getRequest()->getSession()->read('Tournaments.id'),
 				'name' => $person['type'] ?? ''  // XXX How can this be null?

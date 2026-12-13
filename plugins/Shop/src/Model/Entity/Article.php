@@ -25,6 +25,12 @@ class Article extends Entity
     ];	
 
 	/**
+	 * Virtual fields included in toArray() / JSON.
+	 * "price" is calculated by _getPrice() from shop_article_prices.
+	 */
+	protected $_virtual = ['price'];
+
+	/**
 	 * Virtual field "price": the price valid today.
 	 *
 	 * If the price was already loaded from the database (e.g. via
