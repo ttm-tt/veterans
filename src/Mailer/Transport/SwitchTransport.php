@@ -26,14 +26,14 @@ class SwitchTransport extends AbstractTransport {
 		
 		foreach (array_keys($this->_config['transports']) as $transport) {
 			$ct = time();
-			file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
-					print_r('Checking ' . count($addressees) . "addresses", true));
+			// file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
+			// 		print_r('Checking ' . count($addressees) . "addresses", true));
 			$tmp = array_filter($addressees, function($address) use($transport) {
 				foreach(($this->_config['transports'][$transport]['filterAddress'] ?? array()) as $fa) {
 					$ct = time();
 					$b = strpos(strtolower($address), strtolower($fa));
-					file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
-						print_r('Checking ' . $address . ' against ' . $fa .  ' is ' . ($b !== false ? 'true' : 'false'), true));
+					// file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
+					// 	print_r('Checking ' . $address . ' against ' . $fa .  ' is ' . ($b !== false ? 'true' : 'false'), true));
 					
 					return  $b !== false;
 				}
@@ -41,8 +41,8 @@ class SwitchTransport extends AbstractTransport {
 			
 			if (count($tmp)) {
 				$ret = $this->_transports[$transport]->send($message);
-				file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
-						print_r(['addresses' => $tmp, 'ret' => $ret], true));
+				// file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
+				// 		print_r(['addresses' => $tmp, 'ret' => $ret], true));
 				return $ret;
 			}
 		}
