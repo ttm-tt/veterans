@@ -14,6 +14,7 @@ use Cake\Event\EventInterface;
 use Cake\Utility\Hash;
 use Cake\Utility\Text;
 use Cake\I18n\FrozenDate;
+use Cake\I18n\FrozenTime;
 use Cake\I18n\I18n;
 
 use Cake\ORM\Query\SelectQuery;
@@ -1937,6 +1938,12 @@ class ShopsController extends ShopAppController {
 			
 			$this->_setVarsForOrder($id);	
 			$this->_sendConfirmationMail($id);
+			
+			// Remember when the last reminder was sent
+			// (Shop.Orders is loaded by _sendConfirmationMail)
+			$order = $this->Orders->get($id);
+			$order->reminded = FrozenTime::now();
+			$this->Orders->save($order);
 		}
 		
 		$this->MultipleFlash->setFlash(__('{0} reminders sent', count($ids)), 'info');

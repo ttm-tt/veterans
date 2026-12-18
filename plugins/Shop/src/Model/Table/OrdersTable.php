@@ -49,6 +49,15 @@ class OrdersTable extends ShopAppModelTable {
 			$this->oldData = null;
 		else 
 			$this->oldData = $this->get($entity->id)->toArray();
+		
+		// Reset the reminder timestamp when the order status changes,
+		// unless 'reminded' is explicitly set in the same save
+		if (!empty($this->oldData)
+				&& $entity->has('order_status_id')
+				&& !$entity->isDirty('reminded')
+				&& $this->oldData['order_status_id'] != $entity->get('order_status_id')) {
+			$entity->set('reminded', null);
+		}
 	}
 
 	// Save history

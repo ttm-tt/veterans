@@ -133,6 +133,7 @@
 		<th data-col="amount"><?php echo $this->Paginator->sort('Orders.total', __('Amount'));?></th>
 		<th data-col="created"><?php echo $this->Paginator->sort('Orders.created', __('Order date'));?></th>
 		<th data-col="accepted"><?php echo $this->Paginator->sort('Orders.accepted', __('Accepted'));?></th>
+		<th data-col="reminded" data-col-hidden><?php echo $this->Paginator->sort('Orders.reminded', __('Reminded'));?></th>
 		<th data-col="paid"><?php echo $this->Paginator->sort('Orders.invoice_paid', __('Payment date'));?></th>
 		<?php if (!isset($method))
 			echo '<th data-col="method">' . $this->Paginator->sort('Orders.payment_method', __('method')) . '</th>';
@@ -190,6 +191,7 @@
 			</td>
 			<td data-col="created"><?php echo $order['created'];?></td>
 			<td data-col="accepted"><?php echo $order['accepted'];?></td>
+			<td data-col="reminded"><?= empty($order['reminded']) ? 0 : 1 ?></td>
 			<td data-col="paid"><?php echo $order['invoice_paid'];?></td>
 			<?php if (!isset($method))
 				echo '<td data-col="method">' . $order['payment_method'] . '</td>';

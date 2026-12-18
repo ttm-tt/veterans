@@ -58,6 +58,7 @@ use Cake\Utility\Hash;
 			}
 		?>
 	</h3>
+	<p><?= __('Reminded:') . '&nbsp;' . $order['reminded'] ?></p>
 	<h3><?php echo __('Items');?></h3>
 	<?php echo $this->element('shop_order', array('storno' => 0));?>	
 	<br>

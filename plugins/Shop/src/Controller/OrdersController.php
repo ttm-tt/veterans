@@ -220,6 +220,7 @@ class OrdersController extends ShopAppController {
 				'Orders.total',
 				'Orders.created',
 				'Orders.accepted',
+				'Orders.reminded',
 				'Orders.invoice_paid',
 				'Orders.invoice_cancelled',
 				'Orders.refund'

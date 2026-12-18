@@ -23,5 +23,10 @@ class Order extends Entity
 	protected function _getOutstanding() {
 		return $this->total - $this->discount + $this->cancellation_fee - $this->cancellation_discount - $this->paid;
 	}	
+	
+	// True if a reminder was sent (and the status has not changed since)
+	protected function _getIsReminded() {
+		return $this->reminded !== null;
+	}
 }
 ?>
