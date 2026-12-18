@@ -114,22 +114,31 @@
 		echo '</fieldset></div>' . "\n";
 	?>
 	
-	<table>
+	<?php
+		// Column chooser via right click on the header row (purely client side, see webroot/js/column-chooser.js)
+		// Columns with data-col can be shown/hidden, data-col-hidden = hidden by default
+		$this->Html->script('column-chooser', ['block' => true]);
+	?>
+	<table id="orders-table" 
+		   data-column-chooser="shop.orders" 
+		   data-label-all="<?= h(__('Show all')) ?>" 
+		   data-label-reset="<?= h(__('Reset')) ?>" 
+		   data-label-hint="<?= h(__('Right click to choose columns')) ?>">
 	<tr>
-		<th><?php echo $this->Paginator->sort('Orders.invoice', __('Invoice'));?></th>
-		<th><?php echo $this->Paginator->sort('OrderStatus.description', __('Status'));?></th>
-		<th><?php echo $this->Paginator->sort('Orders.email', __('Email'));?></th>
-		<th><?php echo $this->Paginator->sort('InvoiceAddresses.last_name', __('Name'));?></th>
-		<th><?php echo __('Country');?></th>
-		<th><?php echo $this->Paginator->sort('Orders.total', __('Amount'));?></th>
-		<th><?php echo $this->Paginator->sort('Orders.created', __('Order date'));?></th>
-		<th><?php echo $this->Paginator->sort('Orders.accepted', __('Accepted'));?></th>
-		<th><?php echo $this->Paginator->sort('Orders.invoice_paid', __('Payment date'));?></th>
+		<th data-col="invoice"><?php echo $this->Paginator->sort('Orders.invoice', __('Invoice'));?></th>
+		<th data-col="status"><?php echo $this->Paginator->sort('OrderStatus.description', __('Status'));?></th>
+		<th data-col="email"><?php echo $this->Paginator->sort('Orders.email', __('Email'));?></th>
+		<th data-col="name"><?php echo $this->Paginator->sort('InvoiceAddresses.last_name', __('Name'));?></th>
+		<th data-col="country"><?php echo __('Country');?></th>
+		<th data-col="amount"><?php echo $this->Paginator->sort('Orders.total', __('Amount'));?></th>
+		<th data-col="created"><?php echo $this->Paginator->sort('Orders.created', __('Order date'));?></th>
+		<th data-col="accepted"><?php echo $this->Paginator->sort('Orders.accepted', __('Accepted'));?></th>
+		<th data-col="paid"><?php echo $this->Paginator->sort('Orders.invoice_paid', __('Payment date'));?></th>
 		<?php if (!isset($method))
-			echo '<th>' . $this->Paginator->sort('Orders.payment_method', __('method')) . '</th>';
+			echo '<th data-col="method">' . $this->Paginator->sort('Orders.payment_method', __('method')) . '</th>';
 		?>
-		<th><?php echo $this->Paginator->sort('Orders.invoice_cancelled', __('Cancelled'));?></th>
-		<th><?php echo $this->Paginator->sort('Orders.refund', __('Refund'));?></th>
+		<th data-col="cancelled"><?php echo $this->Paginator->sort('Orders.invoice_cancelled', __('Cancelled'));?></th>
+		<th data-col="refund"><?php echo $this->Paginator->sort('Orders.refund', __('Refund'));?></th>
 		<th class="actions" colspan="3"><?php echo __('Actions');?></th>
 	</tr>
 
@@ -145,10 +154,10 @@
 		foreach ($orders as $order) {
 	?>
 		<tr>
-			<td><?php echo $order['invoice'];?></td>
-			<td><?php echo $order['order_status']['description'];?></td>
-			<td><?php echo $order['email'];?></td>
-			<td>
+			<td data-col="invoice"><?php echo $order['invoice'];?></td>
+			<td data-col="status"><?php echo $order['order_status']['description'];?></td>
+			<td data-col="email"><?php echo $order['email'];?></td>
+			<td data-col="name">
 			<?php 
 				if (empty($order['invoice_address']['first_name']) && !empty($order['invoice_address']['last_name']))
 					echo $order['invoice_address']['last_name'];
@@ -167,26 +176,26 @@
 				}
 			?>
 			</td>
-			<td>
+			<td data-col="country">
 			<?php
 				if (!empty($order['invoice_address']['country_id']))
 					echo $countries[$order['invoice_address']['country_id']];
 			?>
 			</td>
-			<td class="currency">
+			<td data-col="amount" class="currency">
 				<?php
 					// TODO: Discount beruecksichtigen
 					echo $order['total'] . '&nbsp;' . $shopSettings['currency'];
 				?>
 			</td>
-			<td><?php echo $order['created'];?></td>
-			<td><?php echo $order['accepted'];?></td>
-			<td><?php echo $order['invoice_paid'];?></td>
+			<td data-col="created"><?php echo $order['created'];?></td>
+			<td data-col="accepted"><?php echo $order['accepted'];?></td>
+			<td data-col="paid"><?php echo $order['invoice_paid'];?></td>
 			<?php if (!isset($method))
-				echo '<td>' . $order['payment_method'] . '</td>';
+				echo '<td data-col="method">' . $order['payment_method'] . '</td>';
 			?>
-			<td><?php echo $order['invoice_cancelled'];?></td>
-			<td><?= $order['refund'] ?></td>
+			<td data-col="cancelled"><?php echo $order['invoice_cancelled'];?></td>
+			<td data-col="refund"><?= $order['refund'] ?></td>
 			<td class="actions">
 				<?php 
 					if ($allowView) {
