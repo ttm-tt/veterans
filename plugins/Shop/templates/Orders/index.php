@@ -160,7 +160,7 @@
 					foreach (($order['order_articles'] ?? []) as $article) {
 						if ($article['article_id'] == $articles['PLA']) {
 							$player = unserialize($article['detail']);
-							echo $players['last_name'] . ', ' . $players['first_name'];
+							echo $player['last_name'] . ', ' . $player['first_name'];
 							break;
 						}
 					}
