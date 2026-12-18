@@ -57,12 +57,10 @@ return [
 		// Use Sendinblue as relay
 		'sendinblue' => [
 			'className' => 'Smtp',
-			'host' => 'smtp-relay.sendinblue.com',
+			'host' => 'smtp-relay.brevo.com',
 			'port' => 587,
-			'username' => '',
-			'password' => '',
-			'client' => ''
-		],
+			'tls' => true,
+		] + require '/usr/local/etc/brevo/brevo.php',
 		// Send certain mails via sendinblue, most via default
 		'switch' => [
 			'className' => 'Switch',
