@@ -46,7 +46,9 @@
 			'.column-chooser-menu label:hover,.column-chooser-menu .column-chooser-cmd:hover{background:#e8eef8;}' +
 			'.column-chooser-menu input[type="checkbox"]{float:none;width:auto;margin:0 6px 0 0;vertical-align:middle;}' +
 			'.column-chooser-menu hr{margin:4px 0;border:0;border-top:1px solid #ccc;}' +
-			'.column-chooser-menu .column-chooser-cmd{display:block;padding:2px 12px;cursor:pointer;}';
+			'.column-chooser-menu .column-chooser-cmd{display:block;padding:2px 12px;cursor:pointer;}' +
+			// The "..." header cell opens the chooser with a normal click
+			'[data-column-chooser-button]{cursor:pointer;user-select:none;}';
 		document.head.appendChild(style);
 	}
 
@@ -92,6 +94,16 @@
 
 				ev.preventDefault();
 				this.showMenu(ev.pageX, ev.pageY);
+			});
+
+			// Left click on the "..." button cell opens the chooser as well
+			table.querySelectorAll('[data-column-chooser-button]').forEach(btn => {
+				btn.setAttribute('role', 'button');
+				btn.addEventListener('click', ev => {
+					ev.preventDefault();
+					const rect = btn.getBoundingClientRect();
+					this.showMenu(rect.left + window.scrollX, rect.bottom + window.scrollY);
+				});
 			});
 		}
 
