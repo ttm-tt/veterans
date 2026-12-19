@@ -210,7 +210,7 @@ function updateTable(items) {
 				<?php } ?>
 			</div>
 		</div>
-		<table id="articles" class="ttm-table">
+		<table id="articles" class="responsive-table">
 		<thead>
 			<tr>
 				<th><?php echo __d('user', 'Article');?></th>
@@ -276,7 +276,7 @@ function updateTable(items) {
 	<br>
 	<div id="cart">
 		<h3><?php echo __d('user', 'Shopping Cart');?></h3>
-		<table id="items" class="ttm-table vertical-align-middle">
+		<table id="items" class="responsive-table vertical-align-middle">
 		<thead>
 			<tr>
 				<th><?php echo __d('user', 'Article');?></th>

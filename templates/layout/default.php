@@ -28,17 +28,16 @@ use Cake\Routing\Router;
 		echo $this->Html->css('foundation-reset');
 		echo $this->Html->css('cake.generic');
 		echo $this->Html->css('onlineentries');
-		echo $this->Html->css('ttmtable');
+		echo $this->Html->css('responsive-table');
 
 		echo $this->Html->script('jquery');
 		echo $this->Html->script('foundation');
-		echo $this->Html->script('ttmtable');
+		echo $this->Html->script('responsive-table');
+		echo $this->Html->script('column-chooser');
 	?>
 	
 	<script type="text/javascript">
 		$(document).ready(function() {
-			TTMTable.init($('table.ttm-table'));
-			
 			$(document).foundation();
 			$('select[required="required"]').parent('div.input').addClass('required');
 			$('input[required="required"]').parent('div.input').addClass('required');

@@ -152,7 +152,12 @@
 			echo '</fieldset></div>' . "\n";
 		}
 	?>
-	<table class="ttm-table">
+	<?php // Column chooser: columns with data-col can be shown/hidden (see webroot/js/column-chooser.js) ?>
+	<table id="registrations-table" class="responsive-table"
+		   data-column-chooser="registrations"
+		   data-label-all="<?= h(__d('user', 'Show all')) ?>"
+		   data-label-reset="<?= h(__d('user', 'Reset')) ?>"
+		   data-label-hint="<?= h(__d('user', 'Right click to choose columns')) ?>">
 	<?php
 		$wantAssociation = 
 			$hasRootPrivileges || $isPartnerWanted ||
@@ -213,22 +218,24 @@
 		;
 	?>
 	<thead><tr>
+			<?php // Left click opens the column chooser; class responsive-table-hide hides it in the small (list) view ?>
+			<th class="responsive-table-hide" data-column-chooser-button>&hellip;</th>
 			<th><?php echo $this->Paginator->sort('People.display_name', __d('user', 'Name'));?></th>
 			<?php
 				if ($wantSex)
-					echo '<th class="ttm-table-col">' . $this->Paginator->sort('People.sex', __d('user', 'Sex')) . '</th>';
+					echo '<th data-col="sex">' . $this->Paginator->sort('People.sex', __d('user', 'Sex')) . '</th>';
 			?>
 			<?php // To save space only root (who can view multiple assoc.) or in "partner wanted" view show association ?>
 			<?php 
 				if ($wantAssociation)
-					echo '<th class="ttm-table-col">' . $this->Paginator->sort('Nations.name', __d('user', 'Association')) . '</th>';
+					echo '<th data-col="association">' . $this->Paginator->sort('Nations.name', __d('user', 'Association')) . '</th>';
 			?>
 			<?php // In "partner wanted" view all entries are players, so to save space don't show the type ?>
 			<?php if (!$isPartnerWanted) { ?>
 				<?php if ($isParticipant) { ?>
-					<th class="ttm-table-col"><?php echo __d('user', 'Player');?></th>
+					<th data-col="type"><?php echo __d('user', 'Player');?></th>
 				<?php } else { ?>
-					<th  class="ttm-table-col"><?php echo $this->Paginator->sort('Types.name', __d('user', 'Type'));?></th>
+					<th data-col="type"><?php echo $this->Paginator->sort('Types.name', __d('user', 'Type'));?></th>
 				<?php } ?>
 			<?php } ?>
 			<?php // Only players show start number and competition ?>
@@ -236,29 +243,29 @@
 				<?php // Only as root or in veterans we can see the WR ID ?>
 				<?php $wrid = __d('user', 'Reg. ID'); ?>
 				<?php if (!$isPartnerWanted) { ?>
-					<th class="ttm-table-col"><?php echo $this->Paginator->sort('People.extern_id', $wrid);?></th>
+					<th data-col="extern_id"><?php echo $this->Paginator->sort('People.extern_id', $wrid);?></th>
 				<?php } ?>
 				<?php if ($current_user['group_id'] != GroupsTable::getParticipantId()) { ?>
-					<th class="ttm-table-col"><?php echo $this->Paginator->sort('Participants.start_no', __d('user', 'Start No.'));?></th>
+					<th data-col="start_no"><?php echo $this->Paginator->sort('Participants.start_no', __d('user', 'Start No.'));?></th>
 				<?php } ?>
 				<?php // In "partner wanted" view we don't need to show the singles competition ?>
 				<?php if (!$isPartnerWanted && $count['S'] > 0) { ?>
-					<th class="ttm-table-col"><?php echo __d('user', 'Single');?></th>
+					<th data-col="single"><?php echo __d('user', 'Single');?></th>
 				<?php } ?>
 				<?php if ($count['D'] > 0) { ?>
-					<th class="ttm-table-col"><?php echo __d('user', 'Double');?></th>
-					<th class="ttm-table-col"><?php echo __d('user', 'Double Partner');?></th>
+					<th data-col="double"><?php echo __d('user', 'Double');?></th>
+					<th data-col="double_partner"><?php echo __d('user', 'Double Partner');?></th>
 				<?php } ?>
 				<?php if ($count['X'] > 0) { ?>
-					<th class="ttm-table-col"><?php echo __d('user', 'Mixed');?></th>
-					<th class="ttm-table-col"><?php echo __d('user', 'Mixed Partner');?></th>
+					<th data-col="mixed"><?php echo __d('user', 'Mixed');?></th>
+					<th data-col="mixed_partner"><?php echo __d('user', 'Mixed Partner');?></th>
 				<?php } ?>
 				<?php // In "partner wanted" view we don't need to show the teams competition ?>
 				<?php if (!$isPartnerWanted && $count['T'] > 0) { ?>
-					<th class="ttm-table-col"><?php echo __d('user', 'Team');?></th>
+					<th data-col="team"><?php echo __d('user', 'Team');?></th>
 				<?php } ?>
 			<?php } ?>
-			<th class="ttm-table-col"><?php echo $this->Paginator->sort('Registrations.modified', __d('user', 'Updated'));?></th>
+			<th data-col="modified"><?php echo $this->Paginator->sort('Registrations.modified', __d('user', 'Updated'));?></th>
 			<th class="actions" colspan="4"><?php echo __d('user', 'Actions');?></th>
 	</tr></thead>
 	<tbody>
@@ -330,6 +337,7 @@
 			$mixedPartnerClass = ' class="partnerwanted"';
 	?>
 	<tr<?php echo $class;?>>
+		<td class="responsive-table-hide"></td>
 		<td <?php echo $cancelled;?>>
 			<?php 
 				// Only root or the user responsible for this association may view the person details
@@ -348,21 +356,21 @@
 		</td>
 		<?php
 			if ($wantSex)
-				echo '<td ' . $cancelled . '>' . $registration['person']['sex'] . '</td>';
+				echo '<td data-col="sex" ' . $cancelled . '>' . $registration['person']['sex'] . '</td>';
 		?>
 		<?php
 			// Only root or organizer or in "partner wanted" view the association is shown
 			if ($wantAssociation) {
 				if (isset($registration['person']['nation_id']))
-					echo '<td ' . $cancelled . '>' . $allNations[$registration['person']['nation_id']] . '</td>';
+					echo '<td data-col="association" ' . $cancelled . '>' . $allNations[$registration['person']['nation_id']] . '</td>';
 				else
-					echo '<td></td>';
+					echo '<td data-col="association"></td>';
 			}
 
 			// Only show function if not in "partner wanted" view 
 			// Also hide columns if there is no such competition type, e.g. mixed in EC 
 			if (!$isPartnerWanted) { 
-				echo '<td ' .$cancelled . '>';
+				echo '<td data-col="type" ' .$cancelled . '>';
 				if ($current_user['group_id'] == GroupsTable::getParticipantId())
 					echo ($registration['type_id'] == TypesTable::getPlayerId() ? __d('user', 'Yes') : __d('user', 'No'));
 				else
@@ -376,21 +384,21 @@
 			<?php
 				if (!$isPartnerWanted) {
 					if (!empty($registration['person']))
-						echo '<td ' . $cancelled . '>' . $registration['person']['extern_id'] . '</td>';
+						echo '<td data-col="extern_id" ' . $cancelled . '>' . $registration['person']['extern_id'] . '</td>';
 					else
-						echo '<td/>';
+						echo '<td data-col="extern_id"></td>';
 				}
 
 				if ($current_user['group_id'] != GroupsTable::getParticipantId()) {
 					if (!empty($registration['participant']['start_no']))
-						echo '<td ' . $cancelled . '>' . $registration['participant']['start_no'] . '</td>';
+						echo '<td data-col="start_no" ' . $cancelled . '>' . $registration['participant']['start_no'] . '</td>';
 					else
-						echo '<td/>';
+						echo '<td data-col="start_no"></td>';
 				}
 			?>
 			<?php // Only shown if not in "partner wanted" view ?>
 			<?php if (!$isPartnerWanted && $count['S'] > 0) { ?>
-				<td <?php echo $singleClass;?>>
+				<td data-col="single" <?php echo $singleClass;?>>
 					<?php 
 						if (!empty($participant['single_id']))
 							echo $competitions[$participant['single_id']];
@@ -398,13 +406,13 @@
 				</td>
 			<?php } ?>
 			<?php if ($count['D'] > 0) { ?>
-				<td <?php echo $doubleClass;?>>
+				<td data-col="double" <?php echo $doubleClass;?>>
 					<?php 
 						if (!empty($participant['double_id']))
 							echo $competitions[$participant['double_id']];
 					?>
 				</td>
-				<td <?php echo $doublePartnerClass;?>>
+				<td data-col="double_partner" <?php echo $doublePartnerClass;?>>
 					<?php 
 						if (!empty($participant['double_id'])) {
 							if (empty($participant['double_partner_id'])) {
@@ -424,13 +432,13 @@
 				</td>
 			<?php } ?>
 			<?php if ($count['X'] > 0) { ?>
-				<td <?php echo $mixedClass;?>>
+				<td data-col="mixed" <?php echo $mixedClass;?>>
 					<?php 
 						if (!empty($participant['mixed_id']))
 							echo $competitions[$participant['mixed_id']];
 					?>
 				</td>
-				<td <?php echo $mixedPartnerClass;?>>
+				<td data-col="mixed_partner" <?php echo $mixedPartnerClass;?>>
 					<?php 
 						if (!empty($participant['mixed_id'])) {
 							if (empty($participant['mixed_partner_id'])) {
@@ -450,7 +458,7 @@
 				</td>
 			<?php } ?>
 			<?php if (!$isPartnerWanted && $count['T'] > 0) { ?>
-				<td <?php echo $teamClass;?>>
+				<td data-col="team" <?php echo $teamClass;?>>
 					<?php 
 						if (!empty($participant['team_id']))
 							echo $competitions[$participant['team_id']];
@@ -459,7 +467,7 @@
 			<?php } ?>
 		<?php } ?>
 
-		<td><?php echo $registration['modified']; ?>&nbsp;</td>
+		<td data-col="modified"><?php echo $registration['modified']; ?>&nbsp;</td>
 		<td class="actions">
 		<?php // View and changes are allowed for owners or admins only ?>
 		<?php 

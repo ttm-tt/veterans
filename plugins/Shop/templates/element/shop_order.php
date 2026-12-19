@@ -21,7 +21,7 @@
 		echo '<br>';
 	}
 ?>
-<table class="ttm-table">
+<table class="responsive-table">
 	<thead>
 		<tr>
 			<th <?php echo $isStorno ? '' : 'class="pos"';?>><?php echo $isStorno ? __d('user', 'Date') : __d('user', 'Pos');?></th>

@@ -664,7 +664,7 @@ th.conceal, td.conceal {
 	div.paging .limit {
 		display: none;
 	}	
-	/* copy dl dt, dl dd from ttmtable.css */
+	/* copy dl dt, dl dd from responsive-table.css */
 	dl {
 		width: 100%;
 	}
@@ -714,8 +714,8 @@ th.conceal, td.conceal {
 		display: none;
 	}
 	
-	table.ttm-table thead th.actions,
-	table.ttm-table tbody td.actions {
+	table.responsive-table thead th.actions,
+	table.responsive-table tbody td.actions {
 		display: none;
 	}
 	
@@ -764,8 +764,8 @@ th.conceal, td.conceal {
 
 /* Large and up */
 @media screen and (min-width: 64em) {
-	table.ttm-table thead th.actions-small,
-	table.ttm-table tbody td.actions-small {
+	table.responsive-table thead th.actions-small,
+	table.responsive-table tbody td.actions-small {
 		display: none;
 	}	
 }

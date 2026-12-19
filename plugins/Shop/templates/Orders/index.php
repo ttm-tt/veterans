@@ -115,9 +115,8 @@
 	?>
 	
 	<?php
-		// Column chooser via right click on the header row (purely client side, see webroot/js/column-chooser.js)
-		// Columns with data-col can be shown/hidden, data-col-hidden = hidden by default
-		$this->Html->script('column-chooser', ['block' => true]);
+		// Column chooser via right click on the header row (purely client side, see webroot/js/column-chooser.js,
+		// loaded in the layout). Columns with data-col can be shown/hidden, data-col-hidden = hidden by default
 	?>
 	<table id="orders-table" 
 		   data-column-chooser="shop.orders" 
@@ -125,6 +124,7 @@
 		   data-label-reset="<?= h(__('Reset')) ?>" 
 		   data-label-hint="<?= h(__('Right click to choose columns')) ?>">
 	<tr>
+		<th data-column-chooser-button>...</th>
 		<th data-col="invoice"><?php echo $this->Paginator->sort('Orders.invoice', __('Invoice'));?></th>
 		<th data-col="status"><?php echo $this->Paginator->sort('OrderStatus.description', __('Status'));?></th>
 		<th data-col="email"><?php echo $this->Paginator->sort('Orders.email', __('Email'));?></th>
@@ -155,6 +155,7 @@
 		foreach ($orders as $order) {
 	?>
 		<tr>
+			<td></td>
 			<td data-col="invoice"><?php echo $order['invoice'];?></td>
 			<td data-col="status"><?php echo $order['order_status']['description'];?></td>
 			<td data-col="email"><?php echo $order['email'];?></td>

@@ -59,7 +59,7 @@
 	if (count($players) > 0) {
 ?>
 	<h3><?php echo __d('user', 'Players');?></h3>
-	<table class="ttm-table">
+	<table class="responsive-table">
 		<thead>
 			<tr>
 				<th><?php echo __d('user', 'Pos');?></th>

@@ -1,0 +1,117 @@
+/*
+ * Responsive tables (replaces ttmtable.css), used together with webroot/js/responsive-table.js
+ *
+ * <table class="responsive-table"> is shown as a list of blocks on small screens.
+ * Each cell is labelled with its column header (data-label, set by responsive-table.js),
+ * the first visible cell of a row is the caption (responsive-table-caption).
+ * Cells with class responsive-table-hide are hidden in the list view.
+ */
+
+table.responsive-table td.actions-small button {
+	cursor: pointer;
+}
+
+/* Popup with the row actions (opened by the hamburger button in td.actions-small) */
+div.responsive-table-menu {
+	position: absolute;
+	z-index: 10000;
+	background: #fff;
+	border: 1px solid #999;
+	box-shadow: 2px 2px 6px rgba(0, 0, 0, .25);
+	padding: 4px 0;
+	min-width: 10rem;
+	text-align: left;
+}
+
+div.responsive-table-menu ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+div.responsive-table-menu li a {
+	display: block;
+	padding: 6px 12px;
+	white-space: nowrap;
+}
+
+div.responsive-table-menu li a:hover {
+	background: #e8eef8;
+}
+
+/* Small and down */
+@media screen and (max-width: 39.9375em) {
+	table.responsive-table, table.responsive-table thead, table.responsive-table tbody, table.responsive-table tfoot,
+	table.responsive-table tr, table.responsive-table th, table.responsive-table td {
+		display: block;
+	}
+	
+	table.responsive-table th.responsive-table-hide, table.responsive-table td.responsive-table-hide {
+		display: none;
+	}
+	
+	/* Hide table headers (but not display: none;, for accessibility) */
+	table.responsive-table thead tr {
+		position: absolute;
+		top: -9999px;
+		left: -9999px;
+	}
+
+	table.responsive-table tr {
+		margin: 0 0 1rem 0;
+	}
+	  
+	table.responsive-table td {
+		/* Behave  like a "row" */
+		border: none;
+		border-bottom: 1px solid #eee;
+		position: relative;
+		padding: 6px 6px 6px 50%;
+		text-align: left;
+		width: 100%;
+		min-height: 1.5rem;
+	}
+	
+	/* When table is shown as list hide suppressed columns */
+	table.responsive-table td.invisible {
+		display: none;
+	}
+	
+	table.responsive-table td.conceal {
+		display: none;
+	}
+	
+	table.responsive-table td:not(.responsive-table-caption):before {
+		/* Now like a table header */
+		position: absolute;
+		/* Top/left values mimic padding */
+		top: 6px;
+		left: 6px;
+		width: 45%;
+		text-align: right;
+		padding-right: 1rem;
+		font-weight: bold;
+		display: table-cell;
+		vertical-align: text-top;
+		content: attr(data-label);
+	}
+	
+	table.responsive-table td.responsive-table-caption {
+		padding-left: 5px;
+		width: 100%;
+		background-color: #cad2d1;
+	}
+}
+
+/* X-Small only, not part of foundation */
+@media screen and (max-width: 24.9375em) {		
+	table.responsive-table td {
+		padding: 6px 6px 6px 6px;
+	}
+	
+	table.responsive-table td:not(.responsive-table-caption):before {
+		position: initial;
+		text-align: left;
+		width: 100%;
+	}	
+}
