@@ -177,14 +177,14 @@ div#footer table td {
 		}
 		if ($wantPaypal) {
 			echo '<br>';
-			echo __d('user', 'To pay with Paypal or credit card use this link:');
+			echo __d('user', 'To pay with PayPal or credit card use this link:');
 			echo '<br>';
 			echo $this->Html->link(['plugin' => 'shop', 'controller' => 'shops', 'action' => 'pay', '?' => ['ticket' => $order['ticket']], '_full' => true], null);
 			
 			// Add note if only cc is allowed
 			if (!($wantBanktransfer ?? false)) {
 				echo '<br>';
-				echo __d('user', 'Only payment with Paypal or credit card is possible!');
+				echo __d('user', 'Only payment with PayPal or credit card is possible!');
 			}
 		}
 	} else if ($reminder) {
@@ -215,16 +215,16 @@ div#footer table td {
 				echo __d('user', 'Only payment with credit card is possible!');
 			}
 		}
-		if ($wantPaaypal) {
+		if ($wantPaypal) {
 			echo '<br>';
-			echo __d('user', 'To pay with Paypal or credit card use this link:');
+			echo __d('user', 'To pay with PayPal or credit card use this link:');
 			echo '<br>';
 			echo $this->Html->link(['plugin' => 'shop', 'controller' => 'shops', 'action' => 'pay', '?' => ['ticket' => $order['ticket']], '_full' => true], null);
 			
 			// Add note if only cc is allowed
 			if (!($wantBanktransfer ?? false)) {
 				echo '<br>';
-				echo __d('user', 'Only payment with Paypal or credit card is possible!');
+				echo __d('user', 'Only payment with PayPal or credit card is possible!');
 			}
 		}
 	} else {
@@ -262,14 +262,14 @@ div#footer table td {
 			}
 			if ($wantPaypal) {
 				echo '<br>';
-				echo __d('user', 'To pay with Paypal or credit card use this link:');
+				echo __d('user', 'To pay with PayPal or credit card use this link:');
 				echo '<br>';
 				echo $this->Html->link(['plugin' => 'shop', 'controller' => 'shops', 'action' => 'pay', '?' => ['ticket' => $order['ticket']], '_full' => true], null);
 			
 				// Add note if only cc is allowed
 				if (!($wantBanktransfer ?? false)) {
 					echo '<br>';
-					echo __d('user', 'Only payment with Paypal or credit card is possible!');
+					echo __d('user', 'Only payment with PayPal or credit card is possible!');
 				}
 			}
 		} else if (!$isPaid && $order['payment_method'] === 'Invoice') {

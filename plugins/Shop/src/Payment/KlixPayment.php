@@ -241,7 +241,7 @@ class KlixPayment extends AbstractPayment {
 				'Unexpected order status', 
 				'Request' => $request,
 				'Order' => $order], true));
-			return $this->_controller->_failure($orderId, __('Unexpectred order status'));
+			return $this->_controller->_failure($orderId, __('Unexpected order status'));
 		}
 		
 	}

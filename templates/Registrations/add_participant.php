@@ -99,7 +99,7 @@ $(document).ready(function() {
 	$('form').submit(function() {
 		$('input.hint').val('');
 		
-		$('#PersonPhone').val($('#PersonPhone').val().replace('/ /g', ""));
+		$('#person-phone').val($('#person-phone').val().replace(/\s+/g, ''));
 		
 		return true;
 	});
@@ -179,7 +179,7 @@ $(document).ready(function() {
 				'options' => [
 					0 => __('Wheel chair not required'),
 					1 => __('Wheel chair completely'),
-					2 => __('Wheel char ramp')
+					2 => __('Wheel chair ramp')
 				],
 				'empty' => __('Select when a wheel chair is required')
 				));

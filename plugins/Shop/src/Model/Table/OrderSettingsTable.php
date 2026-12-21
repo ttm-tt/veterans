@@ -16,6 +16,12 @@ class OrderSettingsTable extends ShopAppModelTable {
 			'foreignKey' => 'shop_settings_id',
 			'saveStrategy' => 'replace'
 		]);
+		
+		$this->belongsTo('BankCountries', [
+			'className' => 'Shop.Countries',			
+			'foreignKey' => 'bank_country_id',
+			'propertyName' => 'bank_country'
+		]);
 	}
 }
 ?>

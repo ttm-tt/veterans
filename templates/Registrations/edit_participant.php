@@ -295,7 +295,7 @@ if (false) {
 				'options' => [
 					0 => __('Wheel chair not required'),
 					1 => __('Wheel chair completely'),
-					2 => __('Wheel char ramp')
+					2 => __('Wheel chair ramp')
 				],
 				'empty' => false // __('Select when a wheel chair is required')
 			));

@@ -1,5 +1,6 @@
 <?php
 use Cake\Core\Configure;
+use Shop\Model\Table\OrderAddressesTable;
 ?>
 
 <?php
@@ -18,20 +19,32 @@ $(document).ready(function() {
 		onlyCountries: [<?php echo '"' . implode('", "', array_values($countryCodes)) . '"';?>]
 	} );
 	
-	$('#phone').intlTelInput("setNumber", $('#InvoiceAddressPhone').val());
+	$('#phone').intlTelInput("setNumber", $('#invoice-address-phone').val());
 	
 	$('#phone').blur(function() {
 		var number = $('#phone').intlTelInput("getNumber");
-		$('#InvoiceAddressPhone').val(number);
+		$('#invoice-address-phone').val(number);
 	});
 	
-	$('#InvoiceAddressCountryId').change(function() {
-		var id = $('#InvoiceAddressCountryId').val();
+	$('#invoice-address-country-id').change(function() {
+		var id = $('#invoice-address-country-id').val();
 		var codes = <?php echo json_encode($countryCodes);?>;
 		var name = codes[id];
 		$('#phone').intlTelInput("setCountry", name);
 	});
+	
+	$('#invoice-address-title').change(updateOrganizationFields);
+	updateOrganizationFields();
 });	
+
+// Organizations: show organization fields, names become an optional contact person
+function updateOrganizationFields() {
+	var isOrg = $('#invoice-address-title').val() === <?= json_encode(OrderAddressesTable::TITLE_ORGANIZATION) ?>;
+	
+	$('#organization-fields').toggle(isOrg);
+	$('#invoice-address-organization').prop('required', isOrg);
+	$('#invoice-address-organization').closest('.input').toggleClass('required', isOrg);
+}
 	
 function camelizeName(name) {
 	name = name.trim();
@@ -64,9 +77,41 @@ function camelizeName(name) {
 		echo $this->Form->control('invoice_address.title', array(
 			'label' => __('Title'),
 			'type' => 'select',
-			'options' => array('Mr' => __('Mr'), 'Mrs' => __('Mrs')),
+			'options' => array(
+				'Mr' => __('Mr'), 
+				'Mrs' => __('Mrs'),
+				'Prv' => __('Private'),
+				OrderAddressesTable::TITLE_ORGANIZATION => __('Organization')
+			),
 			'empty' => __('Please select')
 		));
+		
+		// Only for organizations, shown / hidden by updateOrganizationFields()
+		$isOrganization = $this->Form->getSourceValue('invoice_address.title') === OrderAddressesTable::TITLE_ORGANIZATION;
+		echo '<div id="organization-fields"' . ($isOrganization ? '' : ' style="display: none;"') . '>';
+		echo $this->Form->control('invoice_address.organization', array(
+			'label' => __('Organization'),
+			'required' => $isOrganization,
+		));
+		echo $this->Form->control('invoice_address.vat', array(
+			'label' => __('VAT number'),
+			'required' => false,
+		));
+		echo $this->Form->control('invoice_address.customer_reference', array(
+			'label' => __('Customer reference'),
+			'required' => false,
+		));
+		// Followed by given and family name of the (optional) contact person
+		// Rendered like a label of an input field, but without input
+		echo $this->Form->templater()->format('inputContainer', [
+			'type' => 'heading',
+			'required' => '',
+			'content' => $this->Form->templater()->format('label', [
+				'text' => __('Contact person'),
+				'attrs' => ''
+			])
+		]);
+		echo '</div>';
 		echo $this->Form->control('invoice_address.first_name', array(
 			'label' => __('Given name'),
 			'onBlur' => 'if ($("#invoice-address-title").val() !== "") this.value = camelizeName(this.value);'

@@ -742,7 +742,7 @@ class ShopsController extends ShopAppController {
 					if ($available_from > date('Y-m-d', strtotime('+4 weeks')))
 						$this->MultipleFlash->setFlash(
 							__d('user', 
-								"You cannot register accompanying accompanying people at the moment. " .
+								"You cannot register accompanying people at the moment. " .
 								"Registration will open soon. " .
 								"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> " .
 								"for more information.", $tournament->organizer->url), 'info'

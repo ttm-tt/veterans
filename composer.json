@@ -34,7 +34,9 @@
 		"cakephp/bake": "^2.1",
 		"otherguy/php-currency-api": "^1.7",
 		"giginc/cakephp3-recaptcha": "dev-develop",
-		"klix/klix-sdk-php": "^3.1"
+		"klix/klix-sdk-php": "^3.1",
+		"sprain/swiss-qr-bill": "^4.0",
+		"endroid/qr-code": "^5.0 || ^6.0"
 	},
 	"require-dev" : {
 		"ext-tidy": "^8.1",

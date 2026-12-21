@@ -113,7 +113,7 @@ function camelizeName(name) {
 				'type' => 'select',
 				'options' => [
 					1 => __('Wheel chair completely'),
-					2 => __('Wheel char ramp')
+					2 => __('Wheel chair ramp')
 				],
 				'empty' => __('Select when a wheel chair is required'),
 			));

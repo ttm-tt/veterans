@@ -177,7 +177,21 @@
 		<div class="tabs-panel" id="account-settings">
 			<?php
 				echo $this->Form->control('bank_name', array('label' => __('Bank Name')));
-				echo $this->Form->control('bank_address', array('label' => __('Bank Address')));
+				// Structured address of the bank replaces the old free text bank_address.
+				// The old field is shown only while it still has a value, so it can be copied into the details.
+				if (!empty($settings['bank_address'])) {
+					echo $this->Form->control('bank_address', array('label' => __('Bank Address (old)')));
+				}
+				
+				echo $this->Form->control('bank_street', array('label' => __('Bank Street')));
+				echo $this->Form->control('bank_building_no', array('label' => __('Bank Building No')));
+				echo $this->Form->control('bank_zip_code', array('label' => __('Bank Postal Code')));
+				echo $this->Form->control('bank_city', array('label' => __('Bank City')));
+				echo $this->Form->control('bank_country_id', array(
+					'label' => __('Bank Country'),
+					'options' => $countries,
+					'empty' => __('Select Country')
+				));
 				echo $this->Form->control('account_holder', array('label' => __('Account Holder')));
 				echo $this->Form->control('iban', array('label' => __('IBAN')));
 				echo $this->Form->control('bic', array('label' => __('BIC (SWIFT)')));

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2025-09-06 21:29+0200\n"
+"POT-Creation-Date: 2026-12-21 12:26+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -112,7 +112,7 @@ msgstr ""
 msgid "Your profile could not be saved"
 msgstr ""
 
-#: ./src/Controller/UsersController.php:828
+#: ./src/Controller/UsersController.php:831
 msgid "A password has been sent"
 msgstr ""
 
@@ -161,7 +161,7 @@ msgstr ""
 #: ./templates/Pages/participants.php:43
 #: ./templates/Registrations/index.php:216
 #: ./templates/Registrations/requests.php:7
-#: ./plugins/Shop/templates/element/shop_address.php:17
+#: ./plugins/Shop/templates/element/shop_address.php:45
 msgid "Name"
 msgstr ""
 
@@ -174,7 +174,7 @@ msgstr ""
 #: ./templates/Registrations/index.php:40
 #: ./templates/Registrations/index.php:224
 #: ./templates/Registrations/requests.php:8
-#: ./plugins/Shop/templates/Shops/add_person.php:210
+#: ./plugins/Shop/templates/Shops/add_person.php:212
 #: ./plugins/Shop/templates/element/shop_people.php:68
 #: ./plugins/Shop/templates/element/voucher.php:40
 msgid "Association"
@@ -229,7 +229,7 @@ msgstr ""
 #: ./templates/Registrations/edit_participant.php:220
 #: ./templates/Registrations/index.php:48
 #: ./templates/Registrations/index.php:231
-#: ./plugins/Shop/templates/Shops/add_person.php:181
+#: ./plugins/Shop/templates/Shops/add_person.php:183
 #: ./plugins/Shop/templates/element/voucher.php:41
 msgid "Type"
 msgstr ""
@@ -237,7 +237,7 @@ msgstr ""
 #: ./templates/Registrations/add_participant.php:125
 #: ./templates/Registrations/edit.php:114
 #: ./templates/Registrations/edit_participant.php:188
-#: ./plugins/Shop/templates/Shops/add_person.php:190
+#: ./plugins/Shop/templates/Shops/add_person.php:192
 msgid "Given Name"
 msgstr ""
 
@@ -245,14 +245,14 @@ msgstr ""
 #: ./templates/Registrations/edit.php:119
 #: ./templates/Registrations/edit_participant.php:193
 #: ./templates/Registrations/index.php:108
-#: ./plugins/Shop/templates/Shops/add_person.php:196
+#: ./plugins/Shop/templates/Shops/add_person.php:198
 msgid "Family Name"
 msgstr ""
 
 #: ./templates/Registrations/add_participant.php:140
 #: ./templates/Registrations/edit.php:158
 #: ./templates/Registrations/edit_participant.php:238
-#: ./plugins/Shop/templates/Shops/add_person.php:204
+#: ./plugins/Shop/templates/Shops/add_person.php:206
 msgid "Select gender"
 msgstr ""
 
@@ -261,7 +261,7 @@ msgstr ""
 #: ./templates/Registrations/edit.php:159
 #: ./templates/Registrations/edit_participant.php:232
 #: ./templates/Registrations/edit_participant.php:239
-#: ./plugins/Shop/templates/Shops/add_person.php:206
+#: ./plugins/Shop/templates/Shops/add_person.php:208
 msgid "Man"
 msgstr ""
 
@@ -270,12 +270,12 @@ msgstr ""
 #: ./templates/Registrations/edit.php:159
 #: ./templates/Registrations/edit_participant.php:232
 #: ./templates/Registrations/edit_participant.php:239
-#: ./plugins/Shop/templates/Shops/add_person.php:206
+#: ./plugins/Shop/templates/Shops/add_person.php:208
 msgid "Woman"
 msgstr ""
 
 #: ./templates/Registrations/add_participant.php:192
-#: ./plugins/Shop/templates/Shops/add_person.php:213
+#: ./plugins/Shop/templates/Shops/add_person.php:215
 msgid "Select Association"
 msgstr ""
 
@@ -300,7 +300,7 @@ msgstr ""
 #: ./templates/Registrations/index.php:219
 #: ./plugins/Shop/templates/Orders/view.php:188
 #: ./plugins/Shop/templates/Orders/view.php:263
-#: ./plugins/Shop/templates/Shops/add_person.php:202
+#: ./plugins/Shop/templates/Shops/add_person.php:204
 #: ./plugins/Shop/templates/element/shop_people.php:69
 #: ./plugins/Shop/templates/element/shop_people.php:160
 msgid "Sex"
@@ -367,7 +367,7 @@ msgid "Person"
 msgstr ""
 
 #: ./templates/Registrations/edit_participant.php:253
-#: ./plugins/Shop/templates/Shops/add_person.php:229
+#: ./plugins/Shop/templates/Shops/add_person.php:231
 msgid "Date Born"
 msgstr ""
 
@@ -415,21 +415,21 @@ msgstr ""
 #: ./templates/Registrations/edit_participant.php:442
 #: ./templates/Users/forgot_password.php:10
 #: ./templates/Users/login.php:17
-#: ./plugins/Shop/templates/Shops/add_person.php:291
-#: ./plugins/Shop/templates/Shops/address.php:148
-#: ./plugins/Shop/templates/element/receipt.php:146
-#: ./plugins/Shop/templates/element/shop_address.php:25
+#: ./plugins/Shop/templates/Shops/add_person.php:293
+#: ./plugins/Shop/templates/Shops/address.php:202
+#: ./plugins/Shop/templates/element/receipt.php:162
+#: ./plugins/Shop/templates/element/shop_address.php:56
 #: ./plugins/Shop/templates/email/html/cancel.php:180
-#: ./plugins/Shop/templates/email/html/order.php:328
+#: ./plugins/Shop/templates/email/html/order.php:365
 msgid "Email"
 msgstr ""
 
 #: ./templates/Registrations/edit_participant.php:446
 #: ./plugins/Shop/templates/Shops/success.php:106
-#: ./plugins/Shop/templates/element/receipt.php:152
-#: ./plugins/Shop/templates/element/shop_address.php:27
+#: ./plugins/Shop/templates/element/receipt.php:168
+#: ./plugins/Shop/templates/element/shop_address.php:58
 #: ./plugins/Shop/templates/email/html/cancel.php:186
-#: ./plugins/Shop/templates/email/html/order.php:334
+#: ./plugins/Shop/templates/email/html/order.php:371
 msgid "Phone"
 msgstr ""
 
@@ -490,7 +490,7 @@ msgid "all"
 msgstr ""
 
 #: ./templates/Registrations/index.php:229
-#: ./plugins/Shop/src/Controller/ShopsController.php:207
+#: ./plugins/Shop/src/Controller/ShopsController.php:199
 msgid "Player"
 msgstr ""
 
@@ -677,163 +677,206 @@ msgstr ""
 msgid "The order could be be stored"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/OrdersController.php:1359
+#: ./plugins/Shop/src/Controller/OrdersController.php:1361
 msgid "[{0}] Cancellation of registration {1} from {2}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:209
+#: ./plugins/Shop/src/Controller/ShopsController.php:201
 msgid "Accompanying Person"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:211
+#: ./plugins/Shop/src/Controller/ShopsController.php:203
 msgid "Coach"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:239
-#: ./plugins/Shop/src/Controller/ShopsController.php:259
-#: ./plugins/Shop/src/Controller/ShopsController.php:626
-#: ./plugins/Shop/src/Controller/ShopsController.php:640
+#: ./plugins/Shop/src/Controller/ShopsController.php:235
+#: ./plugins/Shop/src/Controller/ShopsController.php:255
+#: ./plugins/Shop/src/Controller/ShopsController.php:706
+#: ./plugins/Shop/src/Controller/ShopsController.php:725
 msgid "You cannot register players after registration closed for players on {0}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:247
-#: ./plugins/Shop/src/Controller/ShopsController.php:631
+#: ./plugins/Shop/src/Controller/ShopsController.php:243
+#: ./plugins/Shop/src/Controller/ShopsController.php:712
 msgid "You cannot register players at the moment. Registration will open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:252
-#: ./plugins/Shop/src/Controller/ShopsController.php:636
+#: ./plugins/Shop/src/Controller/ShopsController.php:248
+#: ./plugins/Shop/src/Controller/ShopsController.php:720
 msgid "You cannot register players before registration opens for players on {0}"
 msgstr ""
 
 #: ./plugins/Shop/src/Controller/ShopsController.php:269
+#: ./plugins/Shop/src/Controller/ShopsController.php:289
+#: ./plugins/Shop/src/Controller/ShopsController.php:737
+#: ./plugins/Shop/src/Controller/ShopsController.php:756
+msgid "You cannot register accompanying people after registration closed for accompanying people on {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:277
+#: ./plugins/Shop/src/Controller/ShopsController.php:743
+msgid "You cannot register accompanying people at the moment. Registration will open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:282
+#: ./plugins/Shop/src/Controller/ShopsController.php:751
+msgid "You cannot register accompanying people before registration opens for accompanying people on {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:303
+#: ./plugins/Shop/src/Controller/ShopsController.php:323
+#: ./plugins/Shop/src/Controller/ShopsController.php:768
+#: ./plugins/Shop/src/Controller/ShopsController.php:787
+msgid "You cannot register coaches after registration closed for coaches on {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:311
+#: ./plugins/Shop/src/Controller/ShopsController.php:774
+msgid "You cannot register coaches at the moment. Registration will open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:316
+#: ./plugins/Shop/src/Controller/ShopsController.php:782
+msgid "You cannot register coaches before registration opens for coaches on {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:334
 msgid "The registration for players has been closed"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:278
+#: ./plugins/Shop/src/Controller/ShopsController.php:343
 msgid "Players are already sold out and adding more will put your registration on the waiting list"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:287
-#: ./plugins/Shop/src/Controller/ShopsController.php:305
+#: ./plugins/Shop/src/Controller/ShopsController.php:352
+#: ./plugins/Shop/src/Controller/ShopsController.php:370
 msgid "The registration for accompanying persons has been closed"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:296
+#: ./plugins/Shop/src/Controller/ShopsController.php:361
 msgid "Accompanying persons are already sold out and adding more will put your registration on the waiting list"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:314
+#: ./plugins/Shop/src/Controller/ShopsController.php:379
 msgid "Coaches are already sold out and adding more will put your registration on the waiting list"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:420
+#: ./plugins/Shop/src/Controller/ShopsController.php:485
 msgid "You must fill out all required fields"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:431
+#: ./plugins/Shop/src/Controller/ShopsController.php:496
 msgid "You must enter the date of birth for players"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:436
+#: ./plugins/Shop/src/Controller/ShopsController.php:501
 msgid "The date of birth is not valid"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:441
+#: ./plugins/Shop/src/Controller/ShopsController.php:506
 msgid "You must be born in %d or earlier"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:447
+#: ./plugins/Shop/src/Controller/ShopsController.php:512
 msgid "Wrong birthday given"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:485
+#: ./plugins/Shop/src/Controller/ShopsController.php:550
 msgid "You must agree to the privacy policy when entering an email address or a phone number"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:531
+#: ./plugins/Shop/src/Controller/ShopsController.php:598
 msgid "The phone number is invalid"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:539
+#: ./plugins/Shop/src/Controller/ShopsController.php:606
 msgid "The email address has an invalid format"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:609
+#: ./plugins/Shop/src/Controller/ShopsController.php:683
 msgid "You cannot register people at the moment. Registration will open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:614
+#: ./plugins/Shop/src/Controller/ShopsController.php:688
 msgid "You cannot register people before registration opens on {0}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:620
+#: ./plugins/Shop/src/Controller/ShopsController.php:694
 msgid "You cannot register people after registration closed on {0}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:708
+#: ./plugins/Shop/src/Controller/ShopsController.php:857
 msgid "You have to register people"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:840
+#: ./plugins/Shop/src/Controller/ShopsController.php:989
 msgid "You have to register people or buy something"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:989
+#: ./plugins/Shop/src/Controller/ShopsController.php:1138
 msgid "Given name cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:994
+#: ./plugins/Shop/src/Controller/ShopsController.php:1143
 msgid "Family name cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:999
+#: ./plugins/Shop/src/Controller/ShopsController.php:1148
 msgid "Street name cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1004
+#: ./plugins/Shop/src/Controller/ShopsController.php:1153
 msgid "Zip code cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1009
+#: ./plugins/Shop/src/Controller/ShopsController.php:1158
 msgid "City cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1014
+#: ./plugins/Shop/src/Controller/ShopsController.php:1163
 msgid "Country cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1019
+#: ./plugins/Shop/src/Controller/ShopsController.php:1168
 msgid "Email address cannot be empty"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1061
+#: ./plugins/Shop/src/Controller/ShopsController.php:1210
 msgid "You must agree to the terms and conditions"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1457
+#: ./plugins/Shop/src/Controller/ShopsController.php:1606
 msgid "[{0}] Your registration {1} from {2}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1585
+#: ./plugins/Shop/src/Controller/ShopsController.php:1734
 msgid "[{0}] Your voucher for your registration {1} from {2}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1848
+#: ./plugins/Shop/src/Controller/ShopsController.php:1997
 msgid "The order was not found"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1919
-#: ./plugins/Shop/src/Controller/ShopsController.php:1927
+#: ./plugins/Shop/src/Controller/ShopsController.php:2068
+#: ./plugins/Shop/src/Controller/ShopsController.php:2076
 msgid "Invalid registration"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1932
+#: ./plugins/Shop/src/Controller/ShopsController.php:2081
 msgid "The registration was already paid for"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1942
+#: ./plugins/Shop/src/Controller/ShopsController.php:2091
 msgid "You cannot pay for this registration at this moment"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/OrderAddressesTable.php:60
+#: ./plugins/Shop/src/Model/Table/OrderAddressesTable.php:61
+msgid "Please enter the name of the organization"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/OrderAddressesTable.php:66
+msgid "The VAT number may only contain letters and digits"
 msgstr ""
 
 #: ./plugins/Shop/src/Payment/NestPayPayment.php:160
@@ -852,6 +895,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/dummy.php:42
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:30
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:38
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:31
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:37
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:41
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:31
@@ -870,6 +914,8 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/stripe.php:41
 #: ./plugins/Shop/templates/element/creditcard.php:38
 #: ./plugins/Shop/templates/element/creditcard.php:42
+#: ./plugins/Shop/templates/element/paypal.php:39
+#: ./plugins/Shop/templates/element/paypal.php:43
 msgid "The payment could not be initiated. Please try again later."
 msgstr ""
 
@@ -879,6 +925,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:64
 #: ./plugins/Shop/templates/Shops/Payment/dummy.php:71
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:49
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:42
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:51
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:42
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:55
@@ -889,6 +936,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/sogecommerce.php:48
 #: ./plugins/Shop/templates/Shops/Payment/stripe.php:52
 #: ./plugins/Shop/templates/Shops/pay.php:4
+#: ./plugins/Shop/templates/element/paypal.php:172
 msgid "Please wait while your payment is being processed."
 msgstr ""
 
@@ -898,6 +946,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:66
 #: ./plugins/Shop/templates/Shops/Payment/dummy.php:73
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:51
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:44
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:44
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:57
 #: ./plugins/Shop/templates/Shops/Payment/positivity.php:50
@@ -915,10 +964,11 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:73
 #: ./plugins/Shop/templates/Shops/Payment/dummy.php:82
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:58
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:50
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:59
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:50
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:64
-#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:183
+#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:185
 #: ./plugins/Shop/templates/Shops/Payment/positivity.php:56
 #: ./plugins/Shop/templates/Shops/Payment/redsys.php:69
 #: ./plugins/Shop/templates/Shops/Payment/smartpay.php:56
@@ -938,10 +988,11 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/card_pointe.php:60
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:76
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:62
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:53
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:62
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:53
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:67
-#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:186
+#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:188
 #: ./plugins/Shop/templates/Shops/Payment/positivity.php:59
 #: ./plugins/Shop/templates/Shops/Payment/redsys.php:72
 #: ./plugins/Shop/templates/Shops/Payment/smartpay.php:59
@@ -957,17 +1008,19 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:101
 #: ./plugins/Shop/templates/Shops/Payment/dummy.php:86
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:71
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:61
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:86
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:94
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:61
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:78
-#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:193
+#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:195
 #: ./plugins/Shop/templates/Shops/Payment/positivity.php:67
 #: ./plugins/Shop/templates/Shops/Payment/redsys.php:83
 #: ./plugins/Shop/templates/Shops/Payment/smartpay.php:67
 #: ./plugins/Shop/templates/Shops/Payment/sogecommerce.php:67
 #: ./plugins/Shop/templates/Shops/Payment/stripe.php:71
 #: ./plugins/Shop/templates/element/creditcard.php:55
+#: ./plugins/Shop/templates/element/paypal.php:188
 msgid "Amount"
 msgstr ""
 
@@ -1009,35 +1062,35 @@ msgstr ""
 
 #: ./plugins/Shop/templates/Shops/Payment/authorizenet.php:156
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:132
-#: ./plugins/Shop/templates/Shops/address.php:127
-#: ./plugins/Shop/templates/element/shop_address.php:19
+#: ./plugins/Shop/templates/Shops/address.php:181
+#: ./plugins/Shop/templates/element/shop_address.php:48
 msgid "Street"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/Payment/authorizenet.php:160
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:136
-#: ./plugins/Shop/templates/Shops/address.php:132
+#: ./plugins/Shop/templates/Shops/address.php:186
 msgid "Postal code"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/Payment/authorizenet.php:164
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:140
-#: ./plugins/Shop/templates/Shops/address.php:137
-#: ./plugins/Shop/templates/element/shop_address.php:21
+#: ./plugins/Shop/templates/Shops/address.php:191
+#: ./plugins/Shop/templates/element/shop_address.php:50
 msgid "City"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/Payment/authorizenet.php:168
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:144
-#: ./plugins/Shop/templates/Shops/address.php:142
-#: ./plugins/Shop/templates/element/shop_address.php:23
+#: ./plugins/Shop/templates/Shops/address.php:196
+#: ./plugins/Shop/templates/element/shop_address.php:52
 #: ./plugins/Shop/templates/element/shop_people.php:159
 msgid "Country"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/Payment/authorizenet.php:170
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:146
-#: ./plugins/Shop/templates/Shops/address.php:145
+#: ./plugins/Shop/templates/Shops/address.php:199
 msgid "Select Country"
 msgstr ""
 
@@ -1059,10 +1112,11 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:116
 #: ./plugins/Shop/templates/Shops/Payment/dummy.php:108
 #: ./plugins/Shop/templates/Shops/Payment/ipayment.php:159
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:72
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:106
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:72
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:93
-#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:204
+#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:206
 #: ./plugins/Shop/templates/Shops/Payment/positivity.php:78
 #: ./plugins/Shop/templates/Shops/Payment/redsys.php:98
 #: ./plugins/Shop/templates/Shops/Payment/smartpay.php:78
@@ -1075,10 +1129,11 @@ msgstr ""
 #: ./plugins/Shop/templates/Shops/Payment/bpayment.php:93
 #: ./plugins/Shop/templates/Shops/Payment/card_pointe.php:61
 #: ./plugins/Shop/templates/Shops/Payment/dibs.php:77
+#: ./plugins/Shop/templates/Shops/Payment/klix.php:54
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:63
 #: ./plugins/Shop/templates/Shops/Payment/netseasy.php:54
 #: ./plugins/Shop/templates/Shops/Payment/paypal_express.php:68
-#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:187
+#: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:189
 #: ./plugins/Shop/templates/Shops/Payment/positivity.php:60
 #: ./plugins/Shop/templates/Shops/Payment/redsys.php:73
 #: ./plugins/Shop/templates/Shops/Payment/smartpay.php:60
@@ -1098,6 +1153,7 @@ msgstr ""
 
 #: ./plugins/Shop/templates/Shops/Payment/nestpay.php:53
 #: ./plugins/Shop/templates/Shops/Payment/paypal_standard.php:171
+#: ./plugins/Shop/templates/element/paypal.php:174
 msgid "This may take a few moments ."
 msgstr ""
 
@@ -1141,70 +1197,99 @@ msgstr ""
 msgid "You can add or change email address and phone number later, too."
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/add_person.php:175
+#: ./plugins/Shop/templates/Shops/add_person.php:176
 msgid "If you are a Paralympic Athlete flag the appropriate field and put your international classification."
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/add_person.php:302
+#: ./plugins/Shop/templates/Shops/add_person.php:304
 msgid "Mobile"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/add_person.php:313
+#: ./plugins/Shop/templates/Shops/add_person.php:315
 msgid "I agree to the %s regarding email address and phone number"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/add_person.php:315
+#: ./plugins/Shop/templates/Shops/add_person.php:317
 msgid "privacy policy"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/add_person.php:332
-#: ./plugins/Shop/templates/Shops/address.php:171
+#: ./plugins/Shop/templates/Shops/add_person.php:334
+#: ./plugins/Shop/templates/Shops/address.php:225
 msgid "I agree to receive newsletters"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:82
+#: ./plugins/Shop/templates/Shops/address.php:100
 #: ./plugins/Shop/templates/Shops/review.php:28
 #: ./plugins/Shop/templates/Shops/success.php:63
 msgid "Billing Address"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:86
+#: ./plugins/Shop/templates/Shops/address.php:104
 msgid "Enter here your billing address."
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:90
+#: ./plugins/Shop/templates/Shops/address.php:108
 msgid "All fields are required."
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:94
+#: ./plugins/Shop/templates/Shops/address.php:112
 msgid "Please make sure you enter a valid email address."
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:107
-#: ./plugins/Shop/templates/element/shop_address.php:15
+#: ./plugins/Shop/templates/Shops/address.php:125
+#: ./plugins/Shop/templates/element/shop_address.php:29
 msgid "Title"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:110
+#: ./plugins/Shop/templates/Shops/address.php:129
+#: ./plugins/Shop/templates/element/shop_address.php:20
 msgid "Mr"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:110
+#: ./plugins/Shop/templates/Shops/address.php:130
+#: ./plugins/Shop/templates/element/shop_address.php:21
 msgid "Mrs"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:111
+#: ./plugins/Shop/templates/Shops/address.php:131
+#: ./plugins/Shop/templates/element/shop_address.php:22
+msgid "Private"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/address.php:132
+#: ./plugins/Shop/templates/Shops/address.php:141
+#: ./plugins/Shop/templates/element/shop_address.php:23
+#: ./plugins/Shop/templates/element/shop_address.php:32
+msgid "Organization"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/address.php:134
 msgid "Please select"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:114
+#: ./plugins/Shop/templates/Shops/address.php:146
+#: ./plugins/Shop/templates/element/shop_address.php:35
+msgid "VAT number"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/address.php:151
+#: ./plugins/Shop/templates/element/shop_address.php:39
+msgid "Your reference"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/address.php:161
+#: ./plugins/Shop/templates/element/shop_address.php:42
+msgid "Contact person"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/address.php:168
 #: ./plugins/Shop/templates/element/shop_people.php:67
 #: ./plugins/Shop/templates/element/shop_people.php:158
 #: ./plugins/Shop/templates/element/voucher.php:39
 msgid "Given name"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/address.php:120
+#: ./plugins/Shop/templates/Shops/address.php:174
 #: ./plugins/Shop/templates/element/shop_people.php:66
 #: ./plugins/Shop/templates/element/shop_people.php:157
 #: ./plugins/Shop/templates/element/voucher.php:38
@@ -1389,20 +1474,20 @@ msgid "Your registration has been placed on the waiting list."
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:17
-#: ./plugins/Shop/templates/email/html/order.php:142
-#: ./plugins/Shop/templates/email/text/order.php:28
+#: ./plugins/Shop/templates/email/html/order.php:143
+#: ./plugins/Shop/templates/email/text/order.php:29
 msgid "The waiting list is processed on a first come first served basis."
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:19
-#: ./plugins/Shop/templates/email/html/order.php:144
-#: ./plugins/Shop/templates/email/text/order.php:30
+#: ./plugins/Shop/templates/email/html/order.php:145
+#: ./plugins/Shop/templates/email/text/order.php:31
 msgid "We will notify you by email when it is possible for you to register."
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:21
-#: ./plugins/Shop/templates/email/html/order.php:146
-#: ./plugins/Shop/templates/email/text/order.php:32
+#: ./plugins/Shop/templates/email/html/order.php:147
+#: ./plugins/Shop/templates/email/text/order.php:33
 msgid "Please do not pay the registration fee unless you have been asked to do so."
 msgstr ""
 
@@ -1435,30 +1520,30 @@ msgid "Banking Account"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:74
-#: ./plugins/Shop/templates/element/receipt.php:164
+#: ./plugins/Shop/templates/element/receipt.php:180
 #: ./plugins/Shop/templates/email/html/cancel.php:198
-#: ./plugins/Shop/templates/email/html/order.php:346
+#: ./plugins/Shop/templates/email/html/order.php:383
 msgid "VAT Reg Id"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:78
-#: ./plugins/Shop/templates/element/receipt.php:95
+#: ./plugins/Shop/templates/element/receipt.php:111
 #: ./plugins/Shop/templates/email/html/cancel.php:148
-#: ./plugins/Shop/templates/email/html/order.php:278
+#: ./plugins/Shop/templates/email/html/order.php:315
 msgid "Bank"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:82
-#: ./plugins/Shop/templates/element/receipt.php:140
+#: ./plugins/Shop/templates/element/receipt.php:156
 #: ./plugins/Shop/templates/email/html/cancel.php:174
-#: ./plugins/Shop/templates/email/html/order.php:322
+#: ./plugins/Shop/templates/email/html/order.php:359
 msgid "Account Holder"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:86
-#: ./plugins/Shop/templates/element/receipt.php:107
+#: ./plugins/Shop/templates/element/receipt.php:123
 #: ./plugins/Shop/templates/email/html/cancel.php:160
-#: ./plugins/Shop/templates/email/html/order.php:296
+#: ./plugins/Shop/templates/email/html/order.php:333
 msgid "IBAN"
 msgstr ""
 
@@ -1472,21 +1557,21 @@ msgid "SWIFT"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:98
-#: ./plugins/Shop/templates/element/receipt.php:125
-#: ./plugins/Shop/templates/email/html/order.php:308
+#: ./plugins/Shop/templates/element/receipt.php:141
+#: ./plugins/Shop/templates/email/html/order.php:345
 msgid "ABA"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:102
-#: ./plugins/Shop/templates/element/receipt.php:131
-#: ./plugins/Shop/templates/email/html/order.php:314
+#: ./plugins/Shop/templates/element/receipt.php:147
+#: ./plugins/Shop/templates/email/html/order.php:351
 msgid "Correspondent Bank"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/success.php:110
-#: ./plugins/Shop/templates/element/receipt.php:158
+#: ./plugins/Shop/templates/element/receipt.php:174
 #: ./plugins/Shop/templates/email/html/cancel.php:192
-#: ./plugins/Shop/templates/email/html/order.php:340
+#: ./plugins/Shop/templates/email/html/order.php:377
 msgid "Fax"
 msgstr ""
 
@@ -1507,6 +1592,14 @@ msgstr ""
 msgid "Confirm Order"
 msgstr ""
 
+#: ./plugins/Shop/templates/element/payment_qr_code.php:80
+msgid "QR code for bank transfer"
+msgstr ""
+
+#: ./plugins/Shop/templates/element/payment_qr_code.php:81
+msgid "Scan with your banking app"
+msgstr ""
+
 #: ./plugins/Shop/templates/element/receipt.php:29
 msgid "Proforma Invoice"
 msgstr ""
@@ -1521,23 +1614,23 @@ msgstr ""
 msgid "Invoice no"
 msgstr ""
 
-#: ./plugins/Shop/templates/element/receipt.php:63
+#: ./plugins/Shop/templates/element/receipt.php:66
 msgid "Order"
 msgstr ""
 
-#: ./plugins/Shop/templates/element/receipt.php:101
+#: ./plugins/Shop/templates/element/receipt.php:117
 #: ./plugins/Shop/templates/email/html/cancel.php:154
-#: ./plugins/Shop/templates/email/html/order.php:284
+#: ./plugins/Shop/templates/email/html/order.php:321
 msgid "Bank Address"
 msgstr ""
 
-#: ./plugins/Shop/templates/element/receipt.php:113
-#: ./plugins/Shop/templates/email/html/order.php:290
+#: ./plugins/Shop/templates/element/receipt.php:129
+#: ./plugins/Shop/templates/email/html/order.php:327
 msgid "Account No"
 msgstr ""
 
-#: ./plugins/Shop/templates/element/receipt.php:119
-#: ./plugins/Shop/templates/email/html/order.php:302
+#: ./plugins/Shop/templates/element/receipt.php:135
+#: ./plugins/Shop/templates/email/html/order.php:339
 msgid "BIC (SWIFT)"
 msgstr ""
 
@@ -1713,7 +1806,7 @@ msgid "If you think this is an error please contact {0} immediately!"
 msgstr ""
 
 #: ./plugins/Shop/templates/email/html/cancel.php:128
-#: ./plugins/Shop/templates/email/html/order.php:250
+#: ./plugins/Shop/templates/email/html/order.php:287
 msgid "Details of your registration:"
 msgstr ""
 
@@ -1722,131 +1815,150 @@ msgid "You had entered the following players and accompanying persons:"
 msgstr ""
 
 #: ./plugins/Shop/templates/email/html/cancel.php:137
-#: ./plugins/Shop/templates/email/html/order.php:265
+#: ./plugins/Shop/templates/email/html/order.php:302
 #: ./plugins/Shop/templates/email/html/voucher.php:16
-#: ./plugins/Shop/templates/email/text/order.php:142
+#: ./plugins/Shop/templates/email/text/order.php:185
 #: ./plugins/Shop/templates/email/text/voucher.php:20
 msgid "Best regards"
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:138
-#: ./plugins/Shop/templates/email/html/order.php:206
-#: ./plugins/Shop/templates/email/text/order.php:24
-#: ./plugins/Shop/templates/email/text/order.php:92
+#: ./plugins/Shop/templates/email/html/order.php:139
+#: ./plugins/Shop/templates/email/html/order.php:231
+#: ./plugins/Shop/templates/email/text/order.php:25
+#: ./plugins/Shop/templates/email/text/order.php:117
 msgid "Thank you for your registration."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:140
-#: ./plugins/Shop/templates/email/text/order.php:26
+#: ./plugins/Shop/templates/email/html/order.php:141
+#: ./plugins/Shop/templates/email/text/order.php:27
 msgid "Please note that your registration is on a waiting list."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:148
-#: ./plugins/Shop/templates/email/text/order.php:34
+#: ./plugins/Shop/templates/email/html/order.php:149
+#: ./plugins/Shop/templates/email/text/order.php:35
 msgid "If in the meantime you decide to cancel your registration please inform us so that we can remove you from the waiting list."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:150
-#: ./plugins/Shop/templates/email/text/order.php:36
+#: ./plugins/Shop/templates/email/html/order.php:151
+#: ./plugins/Shop/templates/email/text/order.php:37
 msgid "We want to inform you that your registration {0} can now be processed."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:152
-#: ./plugins/Shop/templates/email/html/order.php:213
-#: ./plugins/Shop/templates/email/text/order.php:38
-#: ./plugins/Shop/templates/email/text/order.php:99
+#: ./plugins/Shop/templates/email/html/order.php:153
+#: ./plugins/Shop/templates/email/html/order.php:238
+#: ./plugins/Shop/templates/email/text/order.php:39
+#: ./plugins/Shop/templates/email/text/order.php:124
 msgid "Please pay the amount due as soon as possible, but not later than {0}."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:154
-#: ./plugins/Shop/templates/email/text/order.php:40
+#: ./plugins/Shop/templates/email/html/order.php:155
+#: ./plugins/Shop/templates/email/text/order.php:41
 msgid "If we haven't received your payment by then we will cancel your registration."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:156
-#: ./plugins/Shop/templates/email/text/order.php:42
+#: ./plugins/Shop/templates/email/html/order.php:157
+#: ./plugins/Shop/templates/email/text/order.php:43
 msgid "Please notify us if you want us to cancel your registration so that we can inform the next on the waiting list immediately."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:160
-#: ./plugins/Shop/templates/email/html/order.php:188
-#: ./plugins/Shop/templates/email/html/order.php:221
-#: ./plugins/Shop/templates/email/text/order.php:46
-#: ./plugins/Shop/templates/email/text/order.php:74
-#: ./plugins/Shop/templates/email/text/order.php:107
+#: ./plugins/Shop/templates/email/html/order.php:161
+#: ./plugins/Shop/templates/email/html/order.php:201
+#: ./plugins/Shop/templates/email/html/order.php:246
+#: ./plugins/Shop/templates/email/text/order.php:47
+#: ./plugins/Shop/templates/email/text/order.php:87
+#: ./plugins/Shop/templates/email/text/order.php:132
 msgid "Don't forget to put your invoice number on the bank transfer so we can find your order."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:163
-#: ./plugins/Shop/templates/email/html/order.php:191
-#: ./plugins/Shop/templates/email/html/order.php:224
-#: ./plugins/Shop/templates/email/text/order.php:49
-#: ./plugins/Shop/templates/email/text/order.php:77
-#: ./plugins/Shop/templates/email/text/order.php:110
+#: ./plugins/Shop/templates/email/html/order.php:164
+#: ./plugins/Shop/templates/email/html/order.php:204
+#: ./plugins/Shop/templates/email/html/order.php:249
+#: ./plugins/Shop/templates/email/text/order.php:50
+#: ./plugins/Shop/templates/email/text/order.php:90
+#: ./plugins/Shop/templates/email/text/order.php:135
 msgid "Please note that it may take several days until the payment is credited to our account and is processed."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:167
-#: ./plugins/Shop/templates/email/html/order.php:195
-#: ./plugins/Shop/templates/email/html/order.php:228
-#: ./plugins/Shop/templates/email/html/order.php:242
-#: ./plugins/Shop/templates/email/text/order.php:53
-#: ./plugins/Shop/templates/email/text/order.php:81
-#: ./plugins/Shop/templates/email/text/order.php:114
-#: ./plugins/Shop/templates/email/text/order.php:128
+#: ./plugins/Shop/templates/email/html/order.php:168
+#: ./plugins/Shop/templates/email/html/order.php:208
+#: ./plugins/Shop/templates/email/html/order.php:253
+#: ./plugins/Shop/templates/email/html/order.php:279
+#: ./plugins/Shop/templates/email/text/order.php:54
+#: ./plugins/Shop/templates/email/text/order.php:94
+#: ./plugins/Shop/templates/email/text/order.php:139
+#: ./plugins/Shop/templates/email/text/order.php:165
 msgid "To pay with credit card use this link:"
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:174
-#: ./plugins/Shop/templates/email/html/order.php:202
-#: ./plugins/Shop/templates/email/html/order.php:235
-#: ./plugins/Shop/templates/email/text/order.php:60
-#: ./plugins/Shop/templates/email/text/order.php:88
-#: ./plugins/Shop/templates/email/text/order.php:121
+#: ./plugins/Shop/templates/email/html/order.php:175
+#: ./plugins/Shop/templates/email/html/order.php:215
+#: ./plugins/Shop/templates/email/html/order.php:260
+#: ./plugins/Shop/templates/email/text/order.php:61
+#: ./plugins/Shop/templates/email/text/order.php:101
+#: ./plugins/Shop/templates/email/text/order.php:146
 msgid "Only payment with credit card is possible!"
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:178
-#: ./plugins/Shop/templates/email/text/order.php:64
+#: ./plugins/Shop/templates/email/html/order.php:180
+#: ./plugins/Shop/templates/email/html/order.php:220
+#: ./plugins/Shop/templates/email/html/order.php:265
+#: ./plugins/Shop/templates/email/text/order.php:66
+#: ./plugins/Shop/templates/email/text/order.php:106
+#: ./plugins/Shop/templates/email/text/order.php:151
+#: ./plugins/Shop/templates/email/text/order.php:171
+msgid "To pay with PayPal or credit card use this link:"
+msgstr ""
+
+#: ./plugins/Shop/templates/email/html/order.php:187
+#: ./plugins/Shop/templates/email/html/order.php:227
+#: ./plugins/Shop/templates/email/html/order.php:272
+#: ./plugins/Shop/templates/email/text/order.php:73
+#: ./plugins/Shop/templates/email/text/order.php:113
+#: ./plugins/Shop/templates/email/text/order.php:158
+msgid "Only payment with PayPal or credit card is possible!"
+msgstr ""
+
+#: ./plugins/Shop/templates/email/html/order.php:191
+#: ./plugins/Shop/templates/email/text/order.php:77
 msgid "This is a friendly reminder that you haven't paid your registration {0} yet."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:180
-#: ./plugins/Shop/templates/email/text/order.php:66
+#: ./plugins/Shop/templates/email/html/order.php:193
+#: ./plugins/Shop/templates/email/text/order.php:79
 msgid "If you believe this is an error please contact {0}."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:182
-#: ./plugins/Shop/templates/email/text/order.php:68
+#: ./plugins/Shop/templates/email/html/order.php:195
+#: ./plugins/Shop/templates/email/text/order.php:81
 msgid "If you have not paid yet please do so until {0}."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:184
-#: ./plugins/Shop/templates/email/text/order.php:70
+#: ./plugins/Shop/templates/email/html/order.php:197
+#: ./plugins/Shop/templates/email/text/order.php:83
 msgid "If we haven't received your payment by then we reserve the right to cancel your registrations without further notice."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:208
-#: ./plugins/Shop/templates/email/text/order.php:94
+#: ./plugins/Shop/templates/email/html/order.php:233
+#: ./plugins/Shop/templates/email/text/order.php:119
 msgid "Your invoice number is {0}."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:215
-#: ./plugins/Shop/templates/email/text/order.php:101
+#: ./plugins/Shop/templates/email/html/order.php:240
+#: ./plugins/Shop/templates/email/text/order.php:126
 msgid "Note that your registration is not completed until we have received the full amount still due."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:217
-#: ./plugins/Shop/templates/email/text/order.php:103
+#: ./plugins/Shop/templates/email/html/order.php:242
+#: ./plugins/Shop/templates/email/text/order.php:128
 msgid "We reserve the right to cancel your order after that date if we haven't received the full amount still due until then."
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:255
+#: ./plugins/Shop/templates/email/html/order.php:292
 msgid "You have entered the following players and accompanying persons:"
 msgstr ""
 
-#: ./plugins/Shop/templates/email/html/order.php:261
-#: ./plugins/Shop/templates/email/text/order.php:138
+#: ./plugins/Shop/templates/email/html/order.php:298
+#: ./plugins/Shop/templates/email/text/order.php:181
 #: ./plugins/Shop/templates/email/text/receipt.php:2
 msgid "Please find your receipt attached."
 msgstr ""

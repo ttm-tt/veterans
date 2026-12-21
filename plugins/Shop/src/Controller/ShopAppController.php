@@ -29,7 +29,10 @@ class ShopAppController extends AppController {
 		if ($this->request->getSession()->check('Tournaments.id')) {
 			$this->loadModel('Shop.OrderSettings');
 			$tmp = $this->OrderSettings->find('all', array(
-				'contain' => ['OrderCancellationFees'],
+				'contain' => [
+					'OrderCancellationFees',
+					'BankCountries'
+				],
 				'conditions' => array(
 					'tournament_id' => $this->request->getSession()->read('Tournaments.id')
 				)

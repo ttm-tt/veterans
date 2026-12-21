@@ -1,6 +1,7 @@
 <?php
 use Cake\Core\Configure;
 use Cake\Datasource\ConnectionManager;
+use Shop\Model\Table\OrderAddressesTable;
 ?>
 
 <?php
@@ -59,7 +60,24 @@ $(document).ready(function() {
 		var name = codes[id];
 		$('#phoneinput').intlTelInput("setCountry", name);
 	});
+	
+	$('#title').change(updateOrganizationFields);
+	updateOrganizationFields();
 });	
+
+// Organizations: show organization fields, names become an optional contact person
+function updateOrganizationFields() {
+	var isOrg = $('#title').val() === <?= json_encode(OrderAddressesTable::TITLE_ORGANIZATION) ?>;
+	
+	$('#organization-fields').toggle(isOrg);
+	$('#organization').prop('required', isOrg);
+	$('#organization').closest('.input').toggleClass('required', isOrg);
+	
+	$.each(['first-name', 'last-name'], function(idx, id) {
+		$('#' + id).prop('required', !isOrg);
+		$('#' + id).closest('.input').toggleClass('required', !isOrg);
+	});
+}
 	
 function camelizeName(name) {
 	name = name.trim();
@@ -107,9 +125,45 @@ function camelizeName(name) {
 			'label' => __d('user', 'Title'),
 			'required' => 'required',
 			'type' => 'select',
-			'options' => array('Mr' => __d('user', 'Mr'), 'Mrs' => __d('user', 'Mrs')),
+			'options' => array(
+				'Mr' => __d('user', 'Mr'),
+				'Mrs' => __d('user', 'Mrs'),
+				'Prv' => __d('user', 'Private'),
+				OrderAddressesTable::TITLE_ORGANIZATION => __d('user', 'Organization')
+			),
 			'empty' => __d('user', 'Please select')
 		));
+		
+		// Only for organizations, shown / hidden by updateOrganizationFields()
+		$isOrganization = $this->Form->getSourceValue('title') === OrderAddressesTable::TITLE_ORGANIZATION;
+		echo '<div id="organization-fields"' . ($isOrganization ? '' : ' style="display: none;"') . '>';
+		echo $this->Form->control('organization', array(
+			'label' => __d('user', 'Organization'),
+			'required' => $isOrganization,
+			'maxLength' => $addressSchema->getColumn('organization')['length'] ?? 128
+		));
+		echo $this->Form->control('vat', array(
+			'label' => __d('user', 'VAT number'),
+			'required' => false,
+			'maxLength' => $addressSchema->getColumn('vat')['length'] ?? 32
+		));
+		echo $this->Form->control('customer_reference', array(
+			'label' => __d('user', 'Your reference'),
+			'required' => false,
+			'maxLength' => $addressSchema->getColumn('customer_reference')['length'] ?? 64
+		));
+		// Followed by given and family name of the (optional) contact person
+		// Rendered like a label of an input field, but without input
+		echo $this->Form->templater()->format('inputContainer', [
+			'type' => 'heading',
+			'required' => '',
+			'content' => $this->Form->templater()->format('label', [
+				'text' => __d('user', 'Contact person'),
+				'attrs' => ''
+			])
+		]);
+		echo '</div>';
+		
 		echo $this->Form->control('first_name', array(
 			'label' => __d('user', 'Given name'),
 			'required' => 'required',

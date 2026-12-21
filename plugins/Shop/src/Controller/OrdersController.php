@@ -1793,6 +1793,13 @@ class OrdersController extends ShopAppController {
 		}	
 		
 		$this->set('settings', $settings);
+		
+		// For bank_country_id
+		$this->loadModel('Shop.Countries');
+		$this->set('countries', $this->Countries->find('list', array(
+			'fields' => array('id', 'name'),
+			'order' => array('name')
+		))->toArray());
 	}
 	
 	public function export() {

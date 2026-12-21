@@ -21,6 +21,11 @@ class OrderAddress extends Entity
 	// -------------------------------------------------------------------
 	// Virtual fields
 	protected function _getDisplayName() {
+		// Organizations: name of the organization, the contact person is optional.
+		// organization is only set for title 'Org' (see OrderAddressesTable::beforeMarshal)
+		if (!empty($this->organization))
+			return $this->organization;
+		
 		if (empty($this->last_name))
 			return null;
 		

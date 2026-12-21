@@ -83,6 +83,19 @@ use Shop\Model\Table\OrderStatusTable;
 			echo $shopSettings['invoice_add_body_banktransfer'];
 			echo '<br>';
 		}
+		
+		// QR code for the banking app (EPC / GiroCode), with the outstanding amount and the invoice no.
+		// outstanding is a virtual field of the Order entity, it is not included if $order is an array
+		$outstanding = is_object($order) 
+			? $order->outstanding 
+			: ($order['total'] ?? 0) - ($order['discount'] ?? 0) + ($order['cancellation_fee'] ?? 0)
+				- ($order['cancellation_discount'] ?? 0) - ($order['paid'] ?? 0);
+		
+		echo $this->element('Shop.payment_qr_code', [
+			'amount' => round((float)$outstanding, 2),
+			'currency' => $shopSettings['currency'] ?? 'EUR',
+			'reference' => $order['invoice'],
+		]);
 	}
 ?>
 
