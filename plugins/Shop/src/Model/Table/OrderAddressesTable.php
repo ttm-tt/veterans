@@ -52,12 +52,17 @@ class OrderAddressesTable extends ShopAppModelTable {
 		
 		$validator
 			// ->notBlank('first_name')
-			// For organizations the name is that of an (optional) contact person
+			// For organizations the name is that of an (optional) contact person.
+			// Note: a conditional notBlank() alone is not enough. Without allowEmpty*() the
+			// Validator rejects an empty value before any rule runs (with the notBlank message).
+			// beforeMarshal() sets last_name = '' for organizations and organization = null otherwise.
+			->allowEmptyString('last_name', null, $isOrganization)
 			->notBlank('last_name', null, $isNotOrganization)
 			->notBlank('city')
 			->notBlank('country_id', __('You must select a country'))
 			
 			->requirePresence('organization', $isOrganization, __d('user', 'Please enter the name of the organization'))
+			->allowEmptyString('organization', null, $isNotOrganization)
 			->notBlank('organization', __d('user', 'Please enter the name of the organization'), $isOrganization)
 			->maxLength('organization', 128)
 			
