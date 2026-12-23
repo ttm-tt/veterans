@@ -22,7 +22,8 @@ class SwitchTransport extends AbstractTransport {
 	}
 	
 	public function send(Message $message): array {
-		$addressees = array_merge($message->getTo(), $message->getCc(), $message->getBcc());
+		// getTo() etc. return ['email' => 'name']: the addresses are the keys
+		$addressees = array_keys($message->getTo() + $message->getCc() + $message->getBcc());
 		
 		foreach (array_keys($this->_config['transports']) as $transport) {
 			$ct = time();
@@ -35,8 +36,11 @@ class SwitchTransport extends AbstractTransport {
 					// file_put_contents(TMP . '/sendinblue/' . date('Ymd-His', $ct), 
 					// 	print_r('Checking ' . $address . ' against ' . $fa .  ' is ' . ($b !== false ? 'true' : 'false'), true));
 					
-					return  $b !== false;
+					if ($b !== false)
+						return true;
 				}
+				
+				return false;
 			});
 			
 			if (count($tmp)) {
