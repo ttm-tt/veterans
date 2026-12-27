@@ -330,6 +330,40 @@ class AppController extends ShimController {
 		return $this->_user;
 	}
 	
+	/**
+	 * Where to go after save / cancel of a form: the (local) page we came from.
+	 * 
+	 * On the first call of the form this is the referer. The element 
+	 * "savecancel" passes it through the form as hidden field "return_url",
+	 * so it survives a failed save.
+	 * 
+	 * Usage in an action: 
+	 *   $returnUrl = $this->returnUrl();
+	 *   ...
+	 *   return $this->redirect($returnUrl);
+	 * Actions which shall go to a specific page just don't call this.
+	 *
+	 * @param string|array $default Used if there is no usable referer
+	 * @return string|array Local path (without base) or $default
+	 */
+	protected function returnUrl($default = ['action' => 'index']) {
+		$url = $this->request->getData('return_url');
+		
+		// First call of the form: take the referer (path without base)
+		if ($url === null)
+			$url = $this->request->referer(true);
+		
+		// Local paths only (no "//host"), and not the current page itself
+		if (!is_string($url) || $url === '' || $url[0] !== '/' || str_starts_with($url, '//'))
+			$url = null;
+		else if (strtok($url, '?') === $this->request->getPath())
+			$url = null;
+		
+		$this->set('returnUrl', $url);
+		
+		return $url ?? $default;
+	}
+	
 	function _getLanguage() {
 		$this->loadModel('Languages');
 		

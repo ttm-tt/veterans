@@ -74,7 +74,9 @@
 			
 			if (!empty($item['detail'])) {
 				$person = unserialize($item['detail']);
-				$people[] = $person['last_name'] . ', ' . $person['first_name'];
+				// Personal articles of not yet saved people only have person_uid
+				if (isset($person['last_name']))
+					$people[] = $person['last_name'] . ', ' . ($person['first_name'] ?? '');
 			}
 		}
 		

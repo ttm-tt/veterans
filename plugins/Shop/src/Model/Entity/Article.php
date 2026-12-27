@@ -25,23 +25,47 @@ class Article extends Entity
     ];	
 
 	/**
-	 * Virtual fields included in toArray() / JSON.
-	 * "price" is calculated by _getPrice() from shop_article_prices.
+	 * Article names which denote a participant (player, accompanying person,
+	 * coach, volunteer).
 	 */
-	protected $_virtual = ['price'];
+	public const PARTICIPANT_NAMES = ['PLA', 'ACC', 'COA', 'VOL'];
 
 	/**
-	 * Virtual field "price": the price valid today.
-	 *
-	 * If the price was already loaded from the database (e.g. via
-	 * ArticlesTable::findWithPrice()), use that value. A dirty value
-	 * (set by patchEntity() from a form) is ignored and recalculated.
+	 * Virtual fields included in toArray() / JSON.
+	 * "price" is calculated by _getPrice() from shop_article_prices.
+	 * "is_participant" is calculated by _getIsParticipant() from name.
 	 */
-	protected function _getPrice($price) {
-		if ($price !== null && !$this->isDirty('price'))
-			return $price;
+	protected $_virtual = ['price', 'is_participant'];
 
-		return $this->getPriceAt(FrozenDate::today());
+	/**
+	 * Virtual field "is_participant": true if name is one of
+	 * PARTICIPANT_NAMES.
+	 */
+	protected function _getIsParticipant() : bool {
+		return in_array($this->name, self::PARTICIPANT_NAMES, true);
+	}
+
+	/**
+	 * Person types (Types.name) allowed for this (personal) article,
+	 * from the "," separated list type_names. Empty: all types.
+	 */
+	public function getTypeNames() : array {
+		$names = trim((string) $this->type_names);
+
+		if ($names === '')
+			return [];
+
+		return array_values(array_filter(array_map('trim', explode(',', $names)), 'strlen'));
+	}
+
+	/**
+	 * Is a person of the given type (Types.name, e.g. "PLA") allowed?
+	 * Empty / NULL type_names allows all.
+	 */
+	public function allowsType(?string $type) : bool {
+		$names = $this->getTypeNames();
+
+		return count($names) === 0 || in_array($type, $names, true);
 	}
 
 	/**
@@ -84,6 +108,20 @@ class Article extends Entity
 		}
 
 		return $current ? $current->price : null;
+	}
+
+	/**
+	 * Virtual field "price": the price valid today.
+	 *
+	 * If the price was already loaded from the database (e.g. via
+	 * ArticlesTable::findWithPrice()), use that value. A dirty value
+	 * (set by patchEntity() from a form) is ignored and recalculated.
+	 */
+	protected function _getPrice($price) {
+		if ($price !== null && !$this->isDirty('price'))
+			return $price;
+
+		return $this->getPriceAt(FrozenDate::today());
 	}
 }
 

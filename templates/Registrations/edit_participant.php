@@ -137,6 +137,89 @@ $(document).ready(function() {
 		return true;
 	});
 	
+	// Article units of the order (div.item-unit, one per item):
+	// - assigned:   uncheck  -> unassigned
+	// - unassigned: check    -> assigned
+	// - other:      display only
+	// - deleted:    check    -> back to where it came from (data-target)
+	// - trash icon (root, INVO only) -> deleted
+	// On submit each unit whose box changed is sent as Units[i][oa] / Units[i][box].
+	var boxes = {
+		assigned:   $('fieldset#items-assigned'),
+		unassigned: $('fieldset#items-unassigned'),
+		other:      $('fieldset#items-other'),
+		deleted:    $('fieldset#items-deleted')
+	};
+	
+	function placeUnit(unit, box) {
+		unit.attr('data-box', box);
+		
+		var cb = unit.find('input[type="checkbox"]');
+		cb.prop('checked', box === 'assigned' || box === 'other');
+		cb.toggleClass('readonly', box === 'other');
+		
+		unit.find('a.item-delete').toggle(box !== 'deleted');
+		
+		if (boxes[box] && boxes[box].length) {
+			boxes[box].append(unit);
+			
+			// Show the box, if it was hidden because it was empty.
+			// Assigned and unassigned belong together.
+			boxes[box].show();
+			if (box === 'assigned' || box === 'unassigned') {
+				boxes.assigned.show();
+				boxes.unassigned.show();
+			}
+		}
+	}
+	
+	$('div.item-unit').each(function() {
+		placeUnit($(this), $(this).attr('data-box'));
+	});
+	
+	$(document).on('click', 'div.item-unit input[type="checkbox"]', function() {
+		var unit = $(this).closest('div.item-unit');
+		var box = unit.attr('data-box');
+		
+		if (box === 'other')
+			return false;
+		
+		if (box === 'assigned' && !this.checked)
+			placeUnit(unit, 'unassigned');
+		else if (box === 'unassigned' && this.checked)
+			placeUnit(unit, 'assigned');
+		else if (box === 'deleted' && this.checked)
+			placeUnit(unit, unit.attr('data-target'));
+	});
+	
+	$(document).on('click', 'div.item-unit a.item-delete', function(e) {
+		e.preventDefault();
+		
+		var unit = $(this).closest('div.item-unit');
+		
+		// Restoring brings it back to where it is now
+		unit.attr('data-target', unit.attr('data-box'));
+		placeUnit(unit, 'deleted');
+	});
+	
+	$('form').submit(function() {
+		var form = $(this);
+		var i = 0;
+		
+		form.find('input.unit-change').remove();
+		
+		$('div.item-unit').each(function() {
+			var unit = $(this);
+			if (unit.attr('data-box') === unit.attr('data-initial'))
+				return;
+			
+			form.append($('<input type="hidden" class="unit-change">')
+				.attr('name', 'Units[' + i + '][oa]').val(unit.attr('data-oa')));
+			form.append($('<input type="hidden" class="unit-change">')
+				.attr('name', 'Units[' + i + '][box]').val(unit.attr('data-box')));
+			i++;
+		});
+	});
 });
 
 <?php
@@ -459,25 +542,112 @@ if (false) {
 	</fieldset>
 	
 	<?php if (!$isParticipant) { ?>
-	<fieldset>
-		<legend><?php echo __d('user', 'Items');?></legend>
-		<?php
-			foreach ($articles as $article) {
-				if (!$article['visible'])
+	<?php
+		// The articles of the current order, one entry per item (unit), in four
+		// boxes. Articles which are not in the order don't show up at all,
+		// new articles are not added when editing (OrderUpdate::$allowNewArticles).
+		// - assigned:   personal articles of this person
+		// - unassigned: personal articles without person, which may be assigned
+		//               to this person (type_names)
+		// - other:      non-personal articles (and personal ones of other people)
+		// - deleted:    cancelled articles (root and INVO only)
+		// The boxes are changed by JS, changes are sent as "Units" on submit.
+		$this->loadHelper('Shop.OrderArticle');
+		$this->OrderArticle->prepare($orderRows ?? []);
+		
+		$pid = $registration['person']['id'];
+		$canDelete = $hasRootPrivileges && ($orderStatus ?? null) === 'INVO';
+		
+		$units = [];
+		$i = 0;
+		
+		foreach ($orderRows ?? [] as $oa) {
+			$article = $oa->article;
+			$mine = $article->personal && $oa->person_id == $pid;
+			$open = $article->personal && empty($oa->person_id) && $article->allowsType($personType ?? null);
+			
+			// Box where it belongs to if not cancelled
+			if ($mine)
+				$target = 'assigned';
+			else if ($open)
+				$target = 'unassigned';
+			else if ($article->personal && empty($oa->person_id))
+				$target = null;		// not allowed for this person
+			else
+				$target = 'other';
+			
+			if (!empty($oa->cancelled)) {
+				if (!$canDelete)
 					continue;
-				
-				$aid = $article['id'];
-				$value = (empty($orderarticles[$aid]) ? 0 : $orderarticles[$aid]);
-				
-				echo $this->Form->control('Article.' . $article['name'], array(
-					'label' => $article['description'],
-					'type' => 'checkbox',
-					'checked' => $value ? 'checked' : false,
-					'readonly' => ($hasRootPrivileges ? false : 'readonly')
-				));
+				$box = 'deleted';
+			} else {
+				if ($target === null)
+					continue;
+				$box = $target;
 			}
-		?>		
+			
+			// Assigned / unassigned: the person is clear from the box
+			$label = ($box === 'assigned' || $box === 'unassigned') ? 
+					$oa->description : 
+					$this->OrderArticle->description($oa);
+			
+			for ($q = 0; $q < $oa->quantity; ++$q) {
+				$cbId = 'unit-' . $i++;
+				
+				// Same grid as the other form fields (config/templates.php):
+				// label on the left, then a cell as wide as the text fields
+				// with the checkbox and the trash icon (see onlineentries.css).
+				// The checkbox has no name, it is not part of the form (see JS).
+				// Label: description as stored / from OrderArticleHelper, which
+				// escapes the person name already.
+				$html = '<div class="grid-x grid-margin-x input checkbox item-unit" ' .
+						'data-oa="' . $oa->id . '" ' .
+						'data-box="' . $box . '" ' .
+						'data-initial="' . $box . '" ' .
+						'data-target="' . ($target ?? 'other') . '">';
+				$html .= '<label class="cell small-12 medium-3 middle" for="' . $cbId . '">' . $label . '</label>';
+				$html .= '<div class="cell small-12 medium-9 large-6 item-unit-control">';
+				$html .= '<input type="checkbox" id="' . $cbId . '"' . 
+						(($box === 'assigned' || $box === 'other') ? ' checked="checked"' : '') . '>';
+				
+				// Trash icon (if allowed), right aligned
+				if ($canDelete)
+					$html .= '<a href="#" class="item-delete" title="' . h(__('Delete')) . '">&#128465;</a>';
+				
+				$html .= '</div></div>';
+				
+				$units[$box][] = $html;
+			}
+		}
+		
+		// JS adds the changed units as hidden fields Units[i][oa] / Units[i][box]
+		$this->Form->unlockField('Units');
+		
+		// Empty boxes are hidden, but stay in the page, so JS can show them
+		// again when a unit is moved there (e.g. restored).
+		// Assigned and unassigned are shown / hidden together.
+		$hidden = ' style="display: none;"';
+		$hidePersonal = empty($units['assigned']) && empty($units['unassigned']);
+		$hideOther = empty($units['other']);
+	?>
+	<fieldset id="items-assigned"<?= $hidePersonal ? $hidden : '' ?>>
+		<legend><?php echo __d('user', 'Personalized Items (assigned)');?></legend>
+		<?= implode('', $units['assigned'] ?? []) ?>
 	</fieldset>
+	<fieldset id="items-unassigned"<?= $hidePersonal ? $hidden : '' ?>>
+		<legend><?php echo __d('user', 'Personalized Items (unassigned)');?></legend>
+		<?= implode('', $units['unassigned'] ?? []) ?>
+	</fieldset>
+	<fieldset id="items-other"<?= $hideOther ? $hidden : '' ?>>
+		<legend><?php echo __d('user', 'Other Items');?></legend>
+		<?= implode('', $units['other'] ?? []) ?>
+	</fieldset>
+	<?php if ($canDelete) { ?>
+	<fieldset id="items-deleted"<?= empty($units['deleted']) ? $hidden : '' ?>>
+		<legend><?php echo __d('user', 'Deleted Items');?></legend>
+		<?= implode('', $units['deleted'] ?? []) ?>
+	</fieldset>
+	<?php } ?>
 	<?php } ?>
 <?php 
 	echo $this->element('savecancel');

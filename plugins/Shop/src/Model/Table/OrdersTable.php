@@ -39,6 +39,41 @@ class OrdersTable extends ShopAppModelTable {
 		$this->belongsTo('Shop.OrderStatus', ['foreignKey' => 'order_status_id']);
 	}
 	
+	/**
+	 * Format invoice_no_prefix / invoice_no_postfix of the order settings.
+	 * 
+	 * These are strftime formats (e.g. "%Y-"). strftime() is deprecated
+	 * since PHP 8.1, so the common conversions are mapped to date().
+	 * Other characters are copied literally.
+	 */
+	public static function formatInvoiceAffix(?string $format, ?int $time = null) : string {
+		if (empty($format))
+			return '';
+		
+		$time = $time ?? time();
+		
+		// strftime => date, %C, %j and %% are handled below
+		$map = [
+			'%Y' => 'Y', '%y' => 'y',
+			'%m' => 'm', '%d' => 'd', '%e' => 'j',
+			'%H' => 'H', '%M' => 'i', '%S' => 's'
+		];
+		
+		return preg_replace_callback('/%./', function($m) use ($map, $time) {
+			if ($m[0] === '%%')
+				return '%';
+			if ($m[0] === '%C')
+				return sprintf('%02d', intdiv((int) date('Y', $time), 100));
+			if ($m[0] === '%j')
+				return sprintf('%03d', (int) date('z', $time) + 1);
+			if (isset($map[$m[0]]))
+				return date($map[$m[0]], $time);
+			
+			// Unknown conversion: keep it
+			return $m[0];
+		}, $format);
+	}
+	
 	private $oldData;
 
 	// Remember old values

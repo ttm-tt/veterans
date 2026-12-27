@@ -74,6 +74,8 @@ function addVariant() {
 					echo $this->Form->control('name');
 					echo $this->Form->control('description', ['type' => 'translate']);
 					echo $this->Form->control('visible', array('type' => 'checkbox'));
+					echo $this->Form->control('personal', array('type' => 'checkbox', 'label' => __('Personalized (bound to one person)')));
+					echo $this->Form->control('type_names', array('label' => __('Types')));
 					echo $this->Form->control('sort_order',array('label' =>  __('Sort Order')));
 				?>
 			</div>

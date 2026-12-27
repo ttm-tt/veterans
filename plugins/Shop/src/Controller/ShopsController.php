@@ -6,6 +6,7 @@ use App\Model\Table\GroupsTable;
 use App\Model\Table\UsersTable;
 
 use Shop\Model\Table\OrderStatusTable;
+use Shop\Model\Table\OrdersTable;
 
 use Cake\Mailer\Email;
 use CakePdf\Pdf\CakePdf;
@@ -38,7 +39,8 @@ class ShopsController extends ShopAppController {
 		
 		$this->loadComponent('Wizard.Wizard');
 		// TODO: The following as parameter to the above call
-		$this->Wizard->cancelUrl = '/register';
+		// Named route instead of '/register', so the url contains {ds}
+		$this->Wizard->cancelUrl = ['_name' => 'register'];
 		$this->Wizard->autoAdvance = false;
 		$this->Wizard->steps = array(
 			'people', 
@@ -609,6 +611,9 @@ class ShopsController extends ShopAppController {
 					return;
 				}
 			}
+			
+			// Give person a nique id so we can refer to it later
+			$person['uniqid'] = uniqid();
 				
 			$this->Cart->addPerson($person);
 
@@ -973,6 +978,50 @@ class ShopsController extends ShopAppController {
 		$people = $this->Cart->getPeople();
 		
 		$this->set('people', $people);
+		
+		// People already in the database, for personal articles
+		$this->set('dbPeople', $this->_getUserPeople());
+	}
+
+
+	// People in the database the logged in user may select for personal
+	// articles: created by the user and registered (not cancelled) for this 
+	// tournament. 
+	// Returns [id => ['display_name' => ..., 'type' => Types.name]]
+	private function _getUserPeople() : array {
+		if (empty($this->_user))
+			return [];
+		
+		$tid = $this->request->getSession()->read('Tournaments.id');
+		
+		$this->loadModel('People');
+		
+		$rows = $this->People->find()
+			->select([
+				'id' => 'People.id', 
+				'display_name' => 'People.display_name', 
+				'type' => 'Types.name'
+			])
+			->innerJoinWith('Registrations', fn($q) => $q->where([
+				'Registrations.tournament_id' => $tid,
+				'Registrations.cancelled IS' => null
+			]))
+			->innerJoinWith('Registrations.Types')
+			->where(['People.user_id' => $this->_user['id']])
+			->order(['People.display_name' => 'ASC'])
+			->disableHydration()
+			->all();
+		
+		// Keyed by id, so multiple registrations don't matter
+		$people = [];
+		foreach ($rows as $r) {
+			$people[(int) $r['id']] = [
+				'display_name' => $r['display_name'],
+				'type' => $r['type']
+			];
+		}
+		
+		return $people;
 	}
 
 
@@ -1020,6 +1069,10 @@ class ShopsController extends ShopAppController {
 		if ($variant === null) {
 			$this->loadModel('Shop.Articles');
 			$newArticle = $this->Articles->find('all', array(
+				// Price is calculated from the contained prices
+				'contain' => array(
+					'ArticlePrices'
+				),
 				'conditions' => array(
 					'Articles.id' => $key
 				)
@@ -1028,6 +1081,8 @@ class ShopsController extends ShopAppController {
 			$this->loadModel('Shop.Articles');
 			$newArticle = $this->Articles->find('all', array(
 				'contain' => array(
+					// Price is calculated from the contained prices
+					'ArticlePrices',
 					'ArticleVariants' => array(
 						'conditions' => array(
 							'ArticleVariants.id' => $variant
@@ -1040,7 +1095,36 @@ class ShopsController extends ShopAppController {
 			))->first();
 		}
 
-		$this->Cart->addArticle($newArticle->toArray());
+		// Personal articles: the (new) person in the cart, identified by its uniqid
+		$personUid = $data['person_uid'] ?? null;
+		if ($personUid === '' || $personUid === 'none')
+			$personUid = null;
+
+		// Personal articles: a person in the database. 
+		// Only people the logged in user may select.
+		$personId = $data['person_id'] ?? null;
+		if ($personId === '' || $personId === 'none')
+			$personId = null;
+		
+		// Type of the selected person, null if not found
+		$personType = null;
+		
+		if ($personId !== null) {
+			$personId = (int) $personId;
+			$personType = $this->_getUserPeople()[$personId]['type'] ?? null;
+			
+			if ($personType === null)
+				$personId = null;
+		} else if ($personUid !== null) {
+			foreach ($this->Cart->getPeople() as $p) {
+				if (($p['uniqid'] ?? null) === $personUid)
+					$personType = $p['type'] ?? null;
+			}
+		}
+		
+		// Personal articles: only for allowed person types (type_names)
+		if (!$newArticle->personal || $newArticle->allowsType($personType))
+			$this->Cart->addArticle($newArticle->toArray(), $personUid, $personId);
 
 		$items = $this->Cart->getItems();
 
@@ -1099,6 +1183,14 @@ class ShopsController extends ShopAppController {
 
 		$address = $this->Cart->getAddress();
 
+		// Logged in user: take the billing address of the last order
+		if (empty($address) && !empty($this->_user))
+			$address = $this->_getUserAddress();
+
+		// Prefill the form, which takes its values from the request data
+		if (!empty($address) && empty($this->request->getData()))
+			$this->request = $this->request->withParsedBody($address);
+
 		$this->set('countries', $this->Countries->find('list', array(
 			'fields' => array('id', 'name'),
 			'order' => ['name' => 'ASC']
@@ -1129,6 +1221,37 @@ class ShopsController extends ShopAppController {
 			'fields' => array('id', 'iso_code_2'),
 			'order' => array('iso_code_2' => 'ASC')
 		))->toArray());		
+	}
+
+
+	// Billing address of the last order of any user with the email address
+	// of the logged in user (email is not unique), and that email address
+	private function _getUserAddress() : array {
+		$this->loadModel('Shop.Orders');
+		
+		$email = $this->_user['email'] ?: $this->_user['username'];
+		
+		// Inner joins: only orders of a user with that email which have
+		// a billing address
+		$order = $this->Orders->find()
+			->innerJoinWith('Users', fn($q) => $q->where(['Users.email' => $email]))
+			->contain(['InvoiceAddresses' => ['joinType' => 'INNER']])
+			->order(['Orders.id' => 'DESC'])
+			->first();
+		
+		$address = [];
+		
+		if (!empty($order->invoice_address)) {
+			// All fields except those belonging to the old record
+			$address = array_diff_key(
+				$order->invoice_address->toArray(), 
+				array_flip(['id', 'order_id', 'created', 'modified'])
+			);
+		}
+		
+		$address['email'] = $email;
+		
+		return $address;
 	}
 
 
@@ -2002,7 +2125,7 @@ class ShopsController extends ShopAppController {
 	public function _success($id) {
 		if (empty($id)) {
 			$this->MultipleFlash->setFlash(__d('user', 'The order was not found'), 'error');
-			return $this->redirect('/register');
+			return $this->redirect(['_name' => 'register']);
 		}
 		
 		// Reset wizard and clear shopping cart
@@ -2559,8 +2682,8 @@ class ShopsController extends ShopAppController {
 			file_put_contents('/tmp/xxxnoaddress-' . time(), print_r($this->Cart, true));
 		}		
 		
-		$invoice_prefix = strftime($this->_shopSettings['invoice_no_prefix'], time());
-		$invoice_postfix = strftime($this->_shopSettings['invoice_no_postfix'], time());
+		$invoice_prefix = OrdersTable::formatInvoiceAffix($this->_shopSettings['invoice_no_prefix']);
+		$invoice_postfix = OrdersTable::formatInvoiceAffix($this->_shopSettings['invoice_no_postfix']);
 
 		$invoice_no = $this->Orders->find()
 				->select(['invoice_no' => 'MAX(invoice_no)'])
@@ -2595,6 +2718,28 @@ class ShopsController extends ShopAppController {
 		$data['order_articles'] = array();
 
 		foreach ($this->Cart->getItems() as $item) {
+			// Personal articles: one order article for one person.
+			// Either the person is already in the database (person_id), or 
+			// it is a new one (person_uid). The latter has no id yet,
+			// so keep the uid in detail until _saveCart() has created
+			// the person and can set person_id.
+			if (!empty($item['person_id']) || !empty($item['person_uid'])) {
+				$data['order_articles'][] = array(
+					'article_id' => $item['article_id'],
+					'article_variant_id' => $item['article_variant_id'],
+					'person_id' => empty($item['person_id']) ? null : $item['person_id'],
+					'detail' => empty($item['person_uid']) ? null : serialize(['person_uid' => $item['person_uid']]),
+					'description' => $item['description'],
+					'quantity' => 1,
+					'price' => $item['price'],
+					'total' => $item['price'],
+				);
+
+				$data['total'] += $item['price'];
+
+				continue;
+			}
+
 			$detail = null;
 
 			switch ($item['name']) {
@@ -2854,6 +2999,9 @@ class ShopsController extends ShopAppController {
 			'conditions' => ['variant_type' => 'Events']
 		))->toArray();		
 
+		// uniqid of new people => their person_id, for personal articles
+		$pidByUid = array();
+
 		foreach ($registrations as $registration) {
 			$events = array('S', 'D', 'X', 'T');
 			if ( !empty($registration['person']['variant_id']) && 
@@ -2875,6 +3023,38 @@ class ShopsController extends ShopAppController {
 				$this->log('Cannot update OrderArticle.person_id', 'error');
 				$this->log(print_r($oa->getErrors(), true));
 				
+				$db->rollback();
+				return false;
+			}
+
+			if (!empty($registration['person']['uniqid']))
+				$pidByUid[$registration['person']['uniqid']] = $pid;
+		}
+
+		// Personal articles of new people: now that the people exist,
+		// replace the temporary person_uid by the person_id
+		$personalArticles = $this->OrderArticles->find('all', [
+			'conditions' => [
+				'order_id' => $id,
+				'person_id IS' => null,
+				'detail IS NOT' => null
+			]
+		]);
+
+		foreach ($personalArticles as $oa) {
+			$detail = unserialize($oa->detail);
+			$puid = is_array($detail) ? ($detail['person_uid'] ?? null) : null;
+
+			if ($puid === null || !isset($pidByUid[$puid]))
+				continue;
+
+			$oa->person_id = $pidByUid[$puid];
+			$oa->detail = null;
+
+			if (!$this->OrderArticles->save($oa)) {
+				$this->log('Cannot update OrderArticle.person_id of personal article', 'error');
+				$this->log(print_r($oa->getErrors(), true));
+
 				$db->rollback();
 				return false;
 			}
@@ -3017,8 +3197,8 @@ class ShopsController extends ShopAppController {
 		// Skip first line
 		// fgets($file);
 		
-		$invoice_prefix = strftime($this->_shopSettings['invoice_no_prefix'], time());
-		$invoice_postfix = strftime($this->_shopSettings['invoice_no_postfix'], time());
+		$invoice_prefix = OrdersTable::formatInvoiceAffix($this->_shopSettings['invoice_no_prefix']);
+		$invoice_postfix = OrdersTable::formatInvoiceAffix($this->_shopSettings['invoice_no_postfix']);
 
 		$invoice_no = $this->Orders->find()
 				->select(['invoice_no' => 'MAX(invoice_no)'])

@@ -40,6 +40,10 @@ $(document).ready(function() {
 	if (empty($cancel))
 		$cancel = __d('user', 'Cancel');
 
+	// Page to go back to after save / cancel, see AppController::returnUrl()
+	if (!empty($returnUrl) && is_string($returnUrl))
+		echo $this->Form->hidden('return_url', ['value' => $returnUrl]);
+
 	$this->Form->templater()->push();
 	$this->Form->templater()->add(['submitContainer' => '{{content}}']);
 	

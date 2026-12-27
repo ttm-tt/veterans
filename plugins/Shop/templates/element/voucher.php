@@ -94,6 +94,10 @@ use App\Model\Table\TypesTable;
 			$total = 0.;
 			$fee = 0.;
 			$i = 0;
+			
+			// Display text "Description, Variant (Person)"
+			$this->loadHelper('Shop.OrderArticle');
+			$this->OrderArticle->prepare($items);
 		
 			foreach ($items as $item) {
 				if ($item['quantity'] == 0)
@@ -116,7 +120,7 @@ use App\Model\Table\TypesTable;
 				echo '<tr ' . $class . '>';
 				echo '<td>' . $i . '</td>';
 				echo '<td>' . $item['quantity'] . '</td>';
-				echo '<td>' . $item['description'] . '</td>';
+				echo '<td>' . $this->OrderArticle->description($item) . '</td>';
 				echo '</tr>';	
 			}
 		?>

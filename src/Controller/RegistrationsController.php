@@ -1529,8 +1529,11 @@ class RegistrationsController extends AppController {
 	}
 
 	function edit($id = null) {
+		// Back to the page we came from (e.g. orders/view), default index
+		$returnUrl = $this->returnUrl();
+		
 		if ($this->request->getData('cancel') !== null)
-			return $this->redirect(array('action' => 'index'));
+			return $this->redirect($returnUrl);
 
 		if (!$id) {
 			$this->MultipleFlash->setFlash(__('Invalid registration'), 'error');
@@ -1676,7 +1679,11 @@ class RegistrationsController extends AppController {
 			else
 				$items = array();
 
-			if ($commit && !$this->OrderUpdate->editParticipant($id, $items)) {
+			// Changed article units (assign / unassign / delete / restore), 
+			// see edit_participant.php
+			$units = (isset($data['Units']) && is_array($data['Units'])) ? $data['Units'] : [];
+
+			if ($commit && !$this->OrderUpdate->editParticipant($id, $items, $units)) {
 				$this->MultipleFlash->setFlash(__('Could not update order'), 'error');
 				$commit = false;
 			}
@@ -1684,7 +1691,7 @@ class RegistrationsController extends AppController {
 			if ($commit) {
 				if ($db->commit()) {
 					$this->MultipleFlash->setFlash(__('Registration updated'), 'success');
-					return $this->redirect(array('action' => 'index'));		
+					return $this->redirect($returnUrl);
 				}
 				
 				$this->MultipleFlash->setFlash(__('Could not save changes'), 'error');

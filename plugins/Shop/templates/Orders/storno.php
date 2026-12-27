@@ -48,8 +48,9 @@ use Cake\Core\Configure;
 		if ( !empty($oa['detail']) ) {
 			$detail = unserialize($oa['detail']);
 			
-			if (!empty($detail))
-				$oa['sortkey'] = $detail['last_name'] . ', ' . $detail['first_name'];
+			// Personal articles of not yet saved people only have person_uid
+			if (isset($detail['last_name']))
+				$oa['sortkey'] = $detail['last_name'] . ', ' . ($detail['first_name'] ?? '');
 		}
 
 		if ($articles[$oa->article_id]['name'] == 'PLA') {

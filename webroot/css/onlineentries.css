@@ -631,6 +631,39 @@ th.conceal, td.conceal {
 	overflow: hidden;
 }
 
+/* 
+ * Checkboxes which cannot be changed. "readonly" does not work for checkboxes,
+ * so they need onclick="return false;" in addition to class "readonly".
+ * Unlike "disabled" the value is still submitted.
+ */
+input[type="checkbox"].readonly,
+label:has(> input[type="checkbox"].readonly) {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+/* 
+ * Article units with a trash icon (edit_participant): 
+ * the width comes from the grid classes (same as the text fields), 
+ * inside the cell the checkbox is on the left, the trash icon right aligned
+ */
+div.item-unit .item-unit-control {
+	display: flex;
+	align-items: center;
+}
+
+div.item-unit .item-unit-control > input[type="checkbox"] {
+	margin: 0;
+}
+
+div.item-unit .item-unit-control > a.item-delete {
+	margin-left: auto;
+	padding: 0 0.25rem;
+	font-size: 1.5rem;
+	line-height: 1;
+	text-decoration: none;
+}
+
 /* X-Small only, not part of foundation */
 @media screen and (max-width: 24.9375em) {		
 	div .date select {

@@ -15,6 +15,7 @@ namespace Shop\Controller\Component;
 
 use Cake\Controller\Component;
 use Cake\Event\Event;
+use Cake\ORM\TableRegistry;
 
 class CartComponent extends Component {
 	public $components = array('Wizard.Wizard');
@@ -60,8 +61,30 @@ class CartComponent extends Component {
 	}
 
 
-	public function getPeople() {
-		return $this->cart['People'];
+	public function getPeople(string | array $type = null) : array {
+		if ($type === null || $type === '' || $type === [])
+			return $this->cart['People'];
+		else if (is_string($type)) {
+			$ret = [];
+			foreach ($this->cart['People'] as $p) {
+				if ($p['type'] === $type)
+					$ret[] = $p;
+			}
+			
+			return $ret;
+		} else if (is_array($type)) {
+			$ret = [];
+			foreach ($type as $t) {
+				foreach ($this->cart['People'] as $p) {
+					if ($p['type'] === $t)
+						$ret[] = $p;
+				}
+			}
+			
+			return $ret;
+		}
+		
+		return [];
 	}
 
 
@@ -70,6 +93,7 @@ class CartComponent extends Component {
 		$this->getController()->loadModel('Shop.ArticleVariants');
 
 		$article = $this->getController()->Articles->find('all', array(
+			// Price is calculated from the contained prices
 			'contain' => array(
 				'ArticlePrices'
 			),
@@ -113,6 +137,15 @@ class CartComponent extends Component {
 			)
 		))->first();
 
+		// Remove personal articles of this person
+		$uid = $this->cart['People'][$idx]['uniqid'] ?? null;
+		if (!empty($uid)) {
+			foreach ($this->cart['Items'] as $k => $item) {
+				if (($item['person_uid'] ?? null) === $uid)
+					unset($this->cart['Items'][$k]);
+			}
+		}
+
 		// Update people details
 		unset($this->cart['People'][$idx]);
 		$this->cart['People'] = array_values($this->cart['People']);
@@ -128,19 +161,87 @@ class CartComponent extends Component {
 	}
 
 
-	public function addArticle($newArticle) {
+	/**
+	 * Add an article to the cart.
+	 *
+	 * Personal articles (personal == true) belong to exactly one person:
+	 * either a new person in the cart ($personUid, the person's uniqid)
+	 * or a person already in the database ($personId). Only the key carries
+	 * a prefix ('u' / 'p'), the fields person_uid / person_id hold the
+	 * plain values. A personal article can be added only once per person.
+	 *
+	 * @return bool false if the article could not be added
+	 */
+	public function addArticle($newArticle, ?string $personUid = null, ?int $personId = null) : bool {
 		// key is a combination of article id and options
 		$article_id = $newArticle['id'];
 		$variant_id = null;
 
 		$key = '' . $newArticle['id'];
+		
+		// Only the plain description is stored (shop_order_articles.description).
+		// Variant and person are added for display only, see OrderArticleHelper.
 		$description = $newArticle['description'];
+		$displayDescription = $description;
 
 		if (!empty($newArticle['article_variants'])) {
 			$key .= 'v' . $newArticle['article_variants'][0]['id'];
 			$variant_id = $newArticle['article_variants'][0]['id'];
-			$description .= ', ' . $newArticle['article_variants'][0]['description'];
+			
+			// "Description, Variant 1, Variant 2"
+			foreach ($newArticle['article_variants'] as $v)
+				$displayDescription .= ', ' . $v['description'];
 		}
+
+		$personal = !empty($newArticle['personal']);
+		$personName = null;
+
+		if ($personal) {
+			// Exactly one of person_uid and person_id
+			if (empty($personUid) === empty($personId))
+				return false;
+
+			if (!empty($personUid)) {
+				$person = $this->_findPersonByUid($personUid);
+				if ($person === null)
+					return false;
+
+				$key .= 'u' . $personUid;
+				
+				// Same as People.display_name: "Last, First"
+				$personName = 
+					$person['display_name'] ?? 
+					(($person['last_name'] ?? '') . ', ' . ($person['first_name'] ?? ''))
+				;
+			} else {
+				// Person in the database. The caller has to check that the 
+				// person may be selected (belongs to the user)
+				$personName = TableRegistry::getTableLocator()->get('People')
+						->find()
+						->select(['display_name'])
+						->where(['id' => $personId])
+						->first()
+						?->display_name;
+				
+				if ($personName === null)
+					return false;
+
+				$key .= 'p' . $personId;
+			}
+
+			$personName = trim($personName, " ,");
+
+			// "Description, Variant (Person)", names are user input
+			if ($personName !== '')
+				$displayDescription .= ' (' . h($personName) . ')';
+		} else {
+			$personUid = null;
+			$personId = null;
+		}
+
+		// Personal articles only once per person
+		if ($personal && isset($this->cart['Items'][$key]))
+			return true;
 
 		if (!isset($this->cart['Items'][$key])) {
 			$price = $newArticle['price'];
@@ -160,9 +261,13 @@ class CartComponent extends Component {
 				array(
 					'article_id' => $article_id,
 					'article_variant_id' => $variant_id,
+					'person_uid' => $personUid,
+					'person_id' => $personId,
+					'person_name' => $personName,
 					'key' => $key,
 					'quantity' => 0,
 					'description' => $description,
+					'display_description' => $displayDescription,
 					'price' => $price,
 					'total' => 0,
 					'cancellation_fee' => 0
@@ -171,6 +276,19 @@ class CartComponent extends Component {
 		}
 
 		$this->setQuantity($key, $this->cart['Items'][$key]['quantity'] + 1);
+
+		return true;
+	}
+
+
+	// Find a (new) person in the cart by its uniqid
+	private function _findPersonByUid(string $uid) : ?array {
+		foreach ($this->cart['People'] as $p) {
+			if (($p['uniqid'] ?? null) === $uid)
+				return $p;
+		}
+
+		return null;
 	}
 
 
@@ -192,6 +310,12 @@ class CartComponent extends Component {
 
 	public function setQuantity($key, $quantity) {
 		if (isset($this->cart['Items'][$key])) {
+			$item = $this->cart['Items'][$key];
+
+			// Personal articles: one per person
+			if (!empty($item['person_uid']) || !empty($item['person_id']))
+				$quantity = min($quantity, 1);
+
 			$this->cart['Items'][$key]['quantity'] = $quantity;
 
 			$this->_calculatePrice($key);

@@ -138,6 +138,13 @@ class OrdersController extends ShopAppController {
 				$this->request->getSession()->write('Shop.Orders.duplicates', $this->request->getQuery('duplicates'));
 		}	
 		
+		if ($this->request->getQuery('unassigned') !== null) {
+			if ($this->request->getQuery('unassigned') === 'all')
+				$this->request->getSession()->delete('Shop.Orders.unassigned');
+			else
+				$this->request->getSession()->write('Shop.Orders.unassigned', $this->request->getQuery('unassigned'));
+		}	
+		
 		if ($this->request->getQuery('user_id') !== null) {
 			if ($this->request->getQuery('user_id') === 'all')
 				$this->request->getSession()->delete('Users.id');
@@ -203,6 +210,30 @@ class OrdersController extends ShopAppController {
 		// Filter by user
 		if ($this->request->getSession()->check('Users.id'))
 			$conditions['Orders.user_id'] = $this->request->getSession()->read('Users.id');
+		
+		// Filter paid or invoiced orders with ('yes') or without ('no') 
+		// a personal article without person
+		if ($this->request->getSession()->check('Shop.Orders.unassigned')) {
+			$conditions['Orders.order_status_id IN'] = [
+				OrderStatusTable::getPaidId(),
+				OrderStatusTable::getInvoiceId()
+			];
+			
+			$unassigned = $this->OrderArticles->find()
+				->select('OrderArticles.order_id')
+				->distinct()
+				->innerJoinWith('Articles', fn($q) => $q->where(['Articles.personal' => true]))
+				->where([
+					'OrderArticles.person_id IS' => null,
+					'OrderArticles.cancelled IS' => null
+				]);
+			
+			// Own array, as 'Orders.id IN' may be used by the article filter
+			if ($this->request->getSession()->read('Shop.Orders.unassigned') === 'no')
+				$conditions[] = ['Orders.id NOT IN' => $unassigned];
+			else
+				$conditions[] = ['Orders.id IN' => $unassigned];
+		}
 
 		$this->paginate = array(
 			'order' => array('Orders.created' => 'DESC'),
@@ -328,6 +359,14 @@ class OrdersController extends ShopAppController {
 		$this->set('last_name', $this->request->getSession()->read('Shop.InvoiceAddresses.last_name'));
 		
 		$this->set('duplicates', $this->request->getSession()->read('Shop.Orders.duplicates'));
+		
+		$this->set('unassigned', $this->request->getSession()->read('Shop.Orders.unassigned'));
+		
+		// Filter "unassigned articles" only if there are personal articles
+		$this->set('hasPersonalArticles', $this->Articles->exists([
+			'tournament_id' => $tid,
+			'personal' => true
+		]));
 		
 		$tmp = $this->Orders->find('all', array(
 			'fields' => ['method' => 'DISTINCT payment_method'],

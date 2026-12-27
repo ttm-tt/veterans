@@ -33,7 +33,40 @@ $(document).ready(function() {
 	$('select#person-ptt-class').trigger('change');
 });
 	
+// Show only items allowed for the selected type:
+// non-personal items always, personal items only if a type is selected
+// and allowed (data-types empty: all types). Hidden items are unchecked.
+function filterItems() {
+	var type_id = $('#type-id').val();
+
+	$('fieldset#items div.item').each(function() {
+		var personal = $(this).data('personal') == 1;
+		var types = String($(this).data('types') || '');
+		var show = true;
+
+		if (personal) {
+			if (!type_id)
+				show = false;
+			else if (types !== '')
+				show = types.split(',').indexOf(String(type_id)) >= 0;
+		}
+
+		if (show) {
+			$(this).show();
+		} else {
+			$(this).find('input[type="checkbox"]').prop('checked', false);
+			$(this).hide();
+		}
+	});
+}
+
+$(document).ready(function() {
+	filterItems();
+});
+
 function onChangeType() {
+	filterItems();
+
 	var type_id = $('#type-id').val();
 	if (type_id == <?php echo TypesTable::getPlayerId();?>) {
 		$('#person-dob').parent().show();
@@ -215,10 +248,22 @@ $(document).ready(function() {
 				if (!$article['visible'])
 					continue;
 				
+				// Personal articles are shown only for allowed types, see filterItems().
+				// $typeIds (view var): Types.name => Types.id
+				$allowedIds = [];
+				foreach ($article->getTypeNames() as $name) {
+					if (isset($typeIds[$name]))
+						$allowedIds[] = $typeIds[$name];
+				}
+				
+				echo '<div class="item" ' . 
+						'data-personal="' . ($article->personal ? 1 : 0) . '" ' .
+						'data-types="' . implode(',', $allowedIds) . '">';
 				echo $this->Form->control('Article.' . $article['name'], array(
 					'label' => $article['description'],
 					'type' => 'checkbox'
 				));
+				echo '</div>';
 			}
 		?>
 	</fieldset>

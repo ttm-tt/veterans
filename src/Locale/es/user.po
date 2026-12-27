@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: veterans\n"
-"POT-Creation-Date: 2026-12-21 11:04+0100\n"
-"PO-Revision-Date: 2026-12-21 11:56+0100\n"
+"POT-Creation-Date: 2026-12-27 09:16+0100\n"
+"PO-Revision-Date: 2026-12-27 11:42+0100\n"
 "Last-Translator: Christoph Theis <theis@gmx.at>\n"
 "Language-Team: EMAIL@ADDRESS\n"
 "Language: es\n"
@@ -134,6 +134,291 @@ msgstr "Su perfil no se pudo guardar"
 msgid "A password has been sent"
 msgstr "Una contraseña ha sido enviada"
 
+#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:69
+#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:197
+msgid "Unknown registration"
+msgstr "Inscripción desconocido"
+
+#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:86
+msgid "Illegal type"
+msgstr "Tipo ilegal"
+
+#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:97
+msgid "Unknown user"
+msgstr "Usuario desconocido"
+
+#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:171
+msgid "The order could be be stored"
+msgstr "El pedido nuevo no se pudo guardar"
+
+#: plugins/Shop/src/Controller/OrdersController.php:1401
+msgid "[{0}] Cancellation of registration {1} from {2}"
+msgstr "[{0}] Anulación de su inscripción {1} de {2}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:202
+#: templates/Registrations/index.php:236
+msgid "Player"
+msgstr "Jugador"
+
+#: plugins/Shop/src/Controller/ShopsController.php:204
+msgid "Accompanying Person"
+msgstr "Acompañante"
+
+#: plugins/Shop/src/Controller/ShopsController.php:206
+msgid "Coach"
+msgstr "Entrenador"
+
+#: plugins/Shop/src/Controller/ShopsController.php:238
+#: plugins/Shop/src/Controller/ShopsController.php:258
+#: plugins/Shop/src/Controller/ShopsController.php:712
+#: plugins/Shop/src/Controller/ShopsController.php:731
+msgid ""
+"You cannot register players after registration closed for players on {0}"
+msgstr ""
+"No se puede registrar a las personas después de registrarse cerrado {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:246
+#: plugins/Shop/src/Controller/ShopsController.php:718
+msgid ""
+"You cannot register players at the moment. Registration will open soon. "
+"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
+msgstr ""
+"No se puede inscribir jugadores en este momento. La inscripción se abrirá "
+"pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener más "
+"información."
+
+#: plugins/Shop/src/Controller/ShopsController.php:251
+#: plugins/Shop/src/Controller/ShopsController.php:726
+msgid ""
+"You cannot register players before registration opens for players on {0}"
+msgstr "No se puede registrar a los jugadores antes de registrarse abra {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:272
+#: plugins/Shop/src/Controller/ShopsController.php:292
+#: plugins/Shop/src/Controller/ShopsController.php:743
+#: plugins/Shop/src/Controller/ShopsController.php:762
+msgid ""
+"You cannot register accompanying people after registration closed for "
+"accompanying people on {0}"
+msgstr ""
+"No se puede inscribir a acompañantes después del cierre de la inscripción de "
+"acompañantes el {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:280
+#: plugins/Shop/src/Controller/ShopsController.php:749
+msgid ""
+"You cannot register accompanying people at the moment. Registration will "
+"open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more "
+"information."
+msgstr ""
+"No se puede inscribir acompañantes en este momento. La inscripción se abrirá "
+"pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener más "
+"información."
+
+#: plugins/Shop/src/Controller/ShopsController.php:285
+#: plugins/Shop/src/Controller/ShopsController.php:757
+msgid ""
+"You cannot register accompanying people before registration opens for "
+"accompanying people on {0}"
+msgstr ""
+"No se puede inscribir a acompañantes antes de la apertura de la inscripción "
+"de acompañantes el {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:306
+#: plugins/Shop/src/Controller/ShopsController.php:326
+#: plugins/Shop/src/Controller/ShopsController.php:774
+#: plugins/Shop/src/Controller/ShopsController.php:793
+msgid ""
+"You cannot register coaches after registration closed for coaches on {0}"
+msgstr ""
+"No se puede inscribir a entrenadores después del cierre de la inscripción de "
+"entrenadores el {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:314
+#: plugins/Shop/src/Controller/ShopsController.php:780
+msgid ""
+"You cannot register coaches at the moment. Registration will open soon. "
+"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
+msgstr ""
+"No se puede inscribir entrenadores en este momento. La inscripción se abrirá "
+"pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener más "
+"información."
+
+#: plugins/Shop/src/Controller/ShopsController.php:319
+#: plugins/Shop/src/Controller/ShopsController.php:788
+msgid ""
+"You cannot register coaches before registration opens for coaches on {0}"
+msgstr ""
+"No se puede inscribir a entrenadores antes de la apertura de la inscripción "
+"de entrenadores el {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:337
+msgid "The registration for players has been closed"
+msgstr "La inscripción para jugadores ha sido cerrada"
+
+#: plugins/Shop/src/Controller/ShopsController.php:346
+msgid ""
+"Players are already sold out and adding more will put your registration on "
+"the waiting list"
+msgstr ""
+"Los jugadores ya están agotadas y añadiendo más pondrá su inscripción en la "
+"lista de espera"
+
+#: plugins/Shop/src/Controller/ShopsController.php:355
+#: plugins/Shop/src/Controller/ShopsController.php:373
+msgid "The registration for accompanying persons has been closed"
+msgstr "La inscripción para acompañantes adicional ha sido cerrada"
+
+#: plugins/Shop/src/Controller/ShopsController.php:364
+msgid ""
+"Accompanying persons are already sold out and adding more will put your "
+"registration on the waiting list"
+msgstr ""
+"Los acompañantes ya están agotadas y añadiendo más pondrá su inscripción en "
+"la lista de espera"
+
+#: plugins/Shop/src/Controller/ShopsController.php:382
+msgid ""
+"Coaches are already sold out and adding more will put your registration on "
+"the waiting list"
+msgstr ""
+"Los entrenadores ya están agotadas y añadiendo más pondrá su inscripción en "
+"la lista de espera"
+
+#: plugins/Shop/src/Controller/ShopsController.php:488
+msgid "You must fill out all required fields"
+msgstr "Debe llenar todos las casillas requeridas"
+
+#: plugins/Shop/src/Controller/ShopsController.php:499
+msgid "You must enter the date of birth for players"
+msgstr "Usted debe insertar la fecha de nacimiento de los jugadores"
+
+#: plugins/Shop/src/Controller/ShopsController.php:504
+msgid "The date of birth is not valid"
+msgstr "La fecha de nacimiento es inválida"
+
+#: plugins/Shop/src/Controller/ShopsController.php:509
+msgid "You must be born in %d or earlier"
+msgstr "Usted tiene que nacer de %d o antes"
+
+#: plugins/Shop/src/Controller/ShopsController.php:515
+msgid "Wrong birthday given"
+msgstr "Cumpleaños incorrecto dada"
+
+#: plugins/Shop/src/Controller/ShopsController.php:553
+msgid ""
+"You must agree to the privacy policy when entering an email address or a "
+"phone number"
+msgstr ""
+"Debe aceptar la política de privacidad al introducir una dirección de email "
+"o un número de teléfono"
+
+#: plugins/Shop/src/Controller/ShopsController.php:601
+msgid "The phone number is invalid"
+msgstr "El número telefónico es inválido"
+
+#: plugins/Shop/src/Controller/ShopsController.php:609
+msgid "The email address has an invalid format"
+msgstr "La dirección de email tiene un formato inválido"
+
+#: plugins/Shop/src/Controller/ShopsController.php:689
+msgid ""
+"You cannot register people at the moment. Registration will open soon. "
+"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
+msgstr ""
+"No se puede inscribir personas en este momento. La inscripción se abrirá "
+"pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener más "
+"información."
+
+#: plugins/Shop/src/Controller/ShopsController.php:694
+msgid "You cannot register people before registration opens on {0}"
+msgstr ""
+"No se puede inscribir personas antes de que los registros se abre en {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:700
+msgid "You cannot register people after registration closed on {0}"
+msgstr ""
+"No se puede inscribir personas después de que los registrarse se cierra en "
+"{0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:863
+msgid "You have to register people"
+msgstr "Usted tiene que inscribir personas"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1039
+msgid "You have to register people or buy something"
+msgstr "Usted tiene que inscribir personas o comprar algo"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1262
+msgid "Given name cannot be empty"
+msgstr "Nombre dado no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1267
+msgid "Family name cannot be empty"
+msgstr "El apellido no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1272
+msgid "Street name cannot be empty"
+msgstr "Nombre de pila no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1277
+msgid "Zip code cannot be empty"
+msgstr "Código postal no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1282
+msgid "City cannot be empty"
+msgstr "Ciudad no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1287
+msgid "Country cannot be empty"
+msgstr "País no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1292
+msgid "Email address cannot be empty"
+msgstr "Dirección de email no puede estar vacío"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1334
+msgid "You must agree to the terms and conditions"
+msgstr "Usted debe aceptar los términos y condiciones"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1730
+msgid "[{0}] Your registration {1} from {2}"
+msgstr "[{0}] Su Inscripción {1} de {2}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:1858
+msgid "[{0}] Your voucher for your registration {1} from {2}"
+msgstr "[{0}] Su vale para su inscripción {1} de {2}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:2127
+msgid "The order was not found"
+msgstr "El pedido no fue encontrado"
+
+#: plugins/Shop/src/Controller/ShopsController.php:2198
+#: plugins/Shop/src/Controller/ShopsController.php:2206
+msgid "Invalid registration"
+msgstr "Inscripción inválida"
+
+#: plugins/Shop/src/Controller/ShopsController.php:2211
+msgid "The registration was already paid for"
+msgstr "La inscripcíon ya fue pagado"
+
+#: plugins/Shop/src/Controller/ShopsController.php:2221
+msgid "You cannot pay for this registration at this moment"
+msgstr "No se puede paga este inscripción en este momento"
+
+#: plugins/Shop/src/Model/Table/OrderAddressesTable.php:64
+#: plugins/Shop/src/Model/Table/OrderAddressesTable.php:66
+msgid "Please enter the name of the organization"
+msgstr "Por favor, introduzca el nombre de la organización"
+
+#: plugins/Shop/src/Model/Table/OrderAddressesTable.php:71
+msgid "The VAT number may only contain letters and digits"
+msgstr "El número de IVA solo puede contener letras y dígitos"
+
+#: plugins/Shop/src/Payment/NestPayPayment.php:160
+msgid "An error occured"
+msgstr "Ha habido un error"
+
 #: templates/Competitions/index.php:7 templates/Nations/index.php:7
 #: templates/People/index.php:7 templates/Registrations/count.php:11
 #: templates/Registrations/index.php:35 templates/Users/index.php:7
@@ -147,12 +432,12 @@ msgid "Paralympic"
 msgstr "Paralímpico"
 
 #: templates/Competitions/index.php:34 templates/People/index.php:30
-#: templates/Registrations/index.php:65 templates/Registrations/index.php:367
+#: templates/Registrations/index.php:65 templates/Registrations/index.php:375
 msgid "No"
 msgstr "No"
 
 #: templates/Competitions/index.php:34 templates/People/index.php:30
-#: templates/Registrations/index.php:66 templates/Registrations/index.php:367
+#: templates/Registrations/index.php:66 templates/Registrations/index.php:375
 msgid "Yes"
 msgstr "Sí"
 
@@ -168,18 +453,18 @@ msgstr "Participantes"
 msgid "Only confirmed double partners are shown"
 msgstr "Sólo se muestran compañeros de dobles confirmados"
 
-#: templates/Pages/participants.php:43 templates/Registrations/index.php:216
+#: templates/Pages/participants.php:43 templates/Registrations/index.php:223
 #: templates/Registrations/requests.php:7
 #: plugins/Shop/templates/element/shop_address.php:45
 msgid "Name"
 msgstr "Nombre"
 
 #: templates/Pages/participants.php:44 templates/People/index.php:12
-#: templates/Registrations/add_participant.php:193
+#: templates/Registrations/add_participant.php:226
 #: templates/Registrations/count.php:16
 #: templates/Registrations/csv/export_count.php:4
-#: templates/Registrations/edit_participant.php:198
-#: templates/Registrations/index.php:40 templates/Registrations/index.php:224
+#: templates/Registrations/edit_participant.php:272
+#: templates/Registrations/index.php:40 templates/Registrations/index.php:231
 #: templates/Registrations/requests.php:8
 #: plugins/Shop/templates/Shops/add_person.php:212
 #: plugins/Shop/templates/element/shop_people.php:68
@@ -198,22 +483,22 @@ msgid "Doubles"
 msgstr "Dobles"
 
 #: templates/Pages/participants.php:50
-#: templates/Registrations/edit_participant.php:368
-#: templates/Registrations/index.php:250
+#: templates/Registrations/edit_participant.php:442
+#: templates/Registrations/index.php:257
 msgid "Double Partner"
 msgstr "Compañaro de dobles"
 
 #: templates/Pages/participants.php:53
-#: templates/Registrations/edit_participant.php:397
-#: templates/Registrations/index.php:253
+#: templates/Registrations/edit_participant.php:471
+#: templates/Registrations/index.php:260
 #: templates/Registrations/requests.php:15
 #: plugins/Shop/templates/element/shop_people.php:74
 msgid "Mixed"
 msgstr "Dobles mixtos"
 
 #: templates/Pages/participants.php:54
-#: templates/Registrations/edit_participant.php:413
-#: templates/Registrations/index.php:254
+#: templates/Registrations/edit_participant.php:487
+#: templates/Registrations/index.php:261
 msgid "Mixed Partner"
 msgstr "Compañaro de dobles mixta"
 
@@ -221,88 +506,87 @@ msgstr "Compañaro de dobles mixta"
 msgid "Teams"
 msgstr "Equipos"
 
-#: templates/Registrations/add_participant.php:114
+#: templates/Registrations/add_participant.php:147
 msgid "Add Participant"
 msgstr "Agregar participante"
 
-#: templates/Registrations/add_participant.php:118
+#: templates/Registrations/add_participant.php:151
 msgid "Select Type"
 msgstr "Seleccione tipo"
 
-#: templates/Registrations/add_participant.php:119
+#: templates/Registrations/add_participant.php:152
 #: templates/Registrations/count.php:33
-#: templates/Registrations/edit_participant.php:208
-#: templates/Registrations/edit_participant.php:212
-#: templates/Registrations/edit_participant.php:220
-#: templates/Registrations/index.php:48 templates/Registrations/index.php:231
+#: templates/Registrations/edit_participant.php:282
+#: templates/Registrations/edit_participant.php:286
+#: templates/Registrations/edit_participant.php:294
+#: templates/Registrations/index.php:48 templates/Registrations/index.php:238
 #: plugins/Shop/templates/Shops/add_person.php:183
 #: plugins/Shop/templates/element/voucher.php:41
 msgid "Type"
 msgstr "Tipo"
 
-#: templates/Registrations/add_participant.php:125
+#: templates/Registrations/add_participant.php:158
 #: templates/Registrations/edit.php:114
-#: templates/Registrations/edit_participant.php:188
+#: templates/Registrations/edit_participant.php:262
 #: plugins/Shop/templates/Shops/add_person.php:192
 msgid "Given Name"
 msgstr "Nombre de pila"
 
-#: templates/Registrations/add_participant.php:130
+#: templates/Registrations/add_participant.php:163
 #: templates/Registrations/edit.php:119
-#: templates/Registrations/edit_participant.php:193
+#: templates/Registrations/edit_participant.php:267
 #: templates/Registrations/index.php:108
 #: plugins/Shop/templates/Shops/add_person.php:198
 msgid "Family Name"
 msgstr "Apellido"
 
-#: templates/Registrations/add_participant.php:140
+#: templates/Registrations/add_participant.php:173
 #: templates/Registrations/edit.php:158
-#: templates/Registrations/edit_participant.php:238
+#: templates/Registrations/edit_participant.php:312
 #: plugins/Shop/templates/Shops/add_person.php:206
 msgid "Select gender"
 msgstr "Seleccione sexo"
 
-#: templates/Registrations/add_participant.php:141
+#: templates/Registrations/add_participant.php:174
 #: templates/Registrations/edit.php:152 templates/Registrations/edit.php:159
-#: templates/Registrations/edit_participant.php:232
-#: templates/Registrations/edit_participant.php:239
+#: templates/Registrations/edit_participant.php:306
+#: templates/Registrations/edit_participant.php:313
 #: plugins/Shop/templates/Shops/add_person.php:208
 msgid "Man"
 msgstr "Hombre"
 
-#: templates/Registrations/add_participant.php:141
+#: templates/Registrations/add_participant.php:174
 #: templates/Registrations/edit.php:152 templates/Registrations/edit.php:159
-#: templates/Registrations/edit_participant.php:232
-#: templates/Registrations/edit_participant.php:239
+#: templates/Registrations/edit_participant.php:306
+#: templates/Registrations/edit_participant.php:313
 #: plugins/Shop/templates/Shops/add_person.php:208
 msgid "Woman"
 msgstr "Mujer"
 
-#: templates/Registrations/add_participant.php:192
+#: templates/Registrations/add_participant.php:225
 #: plugins/Shop/templates/Shops/add_person.php:215
 msgid "Select Association"
 msgstr "Seleccione asociación"
 
-#: templates/Registrations/add_participant.php:212
-#: templates/Registrations/edit_participant.php:463
+#: templates/Registrations/add_participant.php:245
 msgid "Items"
 msgstr "Artículos"
 
-#: templates/Registrations/add_participant.php:226
-#: templates/element/savecancel.php:50
+#: templates/Registrations/add_participant.php:271
+#: templates/element/savecancel.php:54
 msgid "Save & Cont."
 msgstr "Guardar y Cont."
 
-#: templates/Registrations/add_participant.php:233
-#: templates/Registrations/edit_participant.php:492
-#: templates/Registrations/index.php:534
+#: templates/Registrations/add_participant.php:278
+#: templates/Registrations/edit_participant.php:646
+#: templates/Registrations/index.php:542
 #: templates/Registrations/requests.php:84
 msgid "List Registrations"
 msgstr "Lista de inscripciones"
 
-#: templates/Registrations/count.php:23 templates/Registrations/index.php:219
-#: plugins/Shop/templates/Orders/view.php:188
-#: plugins/Shop/templates/Orders/view.php:263
+#: templates/Registrations/count.php:23 templates/Registrations/index.php:226
+#: plugins/Shop/templates/Orders/view.php:189
+#: plugins/Shop/templates/Orders/view.php:264
 #: plugins/Shop/templates/Shops/add_person.php:204
 #: plugins/Shop/templates/element/shop_people.php:69
 #: plugins/Shop/templates/element/shop_people.php:160
@@ -341,77 +625,78 @@ msgstr ""
 "las posiciones reservadas."
 
 #: templates/Registrations/csv/export_count.php:9
-#: plugins/Shop/templates/Shops/buy.php:143
-#: plugins/Shop/templates/Shops/buy.php:286
-#: plugins/Shop/templates/Shops/buy.php:333
-#: plugins/Shop/templates/element/shop_order.php:35
-#: plugins/Shop/templates/element/shop_order.php:200
+#: plugins/Shop/templates/Shops/buy.php:221
+#: plugins/Shop/templates/Shops/buy.php:383
+#: plugins/Shop/templates/Shops/buy.php:433
+#: plugins/Shop/templates/element/shop_order.php:39
+#: plugins/Shop/templates/element/shop_order.php:203
 msgid "Total"
 msgstr "Total"
 
 #: templates/Registrations/edit_participant.php:26
 #: templates/Registrations/edit_participant.php:45
-#: templates/Registrations/edit_participant.php:376
-#: templates/Registrations/edit_participant.php:421
-#: templates/Registrations/index.php:411 templates/Registrations/index.php:437
+#: templates/Registrations/edit_participant.php:450
+#: templates/Registrations/edit_participant.php:495
+#: templates/Registrations/index.php:419 templates/Registrations/index.php:445
 msgid "Partner wanted"
 msgstr "Sin compañero/a"
 
-#: templates/Registrations/edit_participant.php:160
+#: templates/Registrations/edit_participant.php:234
 msgid "Edit Registration"
 msgstr "Editar inscripción"
 
-#: templates/Registrations/edit_participant.php:177
+#: templates/Registrations/edit_participant.php:251
+#: plugins/Shop/templates/Shops/buy.php:336
 msgid "Person"
 msgstr "Persona"
 
-#: templates/Registrations/edit_participant.php:253
+#: templates/Registrations/edit_participant.php:327
 #: plugins/Shop/templates/Shops/add_person.php:231
 msgid "Date Born"
 msgstr "Fecha de nacimiento"
 
-#: templates/Registrations/edit_participant.php:328
-#: templates/Registrations/index.php:246
+#: templates/Registrations/edit_participant.php:402
+#: templates/Registrations/index.php:253
 #: templates/Registrations/requests.php:11
 msgid "Single"
 msgstr "Individual"
 
-#: templates/Registrations/edit_participant.php:333
+#: templates/Registrations/edit_participant.php:407
 msgid "Not Playing Singles"
 msgstr "No jugar individual"
 
-#: templates/Registrations/edit_participant.php:351
-#: templates/Registrations/index.php:249
+#: templates/Registrations/edit_participant.php:425
+#: templates/Registrations/index.php:256
 #: templates/Registrations/requests.php:13
 msgid "Double"
 msgstr "Doble"
 
-#: templates/Registrations/edit_participant.php:356
+#: templates/Registrations/edit_participant.php:430
 msgid "Not Playing Doubles"
 msgstr "No jugar dobles"
 
-#: templates/Registrations/edit_participant.php:358
+#: templates/Registrations/edit_participant.php:432
 msgid "Double Partner Category"
 msgstr "Categoría de compañaro de dobles"
 
-#: templates/Registrations/edit_participant.php:383
-#: templates/Registrations/edit_participant.php:428
+#: templates/Registrations/edit_participant.php:457
+#: templates/Registrations/edit_participant.php:502
 msgid "Partner confirmed"
 msgstr "Compañero confirmado"
 
-#: templates/Registrations/edit_participant.php:401
+#: templates/Registrations/edit_participant.php:475
 msgid "Not Playing Mixed"
 msgstr "No juega dobles mixta"
 
-#: templates/Registrations/edit_participant.php:403
+#: templates/Registrations/edit_participant.php:477
 msgid "Mixed Partner Category"
 msgstr "Categoría de compañaro de dobles mixta"
 
-#: templates/Registrations/edit_participant.php:436
+#: templates/Registrations/edit_participant.php:510
 msgid "Not Playing Teams"
 msgstr "No jugar equipos"
 
-#: templates/Registrations/edit_participant.php:442
+#: templates/Registrations/edit_participant.php:516
 #: templates/Users/forgot_password.php:10 templates/Users/login.php:17
 #: plugins/Shop/templates/Shops/add_person.php:293
 #: plugins/Shop/templates/Shops/address.php:202
@@ -422,7 +707,7 @@ msgstr "No jugar equipos"
 msgid "Email"
 msgstr "Email"
 
-#: templates/Registrations/edit_participant.php:446
+#: templates/Registrations/edit_participant.php:520
 #: plugins/Shop/templates/Shops/success.php:106
 #: plugins/Shop/templates/element/receipt.php:168
 #: plugins/Shop/templates/element/shop_address.php:58
@@ -431,8 +716,24 @@ msgstr "Email"
 msgid "Phone"
 msgstr "Teléfono"
 
-#: templates/Registrations/edit_participant.php:495
-#: templates/Registrations/index.php:537
+#: templates/Registrations/edit_participant.php:618
+msgid "Personalized Items (assigned)"
+msgstr "Artículos personalizados (asignados)"
+
+#: templates/Registrations/edit_participant.php:622
+msgid "Personalized Items (unassigned)"
+msgstr "Artículos personalizados (no asignados)"
+
+#: templates/Registrations/edit_participant.php:626
+msgid "Other Items"
+msgstr "Otros artículos"
+
+#: templates/Registrations/edit_participant.php:631
+msgid "Deleted Items"
+msgstr "Artículos eliminados"
+
+#: templates/Registrations/edit_participant.php:649
+#: templates/Registrations/index.php:545
 #: templates/Registrations/requests.php:86
 msgid "List Partner Wanted"
 msgstr "Lista sin compañero/a"
@@ -451,7 +752,7 @@ msgstr "Concurso"
 
 #: templates/Registrations/index.php:67
 msgid "Able-bodied singles"
-msgstr "Individual (no para)"
+msgstr "Individual sin discapacidad"
 
 #: templates/Registrations/index.php:74
 msgid "Age Category"
@@ -478,84 +779,91 @@ msgid "Cancelled"
 msgstr "Anulado"
 
 #: templates/Registrations/index.php:144
-#: plugins/Shop/templates/Orders/index.php:104
+#: plugins/Shop/templates/Orders/index.php:114
 msgid "Username"
 msgstr "Nombre de usuario"
 
 #: templates/Registrations/index.php:145
-#: plugins/Shop/templates/Orders/index.php:105
+#: plugins/Shop/templates/Orders/index.php:115
 msgid "all"
 msgstr "todas"
 
-#: templates/Registrations/index.php:229
-#: plugins/Shop/src/Controller/ShopsController.php:199
-msgid "Player"
-msgstr "Jugador"
+#: templates/Registrations/index.php:158
+msgid "Show all"
+msgstr "Mostrar todo"
 
-#: templates/Registrations/index.php:237 templates/Registrations/requests.php:9
+#: templates/Registrations/index.php:159
+msgid "Reset"
+msgstr "Restablecer"
+
+#: templates/Registrations/index.php:160
+msgid "Right click to choose columns"
+msgstr "Clic derecho para elegir las columnas"
+
+#: templates/Registrations/index.php:244 templates/Registrations/requests.php:9
 #: plugins/Shop/templates/element/voucher.php:37
 msgid "Reg. ID"
 msgstr "Inscr. ID"
 
-#: templates/Registrations/index.php:242
+#: templates/Registrations/index.php:249
 msgid "Start No."
 msgstr "No. de jug."
 
-#: templates/Registrations/index.php:258
+#: templates/Registrations/index.php:265
 msgid "Team"
 msgstr "Equipo"
 
-#: templates/Registrations/index.php:261
+#: templates/Registrations/index.php:268
 msgid "Updated"
 msgstr "Actualizado"
 
-#: templates/Registrations/index.php:262
-#: templates/Registrations/requests.php:17 templates/layout/default.php:119
-#: plugins/Shop/templates/Shops/buy.php:221
-#: plugins/Shop/templates/Shops/buy.php:287
+#: templates/Registrations/index.php:269
+#: templates/Registrations/requests.php:17 templates/layout/default.php:118
+#: plugins/Shop/templates/Shops/buy.php:300
+#: plugins/Shop/templates/Shops/buy.php:384
 #: plugins/Shop/templates/element/shop_people.php:75
 #: plugins/Shop/templates/element/shop_people.php:161
 msgid "Actions"
 msgstr "Acciones"
 
-#: templates/Registrations/index.php:418 templates/Registrations/index.php:444
+#: templates/Registrations/index.php:426 templates/Registrations/index.php:452
 msgid "wanted"
 msgstr "deseado"
 
-#: templates/Registrations/index.php:467
+#: templates/Registrations/index.php:475
 msgid "History"
 msgstr "Historia"
 
-#: templates/Registrations/index.php:469
+#: templates/Registrations/index.php:477
 #: templates/Registrations/requests.php:72
 msgid "View"
 msgstr "Ver"
 
-#: templates/Registrations/index.php:477 templates/Registrations/index.php:479
+#: templates/Registrations/index.php:485 templates/Registrations/index.php:487
 msgid "Edit"
 msgstr "Editar"
 
-#: templates/Registrations/index.php:485 templates/Registrations/index.php:489
+#: templates/Registrations/index.php:493 templates/Registrations/index.php:497
 msgid "Delete"
 msgstr "Retirar"
 
-#: templates/Registrations/index.php:486 templates/Registrations/index.php:490
+#: templates/Registrations/index.php:494 templates/Registrations/index.php:498
 msgid "Are you sure you want to delete %s?"
 msgstr "¿Seguro que quieres retirar %s?"
 
-#: templates/Registrations/index.php:513
+#: templates/Registrations/index.php:521
 msgid "Requests"
 msgstr "Solicitudes"
 
-#: templates/Registrations/index.php:527 templates/Registrations/index.php:529
+#: templates/Registrations/index.php:535 templates/Registrations/index.php:537
 msgid "New Registration"
 msgstr "Inscripción nueva"
 
-#: templates/Registrations/index.php:558
+#: templates/Registrations/index.php:566
 msgid "Export"
 msgstr "Exportar"
 
-#: templates/Registrations/index.php:560
+#: templates/Registrations/index.php:568
 msgid "Export Order"
 msgstr "Exportar orden"
 
@@ -632,6 +940,11 @@ msgstr "Está en el sistema "
 msgid "Logout"
 msgstr "Cerrar sesión"
 
+#: templates/element/header.php:49
+#: plugins/Shop/templates/element/shop_header.php:5
+msgid "Buy"
+msgstr "Comprar"
+
 #: templates/element/savecancel.php:39
 msgid "Save"
 msgstr "Guardar"
@@ -648,295 +961,6 @@ msgstr "Guardar"
 #: plugins/Shop/templates/element/shop_footer.php:18
 msgid "Cancel"
 msgstr "Anular"
-
-#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:59
-#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:175
-msgid "Unknown registration"
-msgstr "Inscripción desconocido"
-
-#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:76
-msgid "Illegal type"
-msgstr "Tipo ilegal"
-
-#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:87
-msgid "Unknown user"
-msgstr "Usuario desconocido"
-
-#: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:157
-msgid "The order could be be stored"
-msgstr "El pedido nuevo no se pudo guardar"
-
-#: plugins/Shop/src/Controller/OrdersController.php:1361
-msgid "[{0}] Cancellation of registration {1} from {2}"
-msgstr "[{0}] Anulación de su inscripción {1} de {2}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:201
-msgid "Accompanying Person"
-msgstr "Acompañante"
-
-#: plugins/Shop/src/Controller/ShopsController.php:203
-msgid "Coach"
-msgstr "Entrenador"
-
-#: plugins/Shop/src/Controller/ShopsController.php:235
-#: plugins/Shop/src/Controller/ShopsController.php:255
-#: plugins/Shop/src/Controller/ShopsController.php:706
-#: plugins/Shop/src/Controller/ShopsController.php:725
-msgid ""
-"You cannot register players after registration closed for players on {0}"
-msgstr ""
-"No se puede registrar a las personas después de registrarse cerrado {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:243
-#: plugins/Shop/src/Controller/ShopsController.php:712
-msgid ""
-"You cannot register players at the moment. Registration will open soon. "
-"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
-msgstr ""
-"No se puede inscribir jugadores en este momento. La inscripción se abrirá "
-"pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener más "
-"información."
-
-#: plugins/Shop/src/Controller/ShopsController.php:248
-#: plugins/Shop/src/Controller/ShopsController.php:720
-msgid ""
-"You cannot register players before registration opens for players on {0}"
-msgstr "No se puede registrar a los jugadores antes de registrarse abra {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:269
-#: plugins/Shop/src/Controller/ShopsController.php:289
-#: plugins/Shop/src/Controller/ShopsController.php:737
-#: plugins/Shop/src/Controller/ShopsController.php:756
-msgid ""
-"You cannot register accompanying people after registration closed for "
-"accompanying people on {0}"
-msgstr ""
-"No se pueden inscribir acompañantes después del cierre de la inscripción "
-"para acompañantes el {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:277
-msgid ""
-"You cannot register accompanying people at the moment. Registration will "
-"open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more "
-"information."
-msgstr ""
-"No se pueden inscribir acompañantes en este momento. La inscripción se "
-"abrirá pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener "
-"más información."
-
-#: plugins/Shop/src/Controller/ShopsController.php:282
-#: plugins/Shop/src/Controller/ShopsController.php:751
-msgid ""
-"You cannot register accompanying people before registration opens for "
-"accompanying people on {0}"
-msgstr ""
-"No se pueden inscribir acompañantes antes de la apertura de la inscripción "
-"para acompañantes el {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:303
-#: plugins/Shop/src/Controller/ShopsController.php:323
-#: plugins/Shop/src/Controller/ShopsController.php:768
-#: plugins/Shop/src/Controller/ShopsController.php:787
-msgid ""
-"You cannot register coaches after registration closed for coaches on {0}"
-msgstr ""
-"No se pueden inscribir entrenadores después del cierre de la inscripción "
-"para entrenadores el {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:311
-#: plugins/Shop/src/Controller/ShopsController.php:774
-msgid ""
-"You cannot register coaches at the moment. Registration will open soon. "
-"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
-msgstr ""
-"No se pueden inscribir entrenadores en este momento. La inscripción se "
-"abrirá pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener "
-"más información."
-
-#: plugins/Shop/src/Controller/ShopsController.php:316
-#: plugins/Shop/src/Controller/ShopsController.php:782
-msgid ""
-"You cannot register coaches before registration opens for coaches on {0}"
-msgstr ""
-"No se pueden inscribir entrenadores antes de la apertura de la inscripción "
-"para entrenadores el {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:334
-msgid "The registration for players has been closed"
-msgstr "La inscripción para jugadores ha sido cerrada"
-
-#: plugins/Shop/src/Controller/ShopsController.php:343
-msgid ""
-"Players are already sold out and adding more will put your registration on "
-"the waiting list"
-msgstr ""
-"Los jugadores ya están agotadas y añadiendo más pondrá su inscripción en la "
-"lista de espera"
-
-#: plugins/Shop/src/Controller/ShopsController.php:352
-#: plugins/Shop/src/Controller/ShopsController.php:370
-msgid "The registration for accompanying persons has been closed"
-msgstr "La inscripción para acompañantes adicional ha sido cerrada"
-
-#: plugins/Shop/src/Controller/ShopsController.php:361
-msgid ""
-"Accompanying persons are already sold out and adding more will put your "
-"registration on the waiting list"
-msgstr ""
-"Los acompañantes ya están agotadas y añadiendo más pondrá su inscripción en "
-"la lista de espera"
-
-#: plugins/Shop/src/Controller/ShopsController.php:379
-msgid ""
-"Coaches are already sold out and adding more will put your registration on "
-"the waiting list"
-msgstr ""
-"Los entrenadores ya están agotadas y añadiendo más pondrá su inscripción en "
-"la lista de espera"
-
-#: plugins/Shop/src/Controller/ShopsController.php:485
-msgid "You must fill out all required fields"
-msgstr "Debe llenar todos las casillas requeridas"
-
-#: plugins/Shop/src/Controller/ShopsController.php:496
-msgid "You must enter the date of birth for players"
-msgstr "Usted debe insertar la fecha de nacimiento de los jugadores"
-
-#: plugins/Shop/src/Controller/ShopsController.php:501
-msgid "The date of birth is not valid"
-msgstr "La fecha de nacimiento es inválida"
-
-#: plugins/Shop/src/Controller/ShopsController.php:506
-msgid "You must be born in %d or earlier"
-msgstr "Usted tiene que nacer de %d o antes"
-
-#: plugins/Shop/src/Controller/ShopsController.php:512
-msgid "Wrong birthday given"
-msgstr "Cumpleaños incorrecto dada"
-
-#: plugins/Shop/src/Controller/ShopsController.php:550
-msgid ""
-"You must agree to the privacy policy when entering an email address or a "
-"phone number"
-msgstr ""
-"Debe aceptar la política de privacidad al introducir una dirección de email "
-"o un número de teléfono"
-
-#: plugins/Shop/src/Controller/ShopsController.php:598
-msgid "The phone number is invalid"
-msgstr "El número telefónico es inválido"
-
-#: plugins/Shop/src/Controller/ShopsController.php:606
-msgid "The email address has an invalid format"
-msgstr "La dirección de email tiene un formato inválido"
-
-#: plugins/Shop/src/Controller/ShopsController.php:683
-msgid ""
-"You cannot register people at the moment. Registration will open soon. "
-"Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
-msgstr ""
-"No se puede inscribir personas en este momento. La inscripción se abrirá "
-"pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener más "
-"información."
-
-#: plugins/Shop/src/Controller/ShopsController.php:688
-msgid "You cannot register people before registration opens on {0}"
-msgstr ""
-"No se puede inscribir personas antes de que los registros se abre en {0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:694
-msgid "You cannot register people after registration closed on {0}"
-msgstr ""
-"No se puede inscribir personas después de que los registrarse se cierra en "
-"{0}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:743
-msgid ""
-"You cannot register accompanying accompanying people at the moment. "
-"Registration will open soon. Please visit <a href=\"{0}\" "
-"target=\"_blank\">{0}</a> for more information."
-msgstr ""
-"No se pueden inscribir acompañantes en este momento. La inscripción se "
-"abrirá pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para obtener "
-"más información."
-
-#: plugins/Shop/src/Controller/ShopsController.php:857
-msgid "You have to register people"
-msgstr "Usted tiene que inscribir personas"
-
-#: plugins/Shop/src/Controller/ShopsController.php:989
-msgid "You have to register people or buy something"
-msgstr "Usted tiene que inscribir personas o comprar algo"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1138
-msgid "Given name cannot be empty"
-msgstr "Nombre dado no puede estar vacío"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1143
-msgid "Family name cannot be empty"
-msgstr "El apellido no puede estar vacío"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1148
-msgid "Street name cannot be empty"
-msgstr "La calle no puede estar vacía"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1153
-msgid "Zip code cannot be empty"
-msgstr "Código postal no puede estar vacío"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1158
-msgid "City cannot be empty"
-msgstr "Ciudad no puede estar vacío"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1163
-msgid "Country cannot be empty"
-msgstr "País no puede estar vacío"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1168
-msgid "Email address cannot be empty"
-msgstr "Dirección de email no puede estar vacío"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1210
-msgid "You must agree to the terms and conditions"
-msgstr "Usted debe aceptar los términos y condiciones"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1606
-msgid "[{0}] Your registration {1} from {2}"
-msgstr "[{0}] Su Inscripción {1} de {2}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1734
-msgid "[{0}] Your voucher for your registration {1} from {2}"
-msgstr "[{0}] Su vale para su inscripción {1} de {2}"
-
-#: plugins/Shop/src/Controller/ShopsController.php:1997
-msgid "The order was not found"
-msgstr "El pedido no fue encontrado"
-
-#: plugins/Shop/src/Controller/ShopsController.php:2068
-#: plugins/Shop/src/Controller/ShopsController.php:2076
-msgid "Invalid registration"
-msgstr "Inscripción inválida"
-
-#: plugins/Shop/src/Controller/ShopsController.php:2081
-msgid "The registration was already paid for"
-msgstr "La inscripcíon ya fue pagado"
-
-#: plugins/Shop/src/Controller/ShopsController.php:2091
-msgid "You cannot pay for this registration at this moment"
-msgstr "No se puede paga este inscripción en este momento"
-
-#: plugins/Shop/src/Model/Table/OrderAddressesTable.php:60
-#: plugins/Shop/src/Model/Table/OrderAddressesTable.php:61
-msgid "Please enter the name of the organization"
-msgstr "Introduzca el nombre de la organización"
-
-#: plugins/Shop/src/Model/Table/OrderAddressesTable.php:66
-msgid "The VAT number may only contain letters and digits"
-msgstr "El número de IVA solo puede contener letras y números"
-
-#: plugins/Shop/src/Payment/NestPayPayment.php:160
-msgid "An error occured"
-msgstr "Ha habido un error"
 
 #: plugins/Shop/templates/Shops/Payment/authorizenet.php:35
 #: plugins/Shop/templates/Shops/Payment/authorizenet.php:43
@@ -1232,11 +1256,11 @@ msgid ""
 msgstr ""
 "El importe que se cargará en su tarjeta de crédito se obtiene mediante la "
 "conversión del precio en euros a dinares serbios según el tipo de cambio "
-"vigente del Banco Nacional de Serbia. Al cargar su tarjeta de crédito, el "
+"actual del Banco Nacional de Serbia. Al cargar su tarjeta de crédito, el "
 "mismo importe se convierte a su moneda local según el tipo de cambio de las "
-"compañías de tarjetas de crédito. Como resultado de esta conversión, puede "
-"existir una ligera diferencia con respecto al precio original indicado en "
-"nuestro sitio web."
+"asociaciones de tarjetas de crédito. Como resultado de esta conversión, es "
+"posible que haya una ligera diferencia con respecto al precio original "
+"indicado en nuestro sitio web."
 
 #: plugins/Shop/templates/Shops/add_person.php:143
 msgid "Add Player or Accompanying Person"
@@ -1410,78 +1434,98 @@ msgstr ""
 "Tenga en cuenta que su inscripción no es válida hasta que hayamos recibido "
 "el importe total de vencimiento del pago."
 
-#: plugins/Shop/templates/Shops/buy.php:29
+#: plugins/Shop/templates/Shops/buy.php:16
+msgid "Variant / Person"
+msgstr "Variante / Persona"
+
+#: plugins/Shop/templates/Shops/buy.php:16
+msgid "Variant"
+msgstr "Variante"
+
+#: plugins/Shop/templates/Shops/buy.php:44
+msgid "New people"
+msgstr "Personas nuevas"
+
+#: plugins/Shop/templates/Shops/buy.php:45
+msgid "Registered people"
+msgstr "Personas inscritas"
+
+#: plugins/Shop/templates/Shops/buy.php:79
 msgid "You must select a variant"
 msgstr "Debe seleccionar una variante"
 
-#: plugins/Shop/templates/Shops/buy.php:121
-#: plugins/Shop/templates/Shops/buy.php:321
+#: plugins/Shop/templates/Shops/buy.php:91
+msgid "You must select a person"
+msgstr "Debe seleccionar una persona"
+
+#: plugins/Shop/templates/Shops/buy.php:197
+#: plugins/Shop/templates/Shops/buy.php:421
 #: plugins/Shop/templates/element/shop_people.php:122
 #: plugins/Shop/templates/element/shop_people.php:185
 msgid "Remove"
 msgstr "Retirar"
 
-#: plugins/Shop/templates/Shops/buy.php:168
+#: plugins/Shop/templates/Shops/buy.php:246
 msgid "Buy Additional Articles"
 msgstr "Comprar artículos adicionales"
 
-#: plugins/Shop/templates/Shops/buy.php:173
+#: plugins/Shop/templates/Shops/buy.php:251
 msgid "Here you may buy additional items, e.g. tickets for the gala dinner."
 msgstr ""
 "Aquí usted puede comprar artículos adicionales, por ejemplo, entradas para "
 "la cena de gala."
 
-#: plugins/Shop/templates/Shops/buy.php:178
+#: plugins/Shop/templates/Shops/buy.php:256
 msgid "Available Articles"
 msgstr "Artículos disponibles"
 
-#: plugins/Shop/templates/Shops/buy.php:203
-#: plugins/Shop/templates/Shops/buy.php:264
+#: plugins/Shop/templates/Shops/buy.php:282
+#: plugins/Shop/templates/Shops/buy.php:361
 msgid "Add"
 msgstr "Añadir"
 
-#: plugins/Shop/templates/Shops/buy.php:216
-#: plugins/Shop/templates/Shops/buy.php:282
+#: plugins/Shop/templates/Shops/buy.php:295
+#: plugins/Shop/templates/Shops/buy.php:379
 msgid "Article"
 msgstr "Artículo"
 
-#: plugins/Shop/templates/Shops/buy.php:217
-#: plugins/Shop/templates/Shops/buy.php:283
-msgid "Variant"
-msgstr "Variante"
-
-#: plugins/Shop/templates/Shops/buy.php:218
-#: plugins/Shop/templates/element/shop_order.php:29
+#: plugins/Shop/templates/Shops/buy.php:297
+#: plugins/Shop/templates/element/shop_order.php:33
 #: plugins/Shop/templates/element/voucher.php:90
 msgid "Description"
 msgstr "Descripción"
 
-#: plugins/Shop/templates/Shops/buy.php:219
+#: plugins/Shop/templates/Shops/buy.php:298
 msgid "Photo"
 msgstr "Foto"
 
-#: plugins/Shop/templates/Shops/buy.php:220
-#: plugins/Shop/templates/Shops/buy.php:284
+#: plugins/Shop/templates/Shops/buy.php:299
+#: plugins/Shop/templates/Shops/buy.php:381
 msgid "Price"
 msgstr "Precio"
 
-#: plugins/Shop/templates/Shops/buy.php:242
+#: plugins/Shop/templates/Shops/buy.php:321
+#: plugins/Shop/templates/Shops/buy.php:336
 msgid "Select"
 msgstr "Seleccione"
 
-#: plugins/Shop/templates/Shops/buy.php:262
+#: plugins/Shop/templates/Shops/buy.php:340
+msgid "No person available"
+msgstr "No hay ninguna persona disponible"
+
+#: plugins/Shop/templates/Shops/buy.php:359
 msgid "Sold out"
 msgstr "Agotado"
 
-#: plugins/Shop/templates/Shops/buy.php:278
+#: plugins/Shop/templates/Shops/buy.php:375
 msgid "Shopping Cart"
 msgstr "Carrito de compras"
 
-#: plugins/Shop/templates/Shops/buy.php:285
+#: plugins/Shop/templates/Shops/buy.php:382
 msgid "Quantity"
 msgstr "Cantidad"
 
-#: plugins/Shop/templates/Shops/buy.php:345
+#: plugins/Shop/templates/Shops/buy.php:445
 msgid "Please visit our shop"
 msgstr "Por favor visite nuestra tienda"
 
@@ -1721,11 +1765,11 @@ msgstr "Confirmar inscripción"
 
 #: plugins/Shop/templates/element/payment_qr_code.php:80
 msgid "QR code for bank transfer"
-msgstr "Código QR para la transferencia bancaria"
+msgstr "Código QR para transferencia bancaria"
 
 #: plugins/Shop/templates/element/payment_qr_code.php:81
 msgid "Scan with your banking app"
-msgstr "Escanee con su aplicación bancaria"
+msgstr "Escanee con la aplicación de su banco"
 
 #: plugins/Shop/templates/element/receipt.php:29
 msgid "Proforma Invoice"
@@ -1767,10 +1811,6 @@ msgstr "BIC (SWIFT)"
 msgid "Next"
 msgstr "Siguiente"
 
-#: plugins/Shop/templates/element/shop_header.php:5
-msgid "Buy"
-msgstr "Comprar"
-
 #: plugins/Shop/templates/element/shop_header.php:6
 msgid "Address"
 msgstr "Dirección"
@@ -1792,62 +1832,62 @@ msgstr "Facturación"
 msgid "Completed"
 msgstr "Terminado"
 
-#: plugins/Shop/templates/element/shop_order.php:27
+#: plugins/Shop/templates/element/shop_order.php:31
 msgid "Date"
 msgstr "Fecha"
 
-#: plugins/Shop/templates/element/shop_order.php:27
+#: plugins/Shop/templates/element/shop_order.php:31
 #: plugins/Shop/templates/element/shop_people.php:65
 #: plugins/Shop/templates/element/shop_people.php:156
 #: plugins/Shop/templates/element/voucher.php:88
 msgid "Pos"
 msgstr "Pos."
 
-#: plugins/Shop/templates/element/shop_order.php:28
+#: plugins/Shop/templates/element/shop_order.php:32
 #: plugins/Shop/templates/element/voucher.php:89
 msgid "Qty"
 msgstr "Count"
 
-#: plugins/Shop/templates/element/shop_order.php:30
+#: plugins/Shop/templates/element/shop_order.php:34
 msgid "Canc Fee"
 msgstr "Tarifa de canc."
 
-#: plugins/Shop/templates/element/shop_order.php:30
+#: plugins/Shop/templates/element/shop_order.php:34
 msgid "Each"
 msgstr "Cada"
 
-#: plugins/Shop/templates/element/shop_order.php:32
+#: plugins/Shop/templates/element/shop_order.php:36
 msgid "VAT"
 msgstr "IVA"
 
-#: plugins/Shop/templates/element/shop_order.php:33
+#: plugins/Shop/templates/element/shop_order.php:37
 msgid "Total incl. VAT"
 msgstr "Total incl. IVA"
 
-#: plugins/Shop/templates/element/shop_order.php:160
+#: plugins/Shop/templates/element/shop_order.php:163
 msgid "Discount"
 msgstr "Descuento"
 
-#: plugins/Shop/templates/element/shop_order.php:173
-#: plugins/Shop/templates/element/shop_order.php:210
+#: plugins/Shop/templates/element/shop_order.php:176
+#: plugins/Shop/templates/element/shop_order.php:213
 msgid "Cancellation Fee"
 msgstr "Tarifa de anulación"
 
-#: plugins/Shop/templates/element/shop_order.php:186
-#: plugins/Shop/templates/element/shop_order.php:221
+#: plugins/Shop/templates/element/shop_order.php:189
+#: plugins/Shop/templates/element/shop_order.php:224
 msgid "Cancellation Discount"
 msgstr "Descuente de anulación"
 
-#: plugins/Shop/templates/element/shop_order.php:233
-#: plugins/Shop/templates/element/shop_order.php:257
+#: plugins/Shop/templates/element/shop_order.php:236
+#: plugins/Shop/templates/element/shop_order.php:260
 msgid "Refund"
 msgstr "Reembolso"
 
-#: plugins/Shop/templates/element/shop_order.php:245
+#: plugins/Shop/templates/element/shop_order.php:248
 msgid "Paid"
 msgstr "Pagado"
 
-#: plugins/Shop/templates/element/shop_order.php:270
+#: plugins/Shop/templates/element/shop_order.php:273
 msgid "Due"
 msgstr "Debido"
 
@@ -2060,13 +2100,17 @@ msgstr "¡Solo es posible el pago con tarjeta de crédito!"
 #: plugins/Shop/templates/email/html/order.php:220
 #: plugins/Shop/templates/email/html/order.php:265
 #: plugins/Shop/templates/email/text/order.php:66
+#: plugins/Shop/templates/email/text/order.php:106
 #: plugins/Shop/templates/email/text/order.php:151
+#: plugins/Shop/templates/email/text/order.php:171
 msgid "To pay with PayPal or credit card use this link:"
-msgstr "Para pagar con PayPal o tarjeta de crédito utilice este enlace:"
+msgstr "Para pagar con PayPal o tarjeta de crédito utiliza este enlace:"
 
 #: plugins/Shop/templates/email/html/order.php:187
 #: plugins/Shop/templates/email/html/order.php:227
 #: plugins/Shop/templates/email/html/order.php:272
+#: plugins/Shop/templates/email/text/order.php:73
+#: plugins/Shop/templates/email/text/order.php:113
 #: plugins/Shop/templates/email/text/order.php:158
 msgid "Only payment with PayPal or credit card is possible!"
 msgstr "¡Solo es posible el pago con PayPal o tarjeta de crédito!"
@@ -2150,18 +2194,23 @@ msgstr "Un cupón se adjunta a este email."
 msgid "Please print this voucher and present it at the accreditation desk."
 msgstr "Por favor imprimir este cupón y presentarlo en la acreditación."
 
-#: plugins/Shop/templates/email/text/order.php:73
-msgid "Only payment with Paaypal or credit card is possible!"
-msgstr "¡Solo es posible el pago con PayPal o tarjeta de crédito!"
+#~ msgid ""
+#~ "You cannot register accompanying accompanying people at the moment. "
+#~ "Registration will open soon. Please visit <a href=\"{0}\" "
+#~ "target=\"_blank\">{0}</a> for more information."
+#~ msgstr ""
+#~ "No se puede inscribir acompañantes en este momento. La inscripción se "
+#~ "abrirá pronto. Visite <a href=\"{0}\" target=\"_blank\">{0}</a> para "
+#~ "obtener más información."
 
-#: plugins/Shop/templates/email/text/order.php:106
-#: plugins/Shop/templates/email/text/order.php:171
-msgid "To pay with paypal or credit card use this link:"
-msgstr "Para pagar con PayPal o tarjeta de crédito utilice este enlace:"
+#~ msgid "Only payment with Paaypal or credit card is possible!"
+#~ msgstr "¡Solo es posible el pago con Paypal o tarjeta de crédito!"
 
-#: plugins/Shop/templates/email/text/order.php:113
-msgid "Only payment with paypal or credit card is possible!"
-msgstr "¡Solo es posible el pago con PayPal o tarjeta de crédito!"
+#~ msgid "To pay with paypal or credit card use this link:"
+#~ msgstr "Para pagar con Paypal o tarjeta de crédito utiliza este enlace:"
+
+#~ msgid "Only payment with paypal or credit card is possible!"
+#~ msgstr "¡Solo es posible el pago con Paypal o tarjeta de crédito!"
 
 #~ msgid "Paralympic athletes can participate only in the single event."
 #~ msgstr ""
@@ -2252,9 +2301,6 @@ msgstr "¡Solo es posible el pago con PayPal o tarjeta de crédito!"
 #~ msgstr ""
 #~ "Mostrar %current% registros fuera de %count% del total, a partir del "
 #~ "registro %start%"
-
-#~ msgid "List People"
-#~ msgstr "Lista de personas"
 
 #~ msgid "View Registration"
 #~ msgstr "Ver inscripción"

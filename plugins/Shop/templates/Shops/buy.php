@@ -5,11 +5,53 @@ use Cake\Utility\Hash;
 
 <?php
 	$hideVariants = true;
+	$hasPersonal = false;
 	foreach ($articles as $article) {
 		$hideVariants &= count($article->article_variants) == 0;
+		$hasPersonal |= $article->personal;;
 	}
 	
-	$variantClass = $hideVariants ? 'class="conceal"' : '';
+	$variantClass = ($hideVariants && !$hasPersonal) ? 'class="conceal"' : '';
+	
+	$varOrPer = $hasPersonal ? __d('user', 'Variant / Person') : __d('user', 'Variant');
+	
+	// People for personal articles. Like the cart key, the value carries 
+	// a prefix: 'u' + uniqid for new people in the cart, 'p' + id for 
+	// people in the database. onAddItem() splits it into person_uid / person_id.
+	// Only people of a type the article allows (type_names, empty: all)
+	$personOptions = function($article) use ($people, $dbPeople) : array {
+		$newPeople = [];
+		foreach ($people as $p) {
+			if (empty($p['uniqid']) || !$article->allowsType($p['type'] ?? null))
+				continue;
+			
+			// Same as People.display_name: "Last, First"
+			$newPeople['u' . $p['uniqid']] = trim(
+				$p['display_name'] ?? (($p['last_name'] ?? '') . ', ' . ($p['first_name'] ?? '')),
+				" ,"
+			);
+		}
+
+		$registeredPeople = [];
+		foreach ($dbPeople ?? [] as $id => $p) {
+			if ($article->allowsType($p['type']))
+				$registeredPeople['p' . $id] = $p['display_name'];
+		}
+
+		// Option groups only if there are both
+		if (count($newPeople) > 0 && count($registeredPeople) > 0) {
+			return [
+				__d('user', 'New people') => $newPeople,
+				__d('user', 'Registered people') => $registeredPeople
+			];
+		}
+		
+		return $newPeople + $registeredPeople;
+	};
+	
+	// Personal articles without any person to select cannot be bought:
+	// no variant selection, no price, no "Add"
+	$notBuyable = fn($article) => $article['personal'] && count($personOptions($article)) === 0;
 ?>
 
 <?php $this->Html->scriptStart(array('block' => true)); ?>
@@ -20,10 +62,18 @@ var sold = {
 	<?php } ?>
 };
 
+function escapeHtml(s) {
+	return $('<div>').text(s === null || s === undefined ? '' : s).html();
+}
+
+function isPersonal(item) {
+	return !!(item['person_uid'] || item['person_id']);
+}
+
 function onAddItem(key) {
 	var variant = null;
-	if ($('tr#k' + key + ' td#variant select').length > 0) {
-		variant = $('tr#k' + key + ' td#variant select').val();
+	if ($('tr#k' + key + ' td#variant select[name="variant"]').length > 0) {
+		variant = $('tr#k' + key + ' td#variant select[name="variant"]').val();
 
 		if (variant === undefined || variant === "") {
 			alert('<?php echo __d('user', 'You must select a variant');?>');
@@ -31,11 +81,28 @@ function onAddItem(key) {
 		}
 	}
 
+	// Person: 'u' + uniqid (new) or 'p' + id (database)
+	var personUid = null;
+	var personId = null;
+	if ($('tr#k' + key + ' td#variant select[name="person"]').length > 0) {
+		var person = $('tr#k' + key + ' td#variant select[name="person"]').val();
+
+		if (person === undefined || person === null || person === "") {
+			alert('<?php echo __d('user', 'You must select a person');?>');
+			return;
+		}
+
+		if (person.charAt(0) === 'u')
+			personUid = person.substr(1);
+		else if (person.charAt(0) === 'p')
+			personId = person.substr(1);
+	}
+
 	$.ajax({
 		'type' : 'POST',
 		'dataType' : 'json',
 		'url' : '<?php echo Router::url(array('action' => 'onAddItem'));?>',
-		'data' : {'key' : key, 'variant' : variant},
+		'data' : {'key' : key, 'variant' : variant, 'person_uid' : personUid, 'person_id' : personId},
 		'success' : function(items) {
 			updateTable(items);
 		}
@@ -96,22 +163,31 @@ function updateTable(items) {
 		var tr = $('#items tbody tr#k' + item['key']);
 
 		row = '';
-		row += '<td id="description">' + item['description'] + '</td>';
-		if (item['article_variants'] !== undefined && item['article_variants'][0] !== undefined)
-			row += '<td id="variant" <?= $variantClass ?> >' + item['article_variants'][0]['description'] + '</td>';
-		else
-			row += '<td id="variant" <?= $variantClass ?> ></td>';
+		// "Description, Variant (Person)"
+		row += '<td id="description">' + (item['display_description'] || item['description']) + '</td>';
+		// Variants joined by ", "; the person is part of the description
+		var variants = [];
+		if (item['article_variants'] !== undefined) {
+			for (var v in item['article_variants'])
+				variants.push(item['article_variants'][v]['description']);
+		}
+		row += '<td id="variant" <?= $variantClass ?> >' + variants.join(', ') + '</td>';
 		row += '<td id="price" class="currency">' + item['price'] + ' ' + "<?php echo $shopSettings['currency'];?>" + '</td>';
 		row += '<td id="quantity">';
-		row +=
-			<?php
-				$select = $this->Form->select('quantity', array_combine(range(1, max(1, count($people))), range(1, max(1, count($people)))), array(
-					'empty' => false, 
-					'style' => 'width: 6ex;',
-				));
-				echo "'" . implode('', explode("\n", $select)) . "'";
-			?>
-			;
+		if (isPersonal(item)) {
+			// Personal articles: one per person
+			row += item['quantity'];
+		} else {
+			row +=
+				<?php
+					$select = $this->Form->select('quantity', array_combine(range(1, max(1, count($people))), range(1, max(1, count($people)))), array(
+						'empty' => false, 
+						'style' => 'width: 6ex;',
+					));
+					echo "'" . implode('', explode("\n", $select)) . "'";
+				?>
+				;
+		}
 
 		row += '</td>';
 
@@ -125,17 +201,19 @@ function updateTable(items) {
 
 		// Need anonymous function here so that the function does not capture the latest value of item
 		(function(key, quantity) {
+			// Keys are strings like "12v3u5f3a...", so quote them
 			var cbQuantity = $('#items tbody tr#k' + key + ' #quantity select');
-			while (cbQuantity.find('option').length < quantity) {
-				var val = cbQuantity.find('option').length + 1;
-				cbQuantity.prepend('<option value="' + val + '">' + val + '</option>');
+			if (cbQuantity.length > 0) {
+				while (cbQuantity.find('option').length < quantity) {
+					var val = cbQuantity.find('option').length + 1;
+					cbQuantity.prepend('<option value="' + val + '">' + val + '</option>');
+				}
+				cbQuantity.val(quantity);
+				cbQuantity.attr('onchange', 'onChangeQuantity(\'' + key + '\', $(this).val()); return false;');
 			}
-			cbQuantity.val(quantity);
-			cbQuantity.attr('onchange', 'onChangeQuantity(' + key + ', $(this).val()); return false;');
-			
 
 			var linkRemove = $('#items tbody tr#k' + key + ' td.actions a');
-			linkRemove.attr('onclick', 'onRemoveItem(' + key + '); return false;');
+			linkRemove.attr('onclick', 'onRemoveItem(\'' + key + '\'); return false;');
 		})(item['key'], item['quantity']);
 	}
 
@@ -200,6 +278,7 @@ function updateTable(items) {
 							<?= $article->article_description; ?>
 						</div>
 						<?=
+							$notBuyable($article) ? '' :
 							$this->Html->link(__d('user', 'Add'), '#', array(
 								'class' => 'button',
 								'onclick' => 'onAddItem(' . $article['id'] . '); return false;'
@@ -214,7 +293,7 @@ function updateTable(items) {
 		<thead>
 			<tr>
 				<th><?php echo __d('user', 'Article');?></th>
-				<th <?= $variantClass ?>><?php echo __d('user', 'Variant');?></th>
+				<th <?= $variantClass ?>><?php echo $varOrPer;?></th>
 				<th class="hide-for-medium"><?= __d('user', 'Description'); ?></th>
 				<th class="hide-for-medium"><?= __d('user', 'Photo'); ?></th>
 				<th class="currency"><?php echo __d('user', 'Price');?></th>
@@ -232,7 +311,7 @@ function updateTable(items) {
 			<tr id="k<?php echo $article['id']?>">
 				<td id="description"><?php echo $article['description'];?></td>
 				<td id="variant" <?= $variantClass ?> ><?php
-					if (!empty($article['article_variants'])) {
+					if (!empty($article['article_variants']) && !$notBuyable($article)) {
 						$variants = Hash::combine($article->article_variants, '{n}.id', '{n}.description', '{n}.variant_type');
 						foreach ($variants as $label => $options) {
 							echo $this->Form->select(
@@ -245,6 +324,22 @@ function updateTable(items) {
 							);
 						}
 					}
+					
+					// Personal articles: select the person
+					if ($article['personal']) {
+						$options = $personOptions($article);
+						if (count($options) > 0) {
+							echo $this->Form->select(
+								'person',
+								$options,
+								array(
+									'empty' => __d('user', 'Select') . ' ' . __d('user', 'Person')
+								)
+							);
+						} else {
+							echo __d('user', 'No person available');
+						}
+					}
 					?>
 				</td>
 				<td id="description" class="hide-for-medium"><?= $article->article_description ?: '&nbsp;';?></td>
@@ -253,12 +348,14 @@ function updateTable(items) {
 						'&nbsp;' : $this->Html->image(['plugin' => 'Shop', 'controller' => 'Shops', 'action' => 'article_image', $article->id]); 
 					?>
 				</td>
-				<td id="price" class="currency"><?php echo $article['price'] . ' ' . $shopSettings['currency'];?></td>
+				<td id="price" class="currency"><?php echo $notBuyable($article) ? '&nbsp;' : $article['price'] . ' ' . $shopSettings['currency'];?></td>
 				<td class="actions">
 					<?php
 						$aid = $article['id'];
 						$ava = $article['available'];
-						if ($ava > 0 && !empty($sold[$aid]) && $ava <= $sold[$aid])
+						if ($notBuyable($article))
+							echo '&nbsp;';
+						else if ($ava > 0 && !empty($sold[$aid]) && $ava <= $sold[$aid])
 							echo __d('user', 'Sold out');
 						else
 							echo $this->Html->link(__d('user', 'Add'), '#', array(
@@ -280,7 +377,7 @@ function updateTable(items) {
 		<thead>
 			<tr>
 				<th><?php echo __d('user', 'Article');?></th>
-				<th <?= $variantClass ?>><?php echo __d('user', 'Variant');?></th>
+				<th <?= $variantClass ?>><?php echo $varOrPer;?></th>
 				<th class="currency"><?php echo __d('user', 'Price');?></th>
 				<th><?php echo __d('user', 'Quantity');?></th>
 				<th class="currency"><?php echo __d('user', 'Total');?></th>
@@ -298,20 +395,23 @@ function updateTable(items) {
 					$total += $item['total'];
 
 					echo '<tr id="k' . $item['key'] . '">';
-						echo '<td id="description">' . $item['description'] . '</td>';
-						if (!empty($item['article_variants']))
-							echo '<td id="variant"' . $variantClass . '>' . $item['article_variants'][0]['description'] . '</td>';
-						else
-							echo '<td id="variant" ' . $variantClass . '></td>';
+						// "Description, Variant (Person)"
+						echo '<td id="description">' . ($item['display_description'] ?? $item['description']) . '</td>';
+						// Variants joined by ", "; the person is part of the description
+						$variants = Hash::extract($item['article_variants'] ?? [], '{n}.description');
+						echo '<td id="variant" ' . $variantClass . '>' . implode(', ', $variants) . '</td>';
 						echo '<td id="price" class="currency">' . $item['price'] . ' ' . $shopSettings['currency'] . '</td>';
-						if ($item['visible']) {
+						
+						// Personal articles: one per person, no quantity to select
+						$personal = !empty($item['person_uid']) || !empty($item['person_id']);
+						if ($item['visible'] && !$personal) {
 							$count = max(count($people), $item['quantity']);
 							echo '<td id="quantity">' . $this->Form->select(
 								'quantity', array_combine(range(1, $count), range(1, $count)), array(
 									'empty' => false, 
 									'value' => $item['quantity'], 
 									'style' => 'width: 6ex;',
-									'onchange' => 'onChangeQuantity(String(' . $item['key'] . '), $(this).val());'
+									'onchange' => 'onChangeQuantity("' . $item['key'] . '", $(this).val());'
 							)) . '</td>';
 						} else {
 							echo '<td id="quantity">' . $item['quantity'] . '</td>';

@@ -8,12 +8,22 @@ use Cake\Utility\Hash;
 use Cake\Utility\Text;
 
 use App\Model\Table\TypesTable;
+use App\Model\Table\UsersTable;
+use Shop\Model\Entity\Article;
 use Shop\Model\Table\OrderStatusTable;
+use Shop\Model\Table\OrdersTable;
 
 
 class OrderUpdateComponent extends Component {
 	
 	public $components = ['MultipleFlash'];
+	
+	/**
+	 * editParticipant(): may an article checked for a person, which is not
+	 * an unassigned article of the current order, be added to an INVO order?
+	 * Disabled for now: editing shall only assign existing articles.
+	 */
+	public $allowNewArticles = false;
 	
 	private $serializeWhitelist = array(
 		'first_name',
@@ -141,6 +151,10 @@ class OrderUpdateComponent extends Component {
 			
 			$article = $articles[$name];
 			
+			// Personal articles only for allowed types (type_names)
+			if ($article->personal && !$article->allowsType($type))
+				continue;
+			
 			$order['order_articles'][] = $this->OrderArticles->newEntity(array(
 				'article_id' => $article['id'],
 				'description' => $article['description'],
@@ -163,7 +177,15 @@ class OrderUpdateComponent extends Component {
 	}
 	
 	
-	public function editParticipant($rid, $items) {
+	/**
+	 * @param int $rid Registration id
+	 * @param array $items Article name => checked (legacy, see $allowNewArticles)
+	 * @param array $units Changed article units of the current order of the
+	 *        person: list of ['oa' => order article id, 'box' => target], with
+	 *        target 'assigned', 'unassigned', 'other' or 'deleted', 
+	 *        see edit_participant.php and _applyUnits()
+	 */
+	public function editParticipant($rid, $items, array $units = []) {
 		$registration = $this->Registrations->find('all', array(
 			'contain' => array('People'),
 			'conditions' => array(
@@ -189,13 +211,18 @@ class OrderUpdateComponent extends Component {
 			$type = 'PLA';
 		else if ($registration['type_id'] == TypesTable::getAccId())
 			$type = 'ACC';
-		else if ($registration['type_id'] == TypesTable::getCoachIdId())
+		else if ($registration['type_id'] == TypesTable::getCoachId())
 			$type = 'COA';
 		else
 			return true;
 		
 		// $registration comes from Registrastions table and doesn't contain 'type'
 		$registration['person']['type'] = $type;
+		
+		// Assign / unassign / delete / restore article units first, so the
+		// order articles read below are up to date
+		if (count($units) > 0 && !$this->_applyUnits($pid, $type, $units))
+			return false;
 		
 		$user = $this->Users->find('all', array(
 			'conditions' => array('id' => $uid )
@@ -379,6 +406,15 @@ class OrderUpdateComponent extends Component {
 				// Article cancelled; ignore if it was already cancelled, i.e. not in list				
 				if (empty($orderArticles[$name]))
 					continue;
+				
+				// Personal article: only unassign it, so it can be assigned to 
+				// another person. Cancelling is done via storno only.
+				if ($article->personal) {
+					if (!$this->_unassign($article['id'], $pid))
+						return false;
+					
+					continue;
+				}
 
 				$oldArticle = $orderArticles[$name];
 				$articleOrderId = $oldArticle['order_id'];
@@ -396,6 +432,21 @@ class OrderUpdateComponent extends Component {
 			} else {
 				// Article not cancelled; ignore if it was not cancelled, i.e. not in list
 				if (!empty($orderArticles[$name]))
+					continue;
+				
+				// Personal article: assign an unassigned one of the current order
+				if ($article->personal && $article->allowsType($type)) {
+					$assigned = $this->_assignUnassigned($personArticle['order_id'], $article['id'], $pid);
+					
+					if ($assigned === false)
+						return false;
+					
+					if ($assigned === true)
+						continue;
+				}
+				
+				// No new articles (for now)
+				if (!$this->allowNewArticles)
 					continue;
 
 				// Create a new article with exactly one item
@@ -421,13 +472,30 @@ class OrderUpdateComponent extends Component {
 		
 		$options = ['modified' => $ct];
 		
-		foreach ($orders as $data) {
+		foreach ($orders as $oid => $data) {
 			if (count($data['order_articles']) === 0)
 				continue;
 			
-			$order = $this->Orders->get($data['id']);
-			$order = $this->Orders->patchEntity($order, $data->toArray());
+			// Update the order articles directly. Patching them via the hasMany
+			// association of an order loaded without its order articles creates 
+			// new entities with an existing id, so saving the order failed.
+			foreach ($data['order_articles'] as $changes) {
+				$oa = $this->OrderArticles->get($changes['id']);
+				$oa = $this->OrderArticles->patchEntity($oa, $changes);
+				
+				if (!$this->OrderArticles->save($oa)) {
+					$this->MultipleFlash->setFlash(__('Could not update order article'), 'error');
+					return false;
+				}
+			}
+			
+			// And the totals of the order
+			$order = $this->Orders->get($oid);
+			$order->total = $data['total'];
+			$order->cancellation_fee = $data['cancellation_fee'];
+			
 			if (!$this->Orders->save($order, $options)) {
+				$this->MultipleFlash->setFlash(__('Could not update order'), 'error');
 				return false;
 			}
 		}
@@ -489,10 +557,370 @@ class OrderUpdateComponent extends Component {
 		return $this->Orders->save($order, array('modified' => $ct));		
 	}
 	
+	/**
+	 * Assign an unassigned (no person, not cancelled) order article of an
+	 * order to a person. If the order article has quantity > 1, one unit is
+	 * split off and assigned, the rest stays unassigned.
+	 *
+	 * The caller has to check that the article is personal and allowed for
+	 * the type of the person.
+	 *
+	 * @return bool|null true if assigned, null if there is none, false on error
+	 */
+	private function _assignUnassigned($orderId, $articleId, $pid) : ?bool {
+		$oa = $this->OrderArticles->find()
+			->where([
+				'order_id' => $orderId,
+				'article_id' => $articleId,
+				'person_id IS' => null,
+				'cancelled IS' => null,
+				'quantity >' => 0
+			])
+			->order(['id' => 'ASC'])
+			->first();
+		
+		if ($oa === null)
+			return null;
+		
+		if ($oa->quantity > 1) {
+			// Split off one unit for the person
+			$new = $this->OrderArticles->newEntity([
+				'order_id' => $oa->order_id,
+				'article_id' => $oa->article_id,
+				'article_variant_id' => $oa->article_variant_id,
+				'detail' => $oa->detail,
+				'description' => $oa->description,
+				'person_id' => $pid,
+				'quantity' => 1,
+				'price' => $oa->price,
+				'total' => $oa->price,
+				'cancellation_fee' => $oa->cancellation_fee
+			]);
+			
+			$oa->quantity -= 1;
+			$oa->total -= $oa->price;
+			
+			if (!$this->OrderArticles->save($oa) || !$this->OrderArticles->save($new)) {
+				$this->MultipleFlash->setFlash(__('Could not assign the article'), 'error');
+				return false;
+			}
+		} else {
+			$oa->person_id = $pid;
+			
+			if (!$this->OrderArticles->save($oa)) {
+				$this->MultipleFlash->setFlash(__('Could not assign the article'), 'error');
+				return false;
+			}
+		}
+		
+		return true;
+	}
+	
+	
+	/**
+	 * Apply the changed article units of edit_participant.php to the current
+	 * order of a person. Each unit is one item (quantity 1) of an order article:
+	 * ['oa' => order article id, 'box' => target].
+	 *
+	 * Targets:
+	 * - 'assigned':   personal article, not cancelled, person_id = $pid
+	 * - 'unassigned': personal article, not cancelled, person_id = null
+	 * - 'other':      not cancelled, person_id unchanged
+	 * - 'deleted':    cancelled, person_id unchanged (so it can be restored)
+	 *
+	 * Deleting and restoring (changing "cancelled") is only allowed for root
+	 * in orders in state INVO. Participant articles (PLA, ACC, ...) can't be 
+	 * changed here. Order articles with quantity > 1 are split.
+	 */
+	private function _applyUnits($pid, $type, array $units) : bool {
+		$personArticle = $this->_getPersonArticle($pid);
+		
+		if ($personArticle === null) {
+			$this->MultipleFlash->setFlash(__('Person has no order'), 'error');
+			return false;
+		}
+		
+		$orderId = $personArticle->order_id;
+		$order = $this->Orders->get($orderId);
+		
+		$isInvoice = $order->order_status_id == OrderStatusTable::getInvoiceId();
+		$isRoot = UsersTable::hasRootPrivileges($this->getController()->_getCurrentUser());
+		$ct = date('Y-m-d H:i:s');
+		
+		// Count units per order article and target
+		$groups = [];
+		foreach ($units as $u) {
+			$oaId = (int) ($u['oa'] ?? 0);
+			$box = $u['box'] ?? '';
+			
+			if ($oaId <= 0 || !in_array($box, ['assigned', 'unassigned', 'other', 'deleted'], true))
+				continue;
+			
+			$groups[$oaId][$box] = ($groups[$oaId][$box] ?? 0) + 1;
+		}
+		
+		$totalDelta = 0.;
+		
+		foreach ($groups as $oaId => $boxes) {
+			foreach ($boxes as $box => $n) {
+				// Read again, a previous split may have changed the quantity
+				$oa = $this->OrderArticles->find()
+					->contain(['Articles'])
+					->where(['OrderArticles.id' => $oaId])
+					->first();
+				
+				if ($oa === null || $oa->order_id != $orderId || $oa->article->is_participant) {
+					$this->MultipleFlash->setFlash(__('Invalid article'), 'error');
+					return false;
+				}
+				
+				$article = $oa->article;
+				$changes = [];
+				
+				// Delete / restore
+				$cancel = ($box === 'deleted');
+				if ($cancel !== !empty($oa->cancelled)) {
+					if (!$isRoot || !$isInvoice) {
+						$this->MultipleFlash->setFlash(__('Articles can only be deleted or restored in invoices'), 'error');
+						return false;
+					}
+					
+					$changes['cancelled'] = $cancel ? $ct : null;
+				}
+				
+				// Assign / unassign
+				if ($box === 'assigned' || $box === 'unassigned') {
+					if (!$article->personal || (!empty($oa->person_id) && $oa->person_id != $pid)) {
+						$this->MultipleFlash->setFlash(__('Invalid article'), 'error');
+						return false;
+					}
+					
+					if ($box === 'assigned' && !$article->allowsType($type)) {
+						$this->MultipleFlash->setFlash(__('{0} cannot be assigned to this person', $article->description), 'error');
+						return false;
+					}
+					
+					$changes['person_id'] = ($box === 'assigned') ? $pid : null;
+				}
+				
+				if (count($changes) === 0)
+					continue;
+				
+				$n = min($n, $oa->quantity);
+				
+				if (!$this->_changeUnits($oa, $n, $changes))
+					return false;
+				
+				if (array_key_exists('cancelled', $changes))
+					$totalDelta += ($cancel ? -1 : 1) * $n * $oa->price;
+			}
+		}
+		
+		if ($totalDelta != 0.) {
+			$order->total += $totalDelta;
+			
+			if (!$this->Orders->save($order, ['modified' => $ct])) {
+				$this->MultipleFlash->setFlash(__('Could not update order'), 'error');
+				return false;
+			}
+		}
+		
+		return true;
+	}
+	
+	
+	/**
+	 * Apply $changes to $n units of an order article. If the order article 
+	 * has more units, $n units are split off as a new order article.
+	 */
+	private function _changeUnits($oa, int $n, array $changes) : bool {
+		if ($n <= 0)
+			return true;
+		
+		if ($n < $oa->quantity) {
+			$new = $this->OrderArticles->newEntity($changes + [
+				'order_id' => $oa->order_id,
+				'article_id' => $oa->article_id,
+				'article_variant_id' => $oa->article_variant_id,
+				'detail' => $oa->detail,
+				'description' => $oa->description,
+				'person_id' => $oa->person_id,
+				'quantity' => $n,
+				'price' => $oa->price,
+				'total' => $n * $oa->price,
+				'cancelled' => $oa->cancelled,
+				'cancellation_fee' => $oa->cancellation_fee
+			]);
+			
+			$oa->quantity -= $n;
+			$oa->total -= $n * $oa->price;
+			
+			$ok = $this->OrderArticles->save($oa) && $this->OrderArticles->save($new);
+		} else {
+			$oa = $this->OrderArticles->patchEntity($oa, $changes);
+			$ok = (bool) $this->OrderArticles->save($oa);
+		}
+		
+		if (!$ok)
+			$this->MultipleFlash->setFlash(__('Could not update order article'), 'error');
+		
+		return $ok;
+	}
+	
+	
+	/**
+	 * Order articles of the current order of a person for edit_participant,
+	 * including cancelled ones, but without participant articles (PLA, ACC, ...).
+	 *
+	 * @return array ['rows' => order articles with article, 'status' => OrderStatus.name, 'type' => type of person]
+	 */
+	private function _getOrderRows($pid) : array {
+		$personArticle = $this->_getPersonArticle($pid);
+		
+		if ($personArticle === null)
+			return ['rows' => [], 'status' => null, 'type' => null];
+		
+		$order = $this->Orders->find()
+			->contain(['OrderStatus'])
+			->where(['Orders.id' => $personArticle->order_id])
+			->first();
+		
+		$rows = $this->OrderArticles->find()
+			->contain(['Articles'])
+			->where([
+				'OrderArticles.order_id' => $personArticle->order_id,
+				'OrderArticles.quantity >' => 0,
+				'Articles.name NOT IN' => Article::PARTICIPANT_NAMES
+			])
+			->order(['Articles.sort_order' => 'ASC', 'OrderArticles.id' => 'ASC'])
+			->all()
+			->toList();
+		
+		return [
+			'rows' => $rows, 
+			'status' => $order->order_status->name ?? null,
+			'type' => $personArticle->article->name
+		];
+	}
+	
+	
+	/**
+	 * Unassign the (not cancelled) order articles of an article from a person.
+	 * The order articles stay as they are, only person_id is cleared.
+	 */
+	private function _unassign($articleId, $pid) : bool {
+		$rows = $this->OrderArticles->find()
+			->where([
+				'article_id' => $articleId,
+				'person_id' => $pid,
+				'cancelled IS' => null
+			]);
+		
+		foreach ($rows as $oa) {
+			$oa->person_id = null;
+			
+			if (!$this->OrderArticles->save($oa)) {
+				$this->MultipleFlash->setFlash(__('Could not unassign the article'), 'error');
+				return false;
+			}
+		}
+		
+		return true;
+	}
+	
+	
+	/**
+	 * The (not cancelled) participant order article (Article::PARTICIPANT_NAMES)
+	 * of a person.
+	 * Its order is the current order of the person, the article name the type.
+	 */
+	private function _getPersonArticle($pid) {
+		return $this->OrderArticles->find()
+			->contain(['Articles'])
+			->where([
+				'OrderArticles.person_id' => $pid,
+				'OrderArticles.cancelled IS' => null,
+				'Articles.name IN' => Article::PARTICIPANT_NAMES
+			])
+			->order(['OrderArticles.id' => 'DESC'])
+			->first();
+	}
+	
+	
+	/**
+	 * Non-personal articles (not cancelled) of the current order of a person,
+	 * regardless of person_id: [article_id => quantity]
+	 */
+	private function _getOrderItems($pid) : array {
+		$personArticle = $this->_getPersonArticle($pid);
+		
+		if ($personArticle === null)
+			return [];
+		
+		$rows = $this->OrderArticles->find()
+			->innerJoinWith('Articles', fn($q) => $q->where([
+				'Articles.personal' => false,
+				'Articles.name NOT IN' => Article::PARTICIPANT_NAMES
+			]))
+			->where([
+				'OrderArticles.order_id' => $personArticle->order_id,
+				'OrderArticles.cancelled IS' => null
+			]);
+		
+		$items = [];
+		foreach ($rows as $row) {
+			$aid = $row->article_id;
+			$items[$aid] = ($items[$aid] ?? 0) + $row->quantity;
+		}
+		
+		return $items;
+	}
+	
+	
+	/**
+	 * Unassigned personal articles of the current order of a person, which
+	 * may be assigned to the person (type_names): [article_id => quantity]
+	 *
+	 * The current order is the one with the (not cancelled) participant
+	 * article of the person, whose name is also the type of the person.
+	 */
+	private function _getUnassignedArticles($pid) : array {
+		$personArticle = $this->_getPersonArticle($pid);
+		
+		if ($personArticle === null)
+			return [];
+		
+		$type = $personArticle->article->name;
+		
+		$rows = $this->OrderArticles->find()
+			->contain(['Articles'])
+			->where([
+				'OrderArticles.order_id' => $personArticle->order_id,
+				'OrderArticles.person_id IS' => null,
+				'OrderArticles.cancelled IS' => null,
+				'OrderArticles.quantity >' => 0,
+				'Articles.personal' => true
+			]);
+		
+		$unassigned = [];
+		foreach ($rows as $row) {
+			if (!$row->article->allowsType($type))
+				continue;
+			
+			$aid = $row->article_id;
+			$unassigned[$aid] = ($unassigned[$aid] ?? 0) + $row->quantity;
+		}
+		
+		return $unassigned;
+	}
+	
+	
 	public function setVarsForRegistration($pid = null) {		
 		$tid = $this->getController()->getRequest()->getSession()->read('Tournaments.id');
 		
 		$orderArticles = array();
+		$unassignedArticles = array();
+		$orderItems = array();
 		
 		if ($pid !== null) {
 			$tmp = $this->OrderArticles->find('all', array(
@@ -515,26 +943,54 @@ class OrderUpdateComponent extends Component {
 			;
 			
 			$this->getController()->set('orderarticles', $orderArticles);
+			
+			$unassignedArticles = $this->_getUnassignedArticles($pid);
+			$orderItems = $this->_getOrderItems($pid);
+			
+			$this->getController()->set('unassignedArticles', $unassignedArticles);
+			$this->getController()->set('orderItems', $orderItems);
+			
+			// Article units of the current order for edit_participant
+			$orderRows = $this->_getOrderRows($pid);
+			$this->getController()->set('orderRows', $orderRows['rows']);
+			$this->getController()->set('orderStatus', $orderRows['status']);
+			$this->getController()->set('personType', $orderRows['type']);
 		}
+		
+		// Articles in the order(s) are shown even if not available anymore
+		$knownIds = array_values(array_unique(array_merge(
+			array_keys($orderArticles),
+			array_keys($unassignedArticles),
+			array_keys($orderItems),
+			[0]
+		)));
 
 		$this->getController()->set('articles', $this->Articles->find('all', array(
 			'conditions' => array(
 				'tournament_id' => $tid,
 				'visible' => 1,
-				'OR' => array(
-					'available_from IS NULL',
-					'available_from <=' => date('Y-m-d'),
-					'Articles.id IN' => array_keys($orderArticles) + [0]
-				),
-				'OR' => array(
-					'available_until IS NULL',
-					'available_until >=' => date('Y-m-d'),
-					'Articles.id IN' => array_keys($orderArticles) + [0]
+				// Two 'OR' keys in one array would override each other
+				'AND' => array(
+					array('OR' => array(
+						'available_from IS NULL',
+						'available_from <=' => date('Y-m-d'),
+						'Articles.id IN' => $knownIds
+					)),
+					array('OR' => array(
+						'available_until IS NULL',
+						'available_until >=' => date('Y-m-d'),
+						'Articles.id IN' => $knownIds
+					))
 				)
 			),
 			'order' => array('sort_order' => 'ASC')
 		)));
-
+		
+		// Types.name => Types.id, to map Articles.type_names to the type selection
+		$this->getController()->set('typeIds', TableRegistry::getTableLocator()->get('Types')
+			->find('list', ['keyField' => 'name', 'valueField' => 'id'])
+			->toArray()
+		);
 	}
 	
 		// Calculate, which articles will put this order on the waiting list
@@ -815,8 +1271,9 @@ class OrderUpdateComponent extends Component {
 				'currency' => 'EUR'
 			);
 
-		$invoice_prefix = date($tmp['invoice_no_prefix'], time());
-		$invoice_postfix = date($tmp['invoice_no_postfix'], time());
+		// strftime formats, like in ShopsController::_storeOrder()
+		$invoice_prefix = OrdersTable::formatInvoiceAffix($tmp['invoice_no_prefix']);
+		$invoice_postfix = OrdersTable::formatInvoiceAffix($tmp['invoice_no_postfix']);
 
 		$invoice_no = $this->Orders->find()
 			->where([

@@ -38,6 +38,11 @@ Router::addUrlFilter(function (array $params, ?ServerRequest $request) {
 });	
 				
 $routes->scope('/', function (RouteBuilder $routes) {
+	// Router::defaultRouteClass() above is too late for $routes, which was
+	// created before this file was loaded. So set it explicitly, otherwise
+	// connect() would create plain routes without {ds}.
+	$routes->setRouteClass('DatasourceRoute');
+	
 	$routes->setExtensions(['csv', 'pdf', 'json']);
 	
     /**
@@ -63,7 +68,10 @@ $routes->scope('/', function (RouteBuilder $routes) {
 	 * ChT
 	 * Route to register
 	 */
-	$routes->connect('/register', array('plugin' => 'Shop', 'controller' => 'Shops', 'action' => 'wizard'));
+	// Named route: use ['_name' => 'register'] for links and redirects,
+	// so path and target are only defined here. 
+	// {ds} is added by DatasourceRoute.
+	$routes->connect('/register', array('plugin' => 'Shop', 'controller' => 'Shops', 'action' => 'wizard'), ['_name' => 'register']);
 
 	/**
 	 * ChT

@@ -38,12 +38,15 @@ use Cake\Routing\Router;
 				}
 				if ($this->request->getParam('controller') !== 'shops' && 
 						!in_array($this->request->getParam('action'), ['wizard', 'add_person'])) {
-					echo '<div>' . $this->Html->link(__d('user', 'Register'), Router::url('/register', true)) . '</div>';
+					echo '<div>' . $this->Html->link(__d('user', 'Register'), Router::url(['_name' => 'register'], true)) . '</div>';
 				}
 			} else {
 				echo '<span class="show-for-medium">' . __d('user', 'Logged in as ') . '&nbsp;' . '</span>';
 				echo '<span>' . $this->Html->link($current_user['username'], array('plugin' => null, 'controller' => 'Users', 'action' => 'profile', $current_user['id'])) . '&nbsp;' . '</span>';
 				echo '<span>' . $this->Html->link(__d('user', 'Logout', true), array('plugin' => null, 'controller' => 'Users', 'action' => 'logout', 'plugin' => null, 'admin' => false)) . '</span>';
+				
+				// Logged in users can register more people or buy articles, too
+				echo '<div>' . $this->Html->link(__d('user', 'Buy'), Router::url(['_name' => 'register'], true)) . '</div>';
 			}
 		?>
 	</div>

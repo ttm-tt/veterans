@@ -139,7 +139,7 @@ function onChangeType(cb) {
 
 <div class="people form">
 <?php echo $this->Form->create(null);?>
-	<fieldset>
+	<fieldset id="person">
  		<legend><?php echo __d('user', 'Add Player or Accompanying Person'); ?></legend>
 		<div class="hint cell">
 		<?php			

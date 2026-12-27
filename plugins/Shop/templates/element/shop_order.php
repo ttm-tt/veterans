@@ -12,6 +12,10 @@
 	foreach ($articles as $article) {
 		$hasTax |= $article['tax'] != 0.;
 	}
+	
+	// Display text "Description, Variant (Person)"
+	$this->loadHelper('Shop.OrderArticle');
+	$this->OrderArticle->prepare($items);
 ?>
 
 <?php 
@@ -52,9 +56,8 @@
 				if ($item['total'] == 0 && $item['article']['visible'] == false)
 					continue;
 
-				// key must use description because this contains the variant(s)
-				// TODO: create a special, persisted key with the variants
-				$key = $item['description'] . '-' . $item['price'];
+				// Sum up items with same description, variant, person and price
+				$key = $this->OrderArticle->key($item);
 
 				if (empty($item['cancelled']))
 					$summedArticles[$key][] = $item;
@@ -88,7 +91,7 @@
 				$subTotal = 0;
 				$cancellation_fee = 0;
 
-				$key = $item['description'] . '-' . $item['price'];			
+				$key = $this->OrderArticle->key($item);
 				if (empty($item['cancelled'])) {
 					if (empty($summedArticles[$key]))
 						continue;
@@ -126,7 +129,7 @@
 					echo '<td class="pos">' . $i . '</td>';
 				echo '<td class="number qty">' . $quantity . '</td>';
 
-				echo '<td>' . $item['description'] . '</td>';
+				echo '<td>' . $this->OrderArticle->description($item) . '</td>';
 								
 				if (!$isStorno) {
 					echo '<td class="currency">' . sprintf('% 6.2f %s', $item['price'], $currency) . '</td>';

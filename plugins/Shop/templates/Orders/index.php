@@ -43,6 +43,16 @@
 			'id' => 'article_id',
 			'options' => $articles
 		]);
+		
+		// Filter for paid / invoiced orders with (or without) personal articles 
+		// without person, only if there are personal articles at all
+		if ($hasPersonalArticles) {
+			echo $this->element('filter', [
+				'label' => __('Unassigned articles'),
+				'id' => 'unassigned',
+				'options' => ['no' => __('No'), 'yes' => __('Yes')]
+			]);
+		}
 
 		echo $this->element('filter', [
 			'label'=> __('Country'),
