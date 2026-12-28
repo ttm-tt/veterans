@@ -2370,6 +2370,20 @@ class RegistrationsController extends AppController {
 				$this->request->getSession()->write('Participants.partner', $this->request->getQuery('partner'));
 		}
 
+		// Sex of the players in mixed competitions
+		if ($this->request->getQuery('player_sex') !== null) {
+			if ($this->request->getQuery('player_sex') == 'all')
+				$this->request->getSession()->delete('Participants.player_sex');
+			else
+				$this->request->getSession()->write('Participants.player_sex', $this->request->getQuery('player_sex'));
+		}
+
+		// Filter for players only makes sense if mixed competitions are selected
+		if ($this->request->getSession()->read('Competitions.sex') !== 'X')
+			$this->request->getSession()->delete('Participants.player_sex');
+
+		$playerSex = $this->request->getSession()->read('Participants.player_sex');
+
 		$tid = $this->request->getSession()->read('Tournaments.id');
 
 		$this->loadModel('Competitions');
@@ -2490,6 +2504,9 @@ class RegistrationsController extends AppController {
 			if ($this->request->getSession()->check('Nations.id'))
 				$conditions['People.nation_id'] = $this->request->getSession()->read('Nations.id');
 
+			if (!empty($playerSex))
+				$conditions['People.sex'] = $playerSex;
+
 			$counts = $this->Registrations->find('all', array(
 				'conditions' => $conditions,
 				'group' => 'People.nation_id',
@@ -2573,6 +2590,9 @@ class RegistrationsController extends AppController {
 		if ($this->request->getSession()->check('Nations.id'))
 			$conditions['People.nation_id'] = $this->request->getSession()->read('Nations.id');
 
+		if (!empty($playerSex))
+			$conditions['People.sex'] = $playerSex;
+
 		$counts = $this->Registrations->find('all', array(
 				'conditions' => $conditions,
 				'group' => 'People.nation_id',
@@ -2612,6 +2632,7 @@ class RegistrationsController extends AppController {
 		
 		$this->set('sexes', Hash::extract($sexes, '{n}.sex'));
 		$this->set('sex', $this->request->getSession()->read('Competitions.sex'));
+		$this->set('player_sex', $playerSex ?: false);
 	}
 
 	function export_count() {

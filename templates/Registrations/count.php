@@ -29,6 +29,18 @@ use App\Model\Table\GroupsTable;
 			 ]
 		]);
 
+		// Men / women in mixed competitions
+		if (($sex ?? null) === 'X') {
+			echo $this->element('filter', [
+				'label'=> __d('user', 'Players'),
+				'id' => 'player_sex',
+				'options' => [
+					'F' => __('Women'),
+					'M' => __('Men')
+				 ]
+			]);
+		}
+
 		echo $this->element('filter', [
 			'label'=> __d('user', 'Type'),
 			'id' => 'type_of',
