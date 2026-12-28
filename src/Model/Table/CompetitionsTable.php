@@ -188,12 +188,13 @@ class CompetitionsTable extends AppTable {
 	}
 	
 	
-	function findEventForPerson($person, $type, $tid, $partner = null) {
+	// $enabledOnly: if false, include disabled competitions (e.g. for root)
+	function findEventForPerson($person, $type, $tid, $partner = null, $enabledOnly = true) {
 		if (empty($tid))
 			return null;
-		
+
 		if (isset($person['person']))
-			return $this->findEventForPerson($person['person'], $type, $tid, $partner);
+			return $this->findEventForPerson($person['person'], $type, $tid, $partner, $enabledOnly);
 		
 		$year = is_array($person['dob']) ? $person['dob']['year'] : date('Y', strtotime($person['dob']));
 		$partnerYear = ($partner === null ? null : (is_array($partner['dob']) ? $partner['dob']['year'] : date('Y', strtotime($partner['dob']))));
@@ -201,11 +202,13 @@ class CompetitionsTable extends AppTable {
 		
 		$conditions = array(
 			'tournament_id' => $tid,
-			'enabled' => true,
 			'sex' => ($type == 'X' ? 'X' : $person['sex']),
 			'type_of' => $type,
 			$born => $year < date('Y') - 30 ? max($year, $partnerYear ?? $year) : min($year, $partnerYear ?? $year)
 		);
+
+		if ($enabledOnly)
+			$conditions['enabled'] = true;
 		
 		if (($person['ptt_class'] ?? 0) == 0) {
 			$conditions[] = 'ptt_class = 0';

@@ -4,6 +4,7 @@ namespace Shop\Model\Table;
 use Shop\Model\Table\ShopAppModelTable;
 use Cake\I18n\FrozenDate;
 use Cake\ORM\Query;
+use Cake\ORM\RulesChecker;
 use Cake\Validation\Validator;
 
 class ArticlesTable extends ShopAppModelTable {
@@ -43,11 +44,26 @@ class ArticlesTable extends ShopAppModelTable {
 		// Validate combination last_name and first_name is unique
 		// TODO: Better put that into a application rule
 		$validator
+			// name is the short form (e.g. PLA, XDBL) and used as key, so it is required
+			->requirePresence('name', 'create')
 			->notBlank('name')
+			->maxLength('name', 8)
+			->requirePresence('description', 'create')
 			->notBlank('description')
 		;
-		
+
 		return $validator;
+	}
+
+	// name must be unique within a tournament. As an application rule because
+	// it checks the entity, so tournament_id needs not to be in the request data
+	public function buildRules(RulesChecker $rules) : RulesChecker {
+		$rules->add($rules->isUnique(
+			['name', 'tournament_id'],
+			__('must be unique within a tournament')
+		), 'uniqueName', ['errorField' => 'name']);
+
+		return $rules;
 	}
 
 	/**

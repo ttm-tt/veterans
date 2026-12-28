@@ -7,6 +7,7 @@ use App\Controller\AppController;
 use App\Model\Table\TypesTable;
 use App\Model\Table\GroupsTable;
 use App\Model\Table\UsersTable;
+use Shop\Model\Table\OrderStatusTable;
 
 use Cake\Core\Configure;
 use Cake\Database\ConnectionManager;
@@ -626,6 +627,13 @@ class RegistrationsController extends AppController {
 				$this->request->getSession()->write('Registrations.cancelled', $this->request->getQuery('cancelled'));
 		}
 
+		if ($this->request->getQuery('article_id') !== null) {
+			if ($this->request->getQuery('article_id') == 'all')
+				$this->request->getSession()->delete('Articles.id');
+			else
+				$this->request->getSession()->write('Articles.id', $this->request->getQuery('article_id'));
+		}
+
 		if ($this->request->getQuery('last_name') !== null) {
 			$last_name = urldecode($this->request->getQuery('last_name'));
 
@@ -731,6 +739,18 @@ class RegistrationsController extends AppController {
 		// Filter for Name
 		if ($this->request->getSession()->check('People.last_name'))
 			$conditions['People.last_name COLLATE utf8_bin LIKE'] = $this->request->getSession()->read('People.last_name') . '%';
+
+		// Filter for personal article: people who have such an article assigned
+		if ($this->request->getSession()->check('Articles.id')) {
+			$this->loadModel('Shop.OrderArticles');
+
+			$conditions['Registrations.person_id IN'] = $this->OrderArticles->find()
+				->select(['OrderArticles.person_id'])
+				->where([
+					'OrderArticles.article_id' => $this->request->getSession()->read('Articles.id'),
+					'OrderArticles.person_id IS NOT' => null
+				]);
+		}
 
 		if ($this->request->getSession()->check('Participants.partner') && empty($this->request->getSession()->read('Registrations.cancelled'))) {
 			$this->loadModel('Competitions');
@@ -1040,7 +1060,20 @@ class RegistrationsController extends AppController {
 		$this->set('competition_id', $this->request->getSession()->read('Competitions.id') ?: false);
 		
 		$this->set('para', $this->request->getSession()->read('Participants.para') ?: false);
-		
+
+		// Personal articles of this tournament, the filter is only shown if there are any
+		$this->loadModel('Shop.Articles');
+		$this->set('personalArticles', $this->Articles->find('list', array(
+			'order' => 'sort_order',
+			'fields' => array('id', 'name'),
+			'conditions' => [
+				'tournament_id' => $tid,
+				'personal' => true,
+				'visible' => true
+			]
+		))->toArray());
+		$this->set('article_id', $this->request->getSession()->read('Articles.id') ?: false);
+
 		// Don't set if not in session
 		if ($this->request->getSession()->check('Participants.partner'))
 			$this->set('partner', $this->request->getSession()->read('Participants.partner'));
@@ -2787,7 +2820,180 @@ class RegistrationsController extends AppController {
 			$this->Participants->saveAll($this->Participants->newEntities($toSave));
 
 			return $this->redirect(array('action' => 'index'));
-		}				
+		}
+	}
+
+
+	// ----------------------------------------------------------------------
+	// Workaround: Enter all players with a (personal) XDBL article into the
+	// mixed of their age category. Only mixed is changed, all other events
+	// are left as they are. Players who are or were in mixed (mixed_id set or
+	// mixed_cancelled) are not touched, so the action can be repeated, e.g.
+	// after open XDBL articles were assigned to players.
+	// No mails are sent (there is no partner yet).
+	// To hide the action again remove the link in Registrations/index.
+	function assign_mixed_xdbl() {
+		if (!UsersTable::hasRootPrivileges($this->_user)) {
+			$this->MultipleFlash->setFlash(__('You are not allowed to do this'), 'error');
+			return $this->redirect(array('action' => 'index'));
+		}
+
+		if (!$this->request->getSession()->check('Tournaments.id')) {
+			$this->MultipleFlash->setFlash(__('You must select a tournament first'), 'error');
+			return $this->redirect(array('controller' => 'tournaments', 'action' => 'index'));
+		}
+
+		if ($this->request->getData('cancel') !== null)
+			return $this->redirect(array('action' => 'index'));
+
+		// GET: show confirmation page only
+		if (!$this->request->is(['post', 'put']))
+			return;
+
+		$tid = $this->request->getSession()->read('Tournaments.id');
+
+		$this->loadModel('Participants');
+		$this->loadModel('Competitions');
+		$this->loadModel('Shop.Articles');
+		$this->loadModel('Shop.OrderArticles');
+
+		$xdbl = $this->Articles->find()
+			->select(['id'])
+			->where([
+				'Articles.tournament_id' => $tid,
+				'Articles.name' => 'XDBL'
+			])
+			->first();
+
+		if (empty($xdbl)) {
+			$this->MultipleFlash->setFlash(__('There is no article XDBL in this tournament'), 'error');
+			return $this->redirect(array('action' => 'index'));
+		}
+
+		// People with a not cancelled XDBL in a paid or invoiced order
+		$xdblPeople = $this->OrderArticles->find()
+			->select(['OrderArticles.person_id'])
+			->innerJoinWith('Orders')
+			->where([
+				'OrderArticles.article_id' => $xdbl->id,
+				'OrderArticles.person_id IS NOT' => null,
+				'OrderArticles.cancelled IS' => null,
+				'Orders.order_status_id IN' => [
+					OrderStatusTable::getPaidId(),
+					OrderStatusTable::getInvoiceId()
+				]
+			]);
+
+		// Players (not cancelled) with XDBL, who are not and were not in mixed
+		$candidates = $this->Registrations->find()
+			->contain(['People', 'Participants'])
+			->where([
+				'Registrations.tournament_id' => $tid,
+				'Registrations.type_id' => TypesTable::getPlayerId(),
+				'Registrations.cancelled IS' => null,
+				'Participants.cancelled' => false,
+				'Participants.mixed_id IS' => null,
+				'Participants.mixed_cancelled' => false,
+				'Registrations.person_id IN' => $xdblPeople
+			])
+			->order(['People.display_name' => 'ASC'])
+			->all();
+
+		$events = $this->Competitions->find('list', array(
+			'fields' => array('id', 'name'),
+			'conditions' => array('tournament_id' => $tid)
+		))->toArray();
+
+		// Just to be sure, there is no partner so no mails would be sent anyway
+		$this->RegistrationUpdate->fromImport = true;
+
+		$result = ['ok' => 0, 'nok' => 0, 'lines' => []];
+		$chunk = [];
+
+		foreach ($candidates as $registration) {
+			$name = $registration->person->extern_id . ' ' . $registration->person->display_name;
+
+			// Same logic as for a regular entry, root includes disabled competitions
+			$mixedId = $this->RegistrationUpdate->_selectEvent($registration, 'X', $tid);
+
+			if (empty($mixedId)) {
+				$result['lines'][] = 'NOK ' . $name . ': no matching mixed event';
+				++$result['nok'];
+				continue;
+			}
+
+			$chunk[] = [
+				'name' => $name,
+				'participant_id' => $registration->participant->id,
+				'mixed_id' => $mixedId,
+				'event' => $events[$mixedId] ?? $mixedId
+			];
+
+			if (count($chunk) >= 20) {
+				$this->_saveMixedChunk($chunk, $result);
+				$chunk = [];
+			}
+		}
+
+		if (!empty($chunk))
+			$this->_saveMixedChunk($chunk, $result);
+
+		$logFile = LOGS . 'assign_mixed_xdbl_' . date('Ymd_His') . '.log';
+		file_put_contents($logFile,
+			sprintf("%d players entered into mixed, %d failed\n", $result['ok'], $result['nok']) .
+			implode("\n", $result['lines']) . "\n"
+		);
+
+		$this->MultipleFlash->setFlash(
+			sprintf(__('%d players entered into mixed, %d failed. Details see %s'),
+				$result['ok'], $result['nok'], basename($logFile)),
+			$result['nok'] > 0 ? 'warning' : 'success'
+		);
+
+		return $this->redirect(array('action' => 'index'));
+	}
+
+	// Save a chunk of players in one transaction,
+	// if that fails save them one by one to find out which ones fail
+	private function _saveMixedChunk(array $chunk, array &$result) {
+		// Restart execution timer
+		set_time_limit(60);
+
+		$entities = [];
+		foreach ($chunk as $c)
+			$entities[] = $this->_getMixedEntity($c);
+
+		// saveMany is atomic: all or nothing
+		if ($this->Participants->saveMany($entities)) {
+			foreach ($chunk as $c) {
+				$result['lines'][] = 'OK  ' . $c['name'] . ' -> ' . $c['event'];
+				++$result['ok'];
+			}
+
+			return;
+		}
+
+		// Bulk failed, retry one by one. Load entities again, the failed
+		// saveMany may have left them in an inconsistent state
+		foreach ($chunk as $c) {
+			$participant = $this->_getMixedEntity($c);
+
+			if ($this->Participants->save($participant)) {
+				$result['lines'][] = 'OK  ' . $c['name'] . ' -> ' . $c['event'];
+				++$result['ok'];
+			} else {
+				$result['lines'][] = 'NOK ' . $c['name'] . ' -> ' . $c['event'] .
+					': could not save ' . json_encode($participant->getErrors());
+				++$result['nok'];
+			}
+		}
+	}
+
+	private function _getMixedEntity(array $c) {
+		$participant = $this->Participants->get($c['participant_id']);
+		$participant->mixed_id = $c['mixed_id'];
+
+		return $participant;
 	}
 
 

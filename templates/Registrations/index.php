@@ -17,6 +17,7 @@
 		count($types) > 1 && !empty($type_id) ||
 		isset($cancelled) ||
 		!empty($competition_id) ||
+		!empty($article_id) ||
 		!empty($last_name) ||
 		!empty($user_id)
 	;
@@ -94,6 +95,14 @@
 				]);
 			}
 			
+			if (!empty($personalArticles)) {
+				echo $this->element('filter', [
+					'label'=> __d('user', 'Personal Article'),
+					'id' => 'article_id',
+					'options' => $personalArticles
+				]);
+			}
+
 			if (!$isPartnerWanted) {
 				echo $this->element('filter', [
 					'label'=> __d('user', 'Status'),
@@ -548,6 +557,11 @@
 		<?php
 			if ($Acl->check($current_user, 'Registrations/assign_numbers'))
 				echo '<li>' . $this->Html->link(__('Assign Start Numbers'), array('action' => 'assign_numbers')) . '</li>';
+		?>
+		<?php
+			// Workaround: enter players with XDBL into mixed. Set to false to hide it again
+			if ($hasRootPrivileges && $Acl->check($current_user, 'Registrations/assign_mixed_xdbl'))
+				echo '<li>' . $this->Html->link(__('XDBL into Mixed'), array('action' => 'assign_mixed_xdbl')) . '</li>';
 		?>
 		<?php
 			if ($Acl->check($current_user, 'Registrations/count'))
