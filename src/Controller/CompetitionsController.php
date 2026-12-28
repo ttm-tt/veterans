@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
+use App\Model\Table\UsersTable;
 
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Datasource\Exception\InvalidPrimaryKeyException;
@@ -64,10 +65,13 @@ class CompetitionsController extends AppController {
 				$conditions[] = 'Competitions.ptt_class <> 0';
 		}
 			
-		if ($this->request->getSession()->check('Competitions.enabled')) {
+		// Only root may see disabled competitions
+		if (!UsersTable::hasRootPrivileges($this->_user)) {
+			$conditions['Competitions.enabled'] = 1;
+		} else if ($this->request->getSession()->check('Competitions.enabled')) {
 			if ($this->request->getSession()->read('Competitions.enabled') == 'no')
 				$conditions['Competitions.enabled'] = 0;
-			else if ($this->request->getSession()->read('Competitions.para') == 'yes')
+			else if ($this->request->getSession()->read('Competitions.enabled') == 'yes')
 				$conditions['Competitions.enabled'] = 1;
 		}
 			
@@ -83,6 +87,7 @@ class CompetitionsController extends AppController {
 		$this->set('cp_sex', $this->request->getSession()->read('Competitions.sex'));
 		$this->set('type_of', $this->request->getSession()->read('Competitions.type_of'));
 		$this->set('para', $this->request->getSession()->read('Competitions.para'));
+		$this->set('enabled', $this->request->getSession()->read('Competitions.enabled'));
 	}
 
 	function view($id = null) {
@@ -103,9 +108,9 @@ class CompetitionsController extends AppController {
 		}
 		
 		$competition = $this->Competitions->newEmptyEntity();
-		
+
 		if ($this->request->is(['post', 'put'])) {
-			$competition = $this->Competitions->patchEntity($competition, $this->request->getData());
+			$competition = $this->Competitions->patchEntity($competition, $this->_getCompetitionData());
 
 			if ($this->Competitions->save($competition)) {
 				$this->MultipleFlash->setFlash(__('The competition has been saved'), 'success');
@@ -147,8 +152,8 @@ class CompetitionsController extends AppController {
 		}
 		
 		if ($this->request->is(['post', 'put'])) {
-			$competition = $this->Competitions->patchEntity($competition, $this->request->getData());
-			
+			$competition = $this->Competitions->patchEntity($competition, $this->_getCompetitionData());
+
 			if ($this->Competitions->save($competition)) {
 				$this->MultipleFlash->setFlash(__('The competition has been saved'), 'success');
 				return $this->redirect(array('action' => 'index'));
@@ -175,6 +180,18 @@ class CompetitionsController extends AppController {
 		
 		$this->MultipleFlash->setFlash(__('Competition was not deleted'), 'error');
 		return $this->redirect(array('action' => 'index'));
+	}
+
+	// ----------------------------------------------------------------------
+	// Request data for add / edit: only root may change 'enabled',
+	// for everybody else the default resp. the current value applies
+	private function _getCompetitionData() : array {
+		$data = $this->request->getData();
+
+		if (!UsersTable::hasRootPrivileges($this->_user))
+			unset($data['enabled']);
+
+		return $data;
 	}
 
 	// ----------------------------------------------------------------------

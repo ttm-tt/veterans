@@ -62,7 +62,10 @@ class CompetitionsTable extends AppTable {
 		$tid = is_numeric($tournament) ? $tournament : $tournament['id'];
 		$sex = $person['sex'];
 
-		$conditions = ['Competitions.tournament_id' => $tid];
+		$conditions = [
+			'Competitions.tournament_id' => $tid,
+			'Competitions.enabled' => true
+		];
 
 		$conditions[] = ['OR' => [
 			'Competitions.type_of' => 'X',
@@ -198,6 +201,7 @@ class CompetitionsTable extends AppTable {
 		
 		$conditions = array(
 			'tournament_id' => $tid,
+			'enabled' => true,
 			'sex' => ($type == 'X' ? 'X' : $person['sex']),
 			'type_of' => $type,
 			$born => $year < date('Y') - 30 ? max($year, $partnerYear ?? $year) : min($year, $partnerYear ?? $year)

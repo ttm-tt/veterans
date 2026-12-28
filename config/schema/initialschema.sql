@@ -85,6 +85,7 @@ CREATE TABLE `competitions` (
   `type_of` varchar(1) NOT NULL,
   `born` int(11) DEFAULT NULL,
   `optin` tinyint(1) NOT NULL DEFAULT 0,
+  `enabled` tinyint(1) NOT NULL DEFAULT 1,
   `ptt_class` int(11) NOT NULL DEFAULT 0,
   `entries` int(11) DEFAULT NULL,
   `entries_host` int(11) DEFAULT NULL,

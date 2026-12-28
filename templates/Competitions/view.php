@@ -49,6 +49,13 @@
 			<?php echo $competition['optin']; ?>
 			&nbsp;
 		</dd>
+		<?php if ($hasRootPrivileges) { ?>
+		<dt<?php if ($i % 2 == 0) echo $class;?>><?php echo __('Enabled'); ?></dt>
+		<dd<?php if ($i++ % 2 == 0) echo $class;?>>
+			<?php echo $competition['enabled']; ?>
+			&nbsp;
+		</dd>
+		<?php } ?>
 		<dt<?php if ($i % 2 == 0) echo $class;?>><?php echo __('Entries'); ?></dt>
 		<dd<?php if ($i++ % 2 == 0) echo $class;?>>
 			<?php echo $competition['entries']; ?>

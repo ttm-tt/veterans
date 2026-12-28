@@ -34,6 +34,8 @@ use Cake\Utility\Hash;
 			'empty' => false
 		));
 		echo $this->Form->control('optin', array('label' => __('Optional'), 'type' => 'checkbox'));
+		if ($hasRootPrivileges)
+			echo $this->Form->control('enabled', array('label' => __('Enabled'), 'type' => 'checkbox', 'default' => true));
 		echo $this->Form->control('entries', array('label' => __('No of Entries')));
 		echo $this->Form->control('entries_host', array('label' => __('No of Entries Host')));
 	?>
