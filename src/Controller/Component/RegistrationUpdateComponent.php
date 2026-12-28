@@ -167,8 +167,11 @@ class RegistrationUpdateComponent extends Component {
 		if (empty($tid))
 			return null;
 		
+		// Only root may enter players into disabled competitions
+		$enabledOnly = !UsersTable::hasRootPrivileges($this->getController()->_getCurrentUser());
+
 		$this->getController()->loadModel('Competitions');
-		return $this->getController()->Competitions->findEventForPerson($person, $type, $tid, $partner);
+		return $this->getController()->Competitions->findEventForPerson($person, $type, $tid, $partner, $enabledOnly);
 	}
 
 	// Iterate over the registrations and change obsoleted / new doubles partners as well (if so allowed)
