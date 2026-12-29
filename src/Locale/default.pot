@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-27 09:16+0100\n"
+"POT-Creation-Date: 2026-12-29 20:37+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -22,22 +22,23 @@ msgstr ""
 msgid "Error: {0}"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:90
-#: ./src/Controller/CompetitionsController.php:132
-#: ./src/Controller/CompetitionsController.php:145
+#: ./src/Controller/CompetitionsController.php:95
+#: ./src/Controller/CompetitionsController.php:137
+#: ./src/Controller/CompetitionsController.php:150
 msgid "Invalid competition"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:101
-#: ./src/Controller/CompetitionsController.php:137
-#: ./src/Controller/RegistrationsController.php:61
-#: ./src/Controller/RegistrationsController.php:646
-#: ./src/Controller/RegistrationsController.php:1443
-#: ./src/Controller/RegistrationsController.php:1544
-#: ./src/Controller/RegistrationsController.php:1797
-#: ./src/Controller/RegistrationsController.php:1953
-#: ./src/Controller/RegistrationsController.php:2016
-#: ./src/Controller/RegistrationsController.php:2659
+#: ./src/Controller/CompetitionsController.php:106
+#: ./src/Controller/CompetitionsController.php:142
+#: ./src/Controller/RegistrationsController.php:62
+#: ./src/Controller/RegistrationsController.php:654
+#: ./src/Controller/RegistrationsController.php:1476
+#: ./src/Controller/RegistrationsController.php:1577
+#: ./src/Controller/RegistrationsController.php:1830
+#: ./src/Controller/RegistrationsController.php:1986
+#: ./src/Controller/RegistrationsController.php:2049
+#: ./src/Controller/RegistrationsController.php:2713
+#: ./src/Controller/RegistrationsController.php:2863
 #: ./plugins/Shop/src/Controller/AllotmentsController.php:72
 #: ./plugins/Shop/src/Controller/ArticlesController.php:31
 #: ./plugins/Shop/src/Controller/ArticlesController.php:251
@@ -45,99 +46,101 @@ msgstr ""
 #: ./plugins/Shop/src/Controller/ArticlesController.php:416
 #: ./plugins/Shop/src/Controller/OrdersController.php:37
 #: ./plugins/Shop/src/Controller/OrdersController.php:753
-#: ./plugins/Shop/src/Controller/OrdersController.php:1786
 #: ./plugins/Shop/src/Controller/OrdersController.php:1846
-#: ./plugins/Shop/src/Controller/OrdersController.php:1942
-#: ./plugins/Shop/src/Controller/ShopsController.php:1990
-#: ./plugins/Shop/src/Controller/ShopsController.php:2384
-#: ./plugins/Shop/src/Controller/ShopsController.php:2498
-#: ./plugins/Shop/src/Controller/ShopsController.php:2546
+#: ./plugins/Shop/src/Controller/OrdersController.php:1906
+#: ./plugins/Shop/src/Controller/OrdersController.php:2002
+#: ./plugins/Shop/src/Controller/ShopsController.php:2004
+#: ./plugins/Shop/src/Controller/ShopsController.php:2398
+#: ./plugins/Shop/src/Controller/ShopsController.php:2512
+#: ./plugins/Shop/src/Controller/ShopsController.php:2560
 msgid "You must select a tournament first"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:111
-#: ./src/Controller/CompetitionsController.php:153
+#: ./src/Controller/CompetitionsController.php:116
+#: ./src/Controller/CompetitionsController.php:158
 msgid "The competition has been saved"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:120
-#: ./src/Controller/CompetitionsController.php:157
+#: ./src/Controller/CompetitionsController.php:125
+#: ./src/Controller/CompetitionsController.php:162
 msgid "The competition could not be saved. Please, try again."
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:165
+#: ./src/Controller/CompetitionsController.php:170
 msgid "Invalid id for competition"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:172
+#: ./src/Controller/CompetitionsController.php:177
 msgid "Competition deleted"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:176
+#: ./src/Controller/CompetitionsController.php:181
 msgid "Competition was not deleted"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:184
+#: ./src/Controller/CompetitionsController.php:201
 #: ./templates/Competitions/index.php:24
-#: ./templates/Registrations/count.php:36
+#: ./templates/Registrations/count.php:48
 #: ./templates/Registrations/history.php:6
 msgid "Singles"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:185
+#: ./src/Controller/CompetitionsController.php:202
 #: ./templates/Competitions/index.php:25
-#: ./templates/Registrations/count.php:37
+#: ./templates/Registrations/count.php:49
 #: ./templates/Registrations/history.php:7
 msgid "Doubles"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:186
-#: ./src/Controller/CompetitionsController.php:192
+#: ./src/Controller/CompetitionsController.php:203
+#: ./src/Controller/CompetitionsController.php:209
 #: ./templates/Competitions/index.php:16
 #: ./templates/Competitions/index.php:26
 #: ./templates/Registrations/count.php:28
-#: ./templates/Registrations/count.php:38
+#: ./templates/Registrations/count.php:50
 #: ./templates/Registrations/edit.php:249
 #: ./templates/Registrations/history.php:8
 #: ./templates/Registrations/view.php:137
 msgid "Mixed"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:187
+#: ./src/Controller/CompetitionsController.php:204
 #: ./templates/Competitions/index.php:27
-#: ./templates/Registrations/count.php:39
+#: ./templates/Registrations/count.php:51
 #: ./templates/Registrations/history.php:9
 msgid "Teams"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:190
+#: ./src/Controller/CompetitionsController.php:207
 #: ./templates/Competitions/index.php:14
 #: ./templates/People/index.php:22
 #: ./templates/Registrations/count.php:26
+#: ./templates/Registrations/count.php:38
 msgid "Women"
 msgstr ""
 
-#: ./src/Controller/CompetitionsController.php:191
+#: ./src/Controller/CompetitionsController.php:208
 #: ./templates/Competitions/index.php:15
 #: ./templates/People/index.php:23
 #: ./templates/Registrations/count.php:27
+#: ./templates/Registrations/count.php:39
 msgid "Men"
 msgstr ""
 
-#: ./src/Controller/Component/RegistrationUpdateComponent.php:494
-#: ./src/Controller/RegistrationsController.php:1567
-#: ./src/Controller/RegistrationsController.php:1979
-#: ./src/Controller/RegistrationsController.php:2039
+#: ./src/Controller/Component/RegistrationUpdateComponent.php:497
+#: ./src/Controller/RegistrationsController.php:1600
+#: ./src/Controller/RegistrationsController.php:2012
+#: ./src/Controller/RegistrationsController.php:2072
 msgid "You are not allowed to edit this registration"
 msgstr ""
 
-#: ./src/Controller/Component/RegistrationUpdateComponent.php:793
+#: ./src/Controller/Component/RegistrationUpdateComponent.php:796
 #: ./src/Controller/PeopleController.php:618
 msgid "You are not allowed to delete this person"
 msgstr ""
 
-#: ./src/Controller/Component/RegistrationUpdateComponent.php:1021
-#: ./src/Controller/Component/RegistrationUpdateComponent.php:1064
+#: ./src/Controller/Component/RegistrationUpdateComponent.php:1024
+#: ./src/Controller/Component/RegistrationUpdateComponent.php:1067
 msgid "SocketException while sending email: {0}"
 msgstr ""
 
@@ -215,7 +218,7 @@ msgid "You are not allowed to view this person"
 msgstr ""
 
 #: ./src/Controller/PeopleController.php:323
-#: ./src/Controller/RegistrationsController.php:1314
+#: ./src/Controller/RegistrationsController.php:1347
 #: ./plugins/Shop/src/Controller/OrdersController.php:590
 msgid "Invalid date"
 msgstr ""
@@ -252,161 +255,161 @@ msgstr ""
 msgid "Person was not deleted"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:89
+#: ./src/Controller/RegistrationsController.php:90
 msgid "You must fill out all required fields"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:95
+#: ./src/Controller/RegistrationsController.php:96
 msgid "You must enter the date of birth for players"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:106
+#: ./src/Controller/RegistrationsController.php:107
 msgid "You must be born in %d or earlier"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:111
+#: ./src/Controller/RegistrationsController.php:112
 msgid "Wrong birthday given"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:126
-#: ./src/Controller/RegistrationsController.php:1505
-#: ./src/Controller/RegistrationsController.php:1672
-#: ./src/Controller/RegistrationsController.php:1997
-#: ./src/Controller/RegistrationsController.php:2079
+#: ./src/Controller/RegistrationsController.php:127
+#: ./src/Controller/RegistrationsController.php:1538
+#: ./src/Controller/RegistrationsController.php:1705
+#: ./src/Controller/RegistrationsController.php:2030
+#: ./src/Controller/RegistrationsController.php:2112
 msgid "The registration could not be saved."
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:128
-#: ./src/Controller/RegistrationsController.php:1502
+#: ./src/Controller/RegistrationsController.php:129
+#: ./src/Controller/RegistrationsController.php:1535
 msgid "The registration has been saved"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:160
+#: ./src/Controller/RegistrationsController.php:161
 msgid "Maximum number of players reached, so you cannot enter them at this time"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:165
+#: ./src/Controller/RegistrationsController.php:166
 msgid "Maximum number of accompanying persons reached, so you cannot enter them at this time"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1124
-#: ./src/Controller/RegistrationsController.php:1196
-#: ./src/Controller/RegistrationsController.php:1309
-#: ./src/Controller/RegistrationsController.php:1539
+#: ./src/Controller/RegistrationsController.php:1157
+#: ./src/Controller/RegistrationsController.php:1229
+#: ./src/Controller/RegistrationsController.php:1342
+#: ./src/Controller/RegistrationsController.php:1572
 msgid "Invalid registration"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1167
-#: ./src/Controller/RegistrationsController.php:1338
+#: ./src/Controller/RegistrationsController.php:1200
+#: ./src/Controller/RegistrationsController.php:1371
 msgid "You are not allowed to view this registration"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1277
-#: ./src/Controller/RegistrationsController.php:1296
+#: ./src/Controller/RegistrationsController.php:1310
+#: ./src/Controller/RegistrationsController.php:1329
 #: ./templates/Registrations/view.php:119
 #: ./templates/Registrations/view.php:164
 msgid "wanted"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1491
-#: ./src/Controller/RegistrationsController.php:1632
+#: ./src/Controller/RegistrationsController.php:1524
+#: ./src/Controller/RegistrationsController.php:1665
 msgid "Start number must be unique"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1517
+#: ./src/Controller/RegistrationsController.php:1550
 msgid "You cannot enter new people at this time any more"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1521
+#: ./src/Controller/RegistrationsController.php:1554
 msgid "You cannot enter new players at this time any more"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1665
-#: ./plugins/Shop/src/Controller/OrdersController.php:1750
+#: ./src/Controller/RegistrationsController.php:1698
+#: ./plugins/Shop/src/Controller/OrdersController.php:1774
 msgid "Could not update person"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1687
-#: ./src/Controller/RegistrationsController.php:1769
+#: ./src/Controller/RegistrationsController.php:1720
+#: ./src/Controller/RegistrationsController.php:1802
 #: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:498
 #: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:723
-#: ./plugins/Shop/src/Controller/OrdersController.php:1581
-#: ./plugins/Shop/src/Controller/ShopsController.php:2481
+#: ./plugins/Shop/src/Controller/OrdersController.php:1605
+#: ./plugins/Shop/src/Controller/ShopsController.php:2495
 msgid "Could not update order"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1693
+#: ./src/Controller/RegistrationsController.php:1726
 msgid "Registration updated"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1697
-#: ./src/Controller/RegistrationsController.php:1775
-#: ./plugins/Shop/src/Controller/OrdersController.php:1538
+#: ./src/Controller/RegistrationsController.php:1730
+#: ./src/Controller/RegistrationsController.php:1808
+#: ./plugins/Shop/src/Controller/OrdersController.php:1562
 msgid "Could not save changes"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1739
-#: ./src/Controller/RegistrationsController.php:1958
-#: ./src/Controller/RegistrationsController.php:2007
+#: ./src/Controller/RegistrationsController.php:1772
+#: ./src/Controller/RegistrationsController.php:1991
+#: ./src/Controller/RegistrationsController.php:2040
 msgid "Invalid id for registration"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1761
+#: ./src/Controller/RegistrationsController.php:1794
 msgid "Registration could not be deleted"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1779
+#: ./src/Controller/RegistrationsController.php:1812
 msgid "Registration deleted"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1805
+#: ./src/Controller/RegistrationsController.php:1838
 msgid "Invalid id for partner requests"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2000
+#: ./src/Controller/RegistrationsController.php:2033
 msgid "You have accepted {0} as the partner for {1}"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2076
+#: ./src/Controller/RegistrationsController.php:2109
 msgid "You have rejected {0} as a partner for {1}"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2388
-#: ./src/Controller/RegistrationsController.php:2389
-#: ./templates/Registrations/count.php:73
+#: ./src/Controller/RegistrationsController.php:2435
+#: ./src/Controller/RegistrationsController.php:2436
+#: ./templates/Registrations/count.php:85
 #: ./plugins/Shop/templates/Articles/chart.php:142
-#: ./plugins/Shop/templates/Orders/storno.php:620
+#: ./plugins/Shop/templates/Orders/storno.php:660
 #: ./plugins/Shop/templates/Shops/payment_received.php:72
 msgid "Total"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2671
+#: ./src/Controller/RegistrationsController.php:2725
 msgid "Men before Women"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2672
+#: ./src/Controller/RegistrationsController.php:2726
 msgid "Women before Men"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2673
+#: ./src/Controller/RegistrationsController.php:2727
 #: ./templates/Nations/view.php:3
 #: ./templates/People/add.php:129
 #: ./templates/People/edit.php:157
 #: ./templates/People/edit.php:163
 #: ./templates/People/index.php:81
 #: ./templates/People/view.php:70
-#: ./templates/Registrations/count.php:67
+#: ./templates/Registrations/count.php:79
 #: ./templates/Users/edit.php:54
 #: ./templates/Users/view.php:36
 #: ./plugins/Shop/templates/Orders/edit_person.php:85
-#: ./plugins/Shop/templates/Orders/storno.php:297
-#: ./plugins/Shop/templates/Orders/storno.php:400
-#: ./plugins/Shop/templates/Orders/view.php:188
-#: ./plugins/Shop/templates/Orders/view.php:263
+#: ./plugins/Shop/templates/Orders/storno.php:327
+#: ./plugins/Shop/templates/Orders/storno.php:435
+#: ./plugins/Shop/templates/Orders/view.php:201
+#: ./plugins/Shop/templates/Orders/view.php:280
 msgid "Association"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2674
+#: ./src/Controller/RegistrationsController.php:2728
 #: ./templates/Competitions/view.php:5
 #: ./templates/Groups/view.php:9
 #: ./templates/Nations/view.php:5
@@ -414,36 +417,48 @@ msgstr ""
 #: ./templates/Tournaments/view.php:5
 #: ./templates/Types/view.php:5
 #: ./plugins/Shop/templates/Articles/add.php:10
-#: ./plugins/Shop/templates/Articles/add.php:148
+#: ./plugins/Shop/templates/Articles/add.php:149
 #: ./plugins/Shop/templates/Articles/edit.php:10
-#: ./plugins/Shop/templates/Articles/edit.php:158
-#: ./plugins/Shop/templates/Articles/edit.php:218
+#: ./plugins/Shop/templates/Articles/edit.php:159
+#: ./plugins/Shop/templates/Articles/edit.php:219
 #: ./plugins/Shop/templates/Articles/view.php:5
-#: ./plugins/Shop/templates/Articles/view.php:120
+#: ./plugins/Shop/templates/Articles/view.php:125
 #: ./plugins/Shop/templates/Orders/index.php:63
 #: ./plugins/Shop/templates/Orders/index.php:141
-#: ./plugins/Shop/templates/Orders/storno.php:295
-#: ./plugins/Shop/templates/Orders/storno.php:399
-#: ./plugins/Shop/templates/Orders/view.php:187
-#: ./plugins/Shop/templates/Orders/view.php:262
+#: ./plugins/Shop/templates/Orders/storno.php:325
+#: ./plugins/Shop/templates/Orders/storno.php:434
+#: ./plugins/Shop/templates/Orders/view.php:200
+#: ./plugins/Shop/templates/Orders/view.php:279
 msgid "Name"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2675
+#: ./src/Controller/RegistrationsController.php:2729
 msgid "Age category ascending"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2676
+#: ./src/Controller/RegistrationsController.php:2730
 msgid "Age category descending"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2677
+#: ./src/Controller/RegistrationsController.php:2731
 #: ./templates/People/add.php:95
 #: ./templates/People/view.php:64
 msgid "Extern ID"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:3268
+#: ./src/Controller/RegistrationsController.php:2858
+msgid "You are not allowed to do this"
+msgstr ""
+
+#: ./src/Controller/RegistrationsController.php:2890
+msgid "There is no article XDBL in this tournament"
+msgstr ""
+
+#: ./src/Controller/RegistrationsController.php:2969
+msgid "%d players entered into mixed, %d failed. Details see %s"
+msgstr ""
+
+#: ./src/Controller/RegistrationsController.php:3495
 #: ./plugins/Shop/src/Controller/ArticlesController.php:495
 msgid "Only JPG, GIF and PNG images are allowed."
 msgstr ""
@@ -537,6 +552,7 @@ msgid "User was not deleted"
 msgstr ""
 
 #: ./src/Model/Table/CompetitionsTable.php:32
+#: ./plugins/Shop/src/Model/Table/ArticlesTable.php:63
 msgid "must be unique within a tournament"
 msgstr ""
 
@@ -560,398 +576,6 @@ msgstr ""
 msgid "The prefix is already in use"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:57
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:123
-msgid "Invalid allotment"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:84
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:135
-msgid "The allotment has been saved"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:88
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:139
-msgid "The allotment could not be saved. Please try again"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:148
-msgid "Invalid id for allotment"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:155
-msgid "Allotment deleted"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/AllotmentsController.php:158
-msgid "Allotment was not deleted"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ArticlesController.php:142
-#: ./plugins/Shop/src/Controller/ArticlesController.php:314
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:673
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:694
-#: ./plugins/Shop/src/Controller/OrdersController.php:1709
-msgid "Invalid article"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ArticlesController.php:299
-#: ./plugins/Shop/src/Controller/ArticlesController.php:382
-msgid "The article has been saved"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ArticlesController.php:302
-#: ./plugins/Shop/src/Controller/ArticlesController.php:385
-msgid "The article could not be saved. Please, try again."
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ArticlesController.php:394
-#: ./plugins/Shop/src/Controller/ArticlesController.php:411
-msgid "Invalid id for article"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ArticlesController.php:401
-msgid "Article deleted"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ArticlesController.php:404
-msgid "Article was not deleted"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:487
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:765
-msgid "Could not update order article"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:533
-msgid "To apply refunds you shall cancel within order {0} directly"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:538
-msgid "Order is in the wrong state {0} to cancel people"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:604
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:611
-msgid "Could not assign the article"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:639
-msgid "Person has no order"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:684
-msgid "Articles can only be deleted or restored in invoices"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:699
-msgid "{0} cannot be assigned to this person"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:823
-msgid "Could not unassign the article"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:382
-#: ./plugins/Shop/templates/Articles/chart.php:36
-#: ./plugins/Shop/templates/Articles/index.php:36
-#: ./plugins/Shop/templates/Articles/view.php:126
-#: ./plugins/Shop/templates/Orders/index.php:236
-#: ./plugins/Shop/templates/Orders/index.php:240
-#: ./plugins/Shop/templates/Orders/index.php:252
-#: ./plugins/Shop/templates/Orders/index.php:268
-msgid "Pending"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:383
-msgid "Done"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:398
-#: ./plugins/Shop/src/Controller/OrdersController.php:407
-#: ./plugins/Shop/src/Controller/OrdersController.php:417
-#: ./plugins/Shop/src/Controller/OrdersController.php:436
-#: ./plugins/Shop/src/Controller/OrdersController.php:527
-#: ./plugins/Shop/src/Controller/OrdersController.php:585
-#: ./plugins/Shop/src/Controller/OrdersController.php:748
-#: ./plugins/Shop/src/Controller/OrdersController.php:1423
-#: ./plugins/Shop/src/Controller/OrdersController.php:1435
-#: ./plugins/Shop/src/Controller/OrdersController.php:1551
-#: ./plugins/Shop/src/Controller/OrdersController.php:1593
-#: ./plugins/Shop/src/Controller/OrdersController.php:1682
-#: ./plugins/Shop/src/Controller/OrdersController.php:1695
-#: ./plugins/Shop/src/Controller/ShopsController.php:2242
-#: ./plugins/Shop/src/Controller/ShopsController.php:2318
-#: ./plugins/Shop/src/Controller/ShopsController.php:2379
-#: ./plugins/Shop/src/Controller/ShopsController.php:2493
-#: ./plugins/Shop/src/Controller/ShopsController.php:2541
-msgid "Invalid order"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:810
-#: ./plugins/Shop/src/Controller/OrdersController.php:1449
-#: ./plugins/Shop/src/Controller/ShopsController.php:2260
-#: ./plugins/Shop/src/Controller/ShopsController.php:2366
-#: ./plugins/Shop/src/Controller/ShopsController.php:2421
-#: ./plugins/Shop/src/Controller/ShopsController.php:2442
-#: ./plugins/Shop/src/Controller/ShopsController.php:2518
-#: ./plugins/Shop/src/Controller/ShopsController.php:2566
-msgid "Invalid order status"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:816
-msgid "Order cancelled"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:820
-msgid "Could not cancel order"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:901
-msgid "{0} Orders cancelled"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:903
-msgid "Cancellation of {0} orders failed"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1342
-msgid "Refunded {0} {1}"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1491
-msgid "Failed to undo order storno"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1531
-msgid "Failed to restore registration"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1540
-msgid "Order storno undone"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1578
-#: ./plugins/Shop/src/Controller/ShopsController.php:2434
-#: ./plugins/Shop/src/Controller/ShopsController.php:2478
-msgid "Order updated"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1651
-msgid "Invoice address has been saved"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1666
-msgid "Could not update user"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1670
-msgid "Invoice address could not be saved"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1704
-msgid "Article already cancelled"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1743
-msgid "Person has been updated"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1827
-msgid "The settings have been saved"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/OrdersController.php:1830
-msgid "The settings could not be saved. Please, try again."
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:157
-msgid "Unsubscribe successful"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:655
-msgid "No tournaments defined yet"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:1904
-msgid "{0} Mails have been sent"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:1907
-#: ./plugins/Shop/src/Controller/ShopsController.php:2091
-msgid "Mail has been sent"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:1915
-#: ./plugins/Shop/src/Controller/ShopsController.php:2083
-#: ./plugins/Shop/src/Payment/DibsPayment.php:244
-#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:211
-msgid "Invalid order id given"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2040
-msgid "Send reminders to registrations older than {0}"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2072
-msgid "{0} reminders sent"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2160
-#: ./plugins/Shop/src/Controller/ShopsController.php:2168
-msgid "Invalid receipt id given"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2258
-msgid "Order set to \"Payment delayed\""
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2310
-msgid "{0} orders from waiting list set to pending"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2336
-#: ./plugins/Shop/src/Controller/ShopsController.php:2343
-#: ./plugins/Shop/src/Controller/ShopsController.php:2355
-msgid "Order reset to \"Pending\" and invoice sent"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2348
-msgid "Order reset to \"Pending\""
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2364
-msgid "Order set to \"Pending\" and invoice sent"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2436
-#: ./plugins/Shop/src/Controller/ShopsController.php:2529
-#: ./plugins/Shop/src/Controller/ShopsController.php:2577
-msgid "Could not save cart"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2527
-msgid "Order converted to invoice"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:2575
-msgid "Order converted to incomplete"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/ShopsController.php:3127
-msgid "Unknown mime type {0}"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/AllotmentsTable.php:23
-#: ./plugins/Shop/src/Model/Table/ArticlePricesTable.php:21
-msgid "You must select an article"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/AllotmentsTable.php:25
-msgid "You must select an user"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/AllotmentsTable.php:26
-msgid "You must enter the number of alloted articles"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/ArticlePricesTable.php:22
-msgid "You must enter the price of the articles"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/ArticlePricesTable.php:36
-msgid "There is already a price with this start date"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/OrderAddressesTable.php:62
-msgid "You must select a country"
-msgstr ""
-
-#: ./plugins/Shop/src/Model/Table/OrderArticlesTable.php:34
-msgid "Person has orders and therefore cannot be deleted"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/DibsPayment.php:218
-#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:177
-#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:187
-#: ./plugins/Shop/src/Payment/RedsysPayment.php:211
-msgid "Automatic refunds disabled, do the refund manually"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/DibsPayment.php:289
-msgid "Failed to make refund: {0}"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/DibsPayment.php:300
-#: ./plugins/Shop/src/Payment/IPayment.php:158
-#: ./plugins/Shop/src/Payment/RedsysPayment.php:274
-msgid "Refund money for order successful"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/DibsPayment.php:308
-msgid "Failed to make refund with return code {0}{1}"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/IPayment.php:161
-msgid "Could not refund money for order:"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/KlixPayment.php:55
-#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:294
-#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:49
-msgid "{0}: Invoice no {1}"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/KlixPayment.php:229
-msgid "Order {0} not found"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/KlixPayment.php:244
-msgid "Unexpected order status"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/KlixPayment.php:361
-msgid "Payment failed"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/NetsEasyPayment.php:114
-msgid "The transaction has failed"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/NetsEasyPayment.php:189
-msgid "Registration"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:81
-#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:181
-msgid "Payment cancelled"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:199
-msgid "Automatic refund not possible after 60 days"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:231
-msgid "Invalid order state {0}"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:191
-msgid "Automatic refunds not allowed, do the refund manually"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/RedsysPayment.php:66
-#: ./plugins/Shop/src/Payment/RedsysPayment.php:252
-msgid "Registration for {0}"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/RedsysPayment.php:266
-msgid "Exception while trying to refund money: {0}"
-msgstr ""
-
-#: ./plugins/Shop/src/Payment/StripePayment.php:199
-msgid "Could not refund payment: {0}"
-msgstr ""
-
 #: ./templates/Competitions/add.php:9
 msgid "Add Competition"
 msgstr ""
@@ -961,8 +585,8 @@ msgstr ""
 #: ./templates/Competitions/index.php:21
 #: ./templates/Competitions/index.php:47
 #: ./templates/Competitions/view.php:25
-#: ./plugins/Shop/templates/Orders/view.php:191
-#: ./plugins/Shop/templates/Orders/view.php:265
+#: ./plugins/Shop/templates/Orders/view.php:204
+#: ./plugins/Shop/templates/Orders/view.php:282
 msgid "Type"
 msgstr ""
 
@@ -985,7 +609,7 @@ msgstr ""
 #: ./templates/Competitions/view.php:41
 #: ./templates/People/view.php:55
 #: ./templates/Registrations/add_participant.php:204
-#: ./templates/Registrations/edit_participant.php:360
+#: ./templates/Registrations/edit_participant.php:369
 #: ./plugins/Shop/templates/Shops/add_person.php:259
 msgid "Need ITTF paralympic classification"
 msgstr ""
@@ -996,28 +620,36 @@ msgstr ""
 msgid "Optional"
 msgstr ""
 
-#: ./templates/Competitions/add.php:37
-#: ./templates/Competitions/edit.php:40
+#: ./templates/Competitions/add.php:38
+#: ./templates/Competitions/edit.php:41
+#: ./templates/Competitions/view.php:53
+#: ./templates/Nations/view.php:20
+#: ./templates/Users/view.php:30
+msgid "Enabled"
+msgstr ""
+
+#: ./templates/Competitions/add.php:39
+#: ./templates/Competitions/edit.php:42
 msgid "No of Entries"
 msgstr ""
 
-#: ./templates/Competitions/add.php:38
-#: ./templates/Competitions/edit.php:41
+#: ./templates/Competitions/add.php:40
+#: ./templates/Competitions/edit.php:43
 msgid "No of Entries Host"
 msgstr ""
 
-#: ./templates/Competitions/add.php:42
+#: ./templates/Competitions/add.php:44
 msgid "Save & Cont."
 msgstr ""
 
-#: ./templates/Competitions/add.php:49
-#: ./templates/Competitions/edit.php:53
-#: ./templates/Competitions/view.php:79
+#: ./templates/Competitions/add.php:51
+#: ./templates/Competitions/edit.php:55
+#: ./templates/Competitions/view.php:86
 msgid "List Competitions"
 msgstr ""
 
 #: ./templates/Competitions/edit.php:9
-#: ./templates/Competitions/view.php:77
+#: ./templates/Competitions/view.php:84
 msgid "Edit Competition"
 msgstr ""
 
@@ -1032,7 +664,7 @@ msgstr ""
 msgid "Sex"
 msgstr ""
 
-#: ./templates/Competitions/edit.php:52
+#: ./templates/Competitions/edit.php:54
 msgid "View Competition"
 msgstr ""
 
@@ -1048,8 +680,8 @@ msgstr ""
 #: ./templates/Users/index.php:45
 #: ./plugins/Shop/templates/Allotments/index.php:9
 #: ./plugins/Shop/templates/Articles/index.php:50
-#: ./plugins/Shop/templates/Orders/view.php:193
-#: ./plugins/Shop/templates/Orders/view.php:267
+#: ./plugins/Shop/templates/Orders/view.php:206
+#: ./plugins/Shop/templates/Orders/view.php:284
 msgid "Updated"
 msgstr ""
 
@@ -1103,10 +735,10 @@ msgstr ""
 #: ./templates/Users/index.php:75
 #: ./plugins/Shop/templates/Allotments/index.php:32
 #: ./plugins/Shop/templates/Articles/index.php:104
-#: ./plugins/Shop/templates/Orders/view.php:245
-#: ./plugins/Shop/templates/Orders/view.php:247
-#: ./plugins/Shop/templates/Orders/view.php:310
-#: ./plugins/Shop/templates/Orders/view.php:312
+#: ./plugins/Shop/templates/Orders/view.php:262
+#: ./plugins/Shop/templates/Orders/view.php:264
+#: ./plugins/Shop/templates/Orders/view.php:331
+#: ./plugins/Shop/templates/Orders/view.php:333
 msgid "Edit"
 msgstr ""
 
@@ -1114,7 +746,7 @@ msgstr ""
 #: ./templates/Groups/index.php:30
 #: ./templates/Nations/index.php:48
 #: ./templates/People/index.php:142
-#: ./templates/Registrations/edit_participant.php:606
+#: ./templates/Registrations/edit_participant.php:615
 #: ./templates/Tournaments/index.php:56
 #: ./templates/Types/index.php:28
 #: ./templates/Users/index.php:76
@@ -1124,7 +756,7 @@ msgid "Delete"
 msgstr ""
 
 #: ./templates/Competitions/index.php:90
-#: ./templates/Competitions/view.php:78
+#: ./templates/Competitions/view.php:85
 #: ./templates/Groups/index.php:30
 #: ./templates/Groups/view.php:28
 #: ./templates/Nations/index.php:48
@@ -1139,12 +771,12 @@ msgstr ""
 #: ./templates/Users/index.php:76
 #: ./templates/Users/view.php:87
 #: ./plugins/Shop/templates/Articles/index.php:105
-#: ./plugins/Shop/templates/Articles/view.php:149
+#: ./plugins/Shop/templates/Articles/view.php:154
 msgid "Are you sure you want to delete %s?"
 msgstr ""
 
 #: ./templates/Competitions/index.php:102
-#: ./templates/Competitions/view.php:80
+#: ./templates/Competitions/view.php:87
 msgid "New Competition"
 msgstr ""
 
@@ -1158,31 +790,32 @@ msgstr ""
 #: ./templates/Tournaments/view.php:10
 #: ./templates/Types/view.php:10
 #: ./plugins/Shop/templates/Articles/add.php:13
-#: ./plugins/Shop/templates/Articles/add.php:151
+#: ./plugins/Shop/templates/Articles/add.php:152
 #: ./plugins/Shop/templates/Articles/edit.php:13
-#: ./plugins/Shop/templates/Articles/edit.php:163
-#: ./plugins/Shop/templates/Articles/edit.php:221
+#: ./plugins/Shop/templates/Articles/edit.php:164
+#: ./plugins/Shop/templates/Articles/edit.php:222
 #: ./plugins/Shop/templates/Articles/view.php:10
-#: ./plugins/Shop/templates/Articles/view.php:121
-#: ./plugins/Shop/templates/Orders/storno.php:496
+#: ./plugins/Shop/templates/Articles/view.php:126
+#: ./plugins/Shop/templates/Orders/edit_person.php:108
+#: ./plugins/Shop/templates/Orders/storno.php:536
 #: ./plugins/Shop/templates/element/article_prices.php:48
 msgid "Description"
 msgstr ""
 
 #: ./templates/Competitions/view.php:15
 #: ./plugins/Shop/templates/Articles/add.php:17
-#: ./plugins/Shop/templates/Articles/add.php:155
+#: ./plugins/Shop/templates/Articles/add.php:156
 #: ./plugins/Shop/templates/Articles/edit.php:17
-#: ./plugins/Shop/templates/Articles/edit.php:169
-#: ./plugins/Shop/templates/Articles/edit.php:225
+#: ./plugins/Shop/templates/Articles/edit.php:170
+#: ./plugins/Shop/templates/Articles/edit.php:226
 msgid "Category"
 msgstr ""
 
 #: ./templates/Competitions/view.php:30
 #: ./templates/People/index.php:84
 #: ./templates/People/view.php:44
-#: ./plugins/Shop/templates/Orders/storno.php:296
-#: ./plugins/Shop/templates/Orders/view.php:190
+#: ./plugins/Shop/templates/Orders/storno.php:326
+#: ./plugins/Shop/templates/Orders/view.php:203
 msgid "Born"
 msgstr ""
 
@@ -1191,35 +824,35 @@ msgstr ""
 msgid "No para event"
 msgstr ""
 
-#: ./templates/Competitions/view.php:52
+#: ./templates/Competitions/view.php:59
 msgid "Entries"
 msgstr ""
 
-#: ./templates/Competitions/view.php:57
+#: ./templates/Competitions/view.php:64
 msgid "Entries Host"
 msgstr ""
 
-#: ./templates/Competitions/view.php:62
+#: ./templates/Competitions/view.php:69
 #: ./templates/Nations/view.php:25
 #: ./templates/People/view.php:107
 #: ./templates/Registrations/view.php:206
 #: ./templates/Tournaments/view.php:55
 #: ./plugins/Shop/templates/Allotments/view.php:20
-#: ./plugins/Shop/templates/Articles/view.php:91
+#: ./plugins/Shop/templates/Articles/view.php:96
 msgid "Updated At"
 msgstr ""
 
-#: ./templates/Competitions/view.php:67
+#: ./templates/Competitions/view.php:74
 #: ./templates/Nations/view.php:30
 #: ./templates/People/view.php:112
 #: ./templates/Registrations/view.php:211
 #: ./templates/Tournaments/view.php:60
 #: ./plugins/Shop/templates/Allotments/view.php:25
-#: ./plugins/Shop/templates/Articles/view.php:96
+#: ./plugins/Shop/templates/Articles/view.php:101
 msgid "Created At"
 msgstr ""
 
-#: ./templates/Competitions/view.php:78
+#: ./templates/Competitions/view.php:85
 msgid "Delete Competition"
 msgstr ""
 
@@ -1326,11 +959,6 @@ msgstr ""
 msgid "Continent"
 msgstr ""
 
-#: ./templates/Nations/view.php:20
-#: ./templates/Users/view.php:30
-msgid "Enabled"
-msgstr ""
-
 #: ./templates/Nations/view.php:41
 msgid "Delete Association"
 msgstr ""
@@ -1370,7 +998,7 @@ msgstr ""
 #: ./templates/People/add.php:84
 #: ./templates/People/edit.php:104
 #: ./templates/Registrations/add_participant.php:182
-#: ./templates/Registrations/edit_participant.php:337
+#: ./templates/Registrations/edit_participant.php:346
 #: ./templates/Tournaments/add.php:35
 #: ./templates/Tournaments/add.php:43
 #: ./templates/Tournaments/add.php:51
@@ -1383,14 +1011,14 @@ msgstr ""
 #: ./templates/Tournaments/edit.php:65
 #: ./templates/Tournaments/edit.php:73
 #: ./templates/Tournaments/edit.php:82
-#: ./plugins/Shop/templates/Articles/add.php:112
-#: ./plugins/Shop/templates/Articles/add.php:121
-#: ./plugins/Shop/templates/Articles/add.php:170
-#: ./plugins/Shop/templates/Articles/add.php:179
-#: ./plugins/Shop/templates/Articles/edit.php:118
-#: ./plugins/Shop/templates/Articles/edit.php:127
-#: ./plugins/Shop/templates/Articles/edit.php:184
-#: ./plugins/Shop/templates/Articles/edit.php:193
+#: ./plugins/Shop/templates/Articles/add.php:113
+#: ./plugins/Shop/templates/Articles/add.php:122
+#: ./plugins/Shop/templates/Articles/add.php:171
+#: ./plugins/Shop/templates/Articles/add.php:180
+#: ./plugins/Shop/templates/Articles/edit.php:119
+#: ./plugins/Shop/templates/Articles/edit.php:128
+#: ./plugins/Shop/templates/Articles/edit.php:185
+#: ./plugins/Shop/templates/Articles/edit.php:194
 #: ./plugins/Shop/templates/Orders/edit_person.php:73
 #: ./plugins/Shop/templates/Orders/settings.php:53
 #: ./plugins/Shop/templates/Orders/settings.php:63
@@ -1401,7 +1029,7 @@ msgstr ""
 #: ./templates/People/add.php:85
 #: ./templates/People/edit.php:105
 #: ./templates/Registrations/add_participant.php:183
-#: ./templates/Registrations/edit_participant.php:338
+#: ./templates/Registrations/edit_participant.php:347
 #: ./templates/Tournaments/add.php:36
 #: ./templates/Tournaments/add.php:44
 #: ./templates/Tournaments/add.php:52
@@ -1414,14 +1042,14 @@ msgstr ""
 #: ./templates/Tournaments/edit.php:66
 #: ./templates/Tournaments/edit.php:74
 #: ./templates/Tournaments/edit.php:83
-#: ./plugins/Shop/templates/Articles/add.php:113
-#: ./plugins/Shop/templates/Articles/add.php:122
-#: ./plugins/Shop/templates/Articles/add.php:171
-#: ./plugins/Shop/templates/Articles/add.php:180
-#: ./plugins/Shop/templates/Articles/edit.php:119
-#: ./plugins/Shop/templates/Articles/edit.php:128
-#: ./plugins/Shop/templates/Articles/edit.php:185
-#: ./plugins/Shop/templates/Articles/edit.php:194
+#: ./plugins/Shop/templates/Articles/add.php:114
+#: ./plugins/Shop/templates/Articles/add.php:123
+#: ./plugins/Shop/templates/Articles/add.php:172
+#: ./plugins/Shop/templates/Articles/add.php:181
+#: ./plugins/Shop/templates/Articles/edit.php:120
+#: ./plugins/Shop/templates/Articles/edit.php:129
+#: ./plugins/Shop/templates/Articles/edit.php:186
+#: ./plugins/Shop/templates/Articles/edit.php:195
 #: ./plugins/Shop/templates/Orders/edit_person.php:74
 #: ./plugins/Shop/templates/Orders/settings.php:54
 #: ./plugins/Shop/templates/Orders/settings.php:64
@@ -1432,7 +1060,7 @@ msgstr ""
 #: ./templates/People/add.php:86
 #: ./templates/People/edit.php:106
 #: ./templates/Registrations/add_participant.php:184
-#: ./templates/Registrations/edit_participant.php:339
+#: ./templates/Registrations/edit_participant.php:348
 #: ./templates/Tournaments/add.php:37
 #: ./templates/Tournaments/add.php:45
 #: ./templates/Tournaments/add.php:53
@@ -1445,14 +1073,14 @@ msgstr ""
 #: ./templates/Tournaments/edit.php:67
 #: ./templates/Tournaments/edit.php:75
 #: ./templates/Tournaments/edit.php:84
-#: ./plugins/Shop/templates/Articles/add.php:114
-#: ./plugins/Shop/templates/Articles/add.php:123
-#: ./plugins/Shop/templates/Articles/add.php:172
-#: ./plugins/Shop/templates/Articles/add.php:181
-#: ./plugins/Shop/templates/Articles/edit.php:120
-#: ./plugins/Shop/templates/Articles/edit.php:129
-#: ./plugins/Shop/templates/Articles/edit.php:186
-#: ./plugins/Shop/templates/Articles/edit.php:195
+#: ./plugins/Shop/templates/Articles/add.php:115
+#: ./plugins/Shop/templates/Articles/add.php:124
+#: ./plugins/Shop/templates/Articles/add.php:173
+#: ./plugins/Shop/templates/Articles/add.php:182
+#: ./plugins/Shop/templates/Articles/edit.php:121
+#: ./plugins/Shop/templates/Articles/edit.php:130
+#: ./plugins/Shop/templates/Articles/edit.php:187
+#: ./plugins/Shop/templates/Articles/edit.php:196
 #: ./plugins/Shop/templates/Orders/edit_person.php:75
 #: ./plugins/Shop/templates/Orders/settings.php:55
 #: ./plugins/Shop/templates/Orders/settings.php:65
@@ -1463,7 +1091,7 @@ msgstr ""
 #: ./templates/People/add.php:89
 #: ./templates/People/edit.php:109
 #: ./templates/Registrations/add_participant.php:187
-#: ./templates/Registrations/edit_participant.php:342
+#: ./templates/Registrations/edit_participant.php:351
 #: ./plugins/Shop/templates/Orders/edit_person.php:78
 msgid "Date Born"
 msgstr ""
@@ -1471,7 +1099,7 @@ msgstr ""
 #: ./templates/People/add.php:100
 #: ./templates/People/edit.php:124
 #: ./templates/Registrations/add_participant.php:195
-#: ./templates/Registrations/edit_participant.php:351
+#: ./templates/Registrations/edit_participant.php:360
 #: ./plugins/Shop/templates/Shops/add_person.php:248
 msgid "Paralympic athlete"
 msgstr ""
@@ -1479,7 +1107,7 @@ msgstr ""
 #: ./templates/People/add.php:108
 #: ./templates/People/edit.php:132
 #: ./templates/Registrations/add_participant.php:203
-#: ./templates/Registrations/edit_participant.php:359
+#: ./templates/Registrations/edit_participant.php:368
 #: ./plugins/Shop/templates/Shops/add_person.php:258
 msgid "Select your ITTF paralympic classification"
 msgstr ""
@@ -1487,7 +1115,7 @@ msgstr ""
 #: ./templates/People/add.php:112
 #: ./templates/People/edit.php:138
 #: ./templates/Registrations/add_participant.php:210
-#: ./templates/Registrations/edit_participant.php:367
+#: ./templates/Registrations/edit_participant.php:376
 #: ./plugins/Shop/templates/Shops/add_person.php:267
 msgid "Wheelchair Required"
 msgstr ""
@@ -1495,7 +1123,7 @@ msgstr ""
 #: ./templates/People/add.php:115
 #: ./templates/People/edit.php:141
 #: ./templates/Registrations/add_participant.php:214
-#: ./templates/Registrations/edit_participant.php:371
+#: ./templates/Registrations/edit_participant.php:380
 #: ./plugins/Shop/templates/Shops/add_person.php:271
 msgid "Wheel chair completely"
 msgstr ""
@@ -1503,7 +1131,7 @@ msgstr ""
 #: ./templates/People/add.php:116
 #: ./templates/People/edit.php:142
 #: ./templates/Registrations/add_participant.php:215
-#: ./templates/Registrations/edit_participant.php:372
+#: ./templates/Registrations/edit_participant.php:381
 #: ./plugins/Shop/templates/Shops/add_person.php:272
 msgid "Wheel chair ramp"
 msgstr ""
@@ -1622,8 +1250,8 @@ msgstr ""
 #: ./templates/People/index.php:44
 #: ./templates/People/index.php:46
 #: ./templates/People/index.php:70
-#: ./templates/Registrations/index.php:119
-#: ./templates/Registrations/index.php:121
+#: ./templates/Registrations/index.php:128
+#: ./templates/Registrations/index.php:130
 #: ./templates/Users/index.php:19
 #: ./templates/Users/index.php:21
 #: ./templates/element/filter.php:20
@@ -1756,8 +1384,8 @@ msgstr ""
 #: ./templates/Registrations/edit.php:132
 #: ./templates/Registrations/edit.php:136
 #: ./templates/Registrations/edit.php:140
-#: ./templates/Registrations/edit_participant.php:290
-#: ./templates/Registrations/index.php:48
+#: ./templates/Registrations/edit_participant.php:299
+#: ./templates/Registrations/index.php:49
 #: ./templates/Registrations/view.php:32
 #: ./templates/Types/view.php:3
 msgid "Function"
@@ -1769,8 +1397,9 @@ msgid "Select Partner"
 msgstr ""
 
 #: ./templates/Registrations/add.php:149
+#: ./templates/Registrations/assign_mixed_xdbl.php:28
 #: ./templates/Registrations/assign_numbers.php:107
-#: ./templates/Registrations/count.php:122
+#: ./templates/Registrations/count.php:134
 #: ./templates/Registrations/edit.php:338
 #: ./templates/Registrations/history.php:103
 #: ./templates/Registrations/import.php:18
@@ -1783,13 +1412,25 @@ msgid "List Registrations"
 msgstr ""
 
 #: ./templates/Registrations/add_participant.php:213
-#: ./templates/Registrations/edit_participant.php:370
+#: ./templates/Registrations/edit_participant.php:379
 #: ./plugins/Shop/templates/Shops/add_person.php:270
 msgid "Wheel chair not required"
 msgstr ""
 
+#: ./templates/Registrations/assign_mixed_xdbl.php:5
+msgid "Enter Players with XDBL into Mixed"
+msgstr ""
+
+#: ./templates/Registrations/assign_mixed_xdbl.php:8
+msgid "All players with a not cancelled XDBL in a paid or invoiced order are entered into the mixed of their age category. Players who are or were in mixed are not changed. No mails are sent."
+msgstr ""
+
+#: ./templates/Registrations/assign_mixed_xdbl.php:19
+msgid "Enter into Mixed"
+msgstr ""
+
 #: ./templates/Registrations/assign_numbers.php:5
-#: ./templates/Registrations/index.php:550
+#: ./templates/Registrations/index.php:559
 msgid "Assign Start Numbers"
 msgstr ""
 
@@ -1802,23 +1443,23 @@ msgid "Assign Numbers"
 msgstr ""
 
 #: ./templates/Registrations/count.php:7
-#: ./templates/Registrations/index.php:554
+#: ./templates/Registrations/index.php:568
 msgid "Count Participants"
 msgstr ""
 
-#: ./templates/Registrations/count.php:120
+#: ./templates/Registrations/count.php:132
 #: ./templates/Registrations/view.php:241
 msgid "New Registration"
 msgstr ""
 
-#: ./templates/Registrations/count.php:124
+#: ./templates/Registrations/count.php:136
 #: ./templates/Registrations/edit.php:341
 #: ./templates/Registrations/view.php:239
 #: ./templates/Registrations/view.php:246
 msgid "List Partner Wanted"
 msgstr ""
 
-#: ./templates/Registrations/count.php:126
+#: ./templates/Registrations/count.php:138
 #: ./plugins/Shop/templates/Orders/index.php:329
 msgid "Export"
 msgstr ""
@@ -1864,7 +1505,7 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: ./templates/Registrations/edit_participant.php:386
+#: ./templates/Registrations/edit_participant.php:395
 #: ./plugins/Shop/templates/Shops/add_person.php:285
 msgid "Want to participate in able-bodied singles"
 msgstr ""
@@ -1935,7 +1576,7 @@ msgstr ""
 
 #: ./templates/Registrations/import.php:11
 #: ./templates/Registrations/import_partner.php:11
-#: ./templates/Registrations/index.php:558
+#: ./templates/Registrations/index.php:572
 #: ./plugins/Shop/templates/Orders/index.php:328
 #: ./plugins/Shop/templates/Shops/import.php:17
 msgid "Import"
@@ -1945,7 +1586,11 @@ msgstr ""
 msgid "Import Double Partners"
 msgstr ""
 
-#: ./templates/Registrations/index.php:562
+#: ./templates/Registrations/index.php:564
+msgid "XDBL into Mixed"
+msgstr ""
+
+#: ./templates/Registrations/index.php:576
 msgid "Import Partner"
 msgstr ""
 
@@ -2251,11 +1896,11 @@ msgstr ""
 #: ./plugins/Shop/templates/Articles/index.php:123
 #: ./plugins/Shop/templates/Orders/edit_address.php:172
 #: ./plugins/Shop/templates/Orders/edit_invoice.php:154
-#: ./plugins/Shop/templates/Orders/edit_person.php:113
+#: ./plugins/Shop/templates/Orders/edit_person.php:130
 #: ./plugins/Shop/templates/Orders/settings.php:212
-#: ./plugins/Shop/templates/Orders/storno.php:637
+#: ./plugins/Shop/templates/Orders/storno.php:677
 #: ./plugins/Shop/templates/Orders/storno_pending.php:30
-#: ./plugins/Shop/templates/Orders/view.php:512
+#: ./plugins/Shop/templates/Orders/view.php:533
 #: ./plugins/Shop/templates/Shops/import.php:24
 #: ./plugins/Shop/templates/Shops/payment_received.php:131
 #: ./plugins/Shop/templates/Shops/send_reminder.php:51
@@ -2274,6 +1919,398 @@ msgstr ""
 #: ./templates/layout/default.php:21
 #: ./templates/layout/error.php:13
 msgid "Online Registration"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:57
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:123
+msgid "Invalid allotment"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:84
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:135
+msgid "The allotment has been saved"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:88
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:139
+msgid "The allotment could not be saved. Please try again"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:148
+msgid "Invalid id for allotment"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:155
+msgid "Allotment deleted"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/AllotmentsController.php:158
+msgid "Allotment was not deleted"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ArticlesController.php:142
+#: ./plugins/Shop/src/Controller/ArticlesController.php:314
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:673
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:694
+#: ./plugins/Shop/src/Controller/OrdersController.php:1733
+msgid "Invalid article"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ArticlesController.php:299
+#: ./plugins/Shop/src/Controller/ArticlesController.php:382
+msgid "The article has been saved"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ArticlesController.php:302
+#: ./plugins/Shop/src/Controller/ArticlesController.php:385
+msgid "The article could not be saved. Please, try again."
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ArticlesController.php:394
+#: ./plugins/Shop/src/Controller/ArticlesController.php:411
+msgid "Invalid id for article"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ArticlesController.php:401
+msgid "Article deleted"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ArticlesController.php:404
+msgid "Article was not deleted"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:487
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:765
+msgid "Could not update order article"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:533
+msgid "To apply refunds you shall cancel within order {0} directly"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:538
+msgid "Order is in the wrong state {0} to cancel people"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:604
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:611
+msgid "Could not assign the article"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:639
+msgid "Person has no order"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:684
+msgid "Articles can only be deleted or restored in invoices"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:699
+msgid "{0} cannot be assigned to this person"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:823
+msgid "Could not unassign the article"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:382
+#: ./plugins/Shop/templates/Articles/chart.php:36
+#: ./plugins/Shop/templates/Articles/index.php:36
+#: ./plugins/Shop/templates/Articles/view.php:131
+#: ./plugins/Shop/templates/Orders/index.php:236
+#: ./plugins/Shop/templates/Orders/index.php:240
+#: ./plugins/Shop/templates/Orders/index.php:252
+#: ./plugins/Shop/templates/Orders/index.php:268
+msgid "Pending"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:383
+msgid "Done"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:398
+#: ./plugins/Shop/src/Controller/OrdersController.php:407
+#: ./plugins/Shop/src/Controller/OrdersController.php:417
+#: ./plugins/Shop/src/Controller/OrdersController.php:436
+#: ./plugins/Shop/src/Controller/OrdersController.php:527
+#: ./plugins/Shop/src/Controller/OrdersController.php:585
+#: ./plugins/Shop/src/Controller/OrdersController.php:748
+#: ./plugins/Shop/src/Controller/OrdersController.php:1447
+#: ./plugins/Shop/src/Controller/OrdersController.php:1459
+#: ./plugins/Shop/src/Controller/OrdersController.php:1575
+#: ./plugins/Shop/src/Controller/OrdersController.php:1617
+#: ./plugins/Shop/src/Controller/OrdersController.php:1706
+#: ./plugins/Shop/src/Controller/OrdersController.php:1719
+#: ./plugins/Shop/src/Controller/ShopsController.php:2256
+#: ./plugins/Shop/src/Controller/ShopsController.php:2332
+#: ./plugins/Shop/src/Controller/ShopsController.php:2393
+#: ./plugins/Shop/src/Controller/ShopsController.php:2507
+#: ./plugins/Shop/src/Controller/ShopsController.php:2555
+msgid "Invalid order"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:810
+#: ./plugins/Shop/src/Controller/OrdersController.php:1473
+#: ./plugins/Shop/src/Controller/ShopsController.php:2274
+#: ./plugins/Shop/src/Controller/ShopsController.php:2380
+#: ./plugins/Shop/src/Controller/ShopsController.php:2435
+#: ./plugins/Shop/src/Controller/ShopsController.php:2456
+#: ./plugins/Shop/src/Controller/ShopsController.php:2532
+#: ./plugins/Shop/src/Controller/ShopsController.php:2580
+msgid "Invalid order status"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:816
+msgid "Order cancelled"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:820
+msgid "Could not cancel order"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:901
+msgid "{0} Orders cancelled"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:903
+msgid "Cancellation of {0} orders failed"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1366
+msgid "Refunded {0} {1}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1515
+msgid "Failed to undo order storno"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1555
+msgid "Failed to restore registration"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1564
+msgid "Order storno undone"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1602
+#: ./plugins/Shop/src/Controller/ShopsController.php:2448
+#: ./plugins/Shop/src/Controller/ShopsController.php:2492
+msgid "Order updated"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1675
+msgid "Invoice address has been saved"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1690
+msgid "Could not update user"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1694
+msgid "Invoice address could not be saved"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1728
+msgid "Article already cancelled"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1767
+msgid "Person has been updated"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1887
+msgid "The settings have been saved"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/OrdersController.php:1890
+msgid "The settings could not be saved. Please, try again."
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:158
+msgid "Unsubscribe successful"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:659
+msgid "No tournaments defined yet"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:1918
+msgid "{0} Mails have been sent"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:1921
+#: ./plugins/Shop/src/Controller/ShopsController.php:2105
+msgid "Mail has been sent"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:1929
+#: ./plugins/Shop/src/Controller/ShopsController.php:2097
+#: ./plugins/Shop/src/Payment/DibsPayment.php:244
+#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:211
+msgid "Invalid order id given"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2054
+msgid "Send reminders to registrations older than {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2086
+msgid "{0} reminders sent"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2174
+#: ./plugins/Shop/src/Controller/ShopsController.php:2182
+msgid "Invalid receipt id given"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2272
+msgid "Order set to \"Payment delayed\""
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2324
+msgid "{0} orders from waiting list set to pending"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2350
+#: ./plugins/Shop/src/Controller/ShopsController.php:2357
+#: ./plugins/Shop/src/Controller/ShopsController.php:2369
+msgid "Order reset to \"Pending\" and invoice sent"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2362
+msgid "Order reset to \"Pending\""
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2378
+msgid "Order set to \"Pending\" and invoice sent"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2450
+#: ./plugins/Shop/src/Controller/ShopsController.php:2543
+#: ./plugins/Shop/src/Controller/ShopsController.php:2591
+msgid "Could not save cart"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2541
+msgid "Order converted to invoice"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:2589
+msgid "Order converted to incomplete"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3141
+msgid "Unknown mime type {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/AllotmentsTable.php:23
+#: ./plugins/Shop/src/Model/Table/ArticlePricesTable.php:21
+msgid "You must select an article"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/AllotmentsTable.php:25
+msgid "You must select an user"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/AllotmentsTable.php:26
+msgid "You must enter the number of alloted articles"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/ArticlePricesTable.php:22
+msgid "You must enter the price of the articles"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/ArticlePricesTable.php:36
+msgid "There is already a price with this start date"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/OrderAddressesTable.php:62
+msgid "You must select a country"
+msgstr ""
+
+#: ./plugins/Shop/src/Model/Table/OrderArticlesTable.php:34
+msgid "Person has orders and therefore cannot be deleted"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/DibsPayment.php:218
+#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:177
+#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:187
+#: ./plugins/Shop/src/Payment/RedsysPayment.php:211
+msgid "Automatic refunds disabled, do the refund manually"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/DibsPayment.php:289
+msgid "Failed to make refund: {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/DibsPayment.php:300
+#: ./plugins/Shop/src/Payment/IPayment.php:158
+#: ./plugins/Shop/src/Payment/RedsysPayment.php:274
+msgid "Refund money for order successful"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/DibsPayment.php:308
+msgid "Failed to make refund with return code {0}{1}"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/IPayment.php:161
+msgid "Could not refund money for order:"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/KlixPayment.php:55
+#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:294
+#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:49
+msgid "{0}: Invoice no {1}"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/KlixPayment.php:229
+msgid "Order {0} not found"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/KlixPayment.php:244
+msgid "Unexpected order status"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/KlixPayment.php:361
+msgid "Payment failed"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/NetsEasyPayment.php:114
+msgid "The transaction has failed"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/NetsEasyPayment.php:189
+msgid "Registration"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:81
+#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:181
+msgid "Payment cancelled"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:199
+msgid "Automatic refund not possible after 60 days"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:231
+msgid "Invalid order state {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/PaypalStandardPayment.php:191
+msgid "Automatic refunds not allowed, do the refund manually"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/RedsysPayment.php:66
+#: ./plugins/Shop/src/Payment/RedsysPayment.php:252
+msgid "Registration for {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/RedsysPayment.php:266
+msgid "Exception while trying to refund money: {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Payment/StripePayment.php:199
+msgid "Could not refund payment: {0}"
 msgstr ""
 
 #: ./plugins/Shop/templates/Allotments/add.php:4
@@ -2307,6 +2344,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Allotments/index.php:5
 #: ./plugins/Shop/templates/Allotments/view.php:5
 #: ./plugins/Shop/templates/Articles/view.php:2
+#: ./plugins/Shop/templates/Orders/edit_person.php:107
 #: ./plugins/Shop/templates/Orders/index.php:42
 msgid "Article"
 msgstr ""
@@ -2333,10 +2371,10 @@ msgstr ""
 
 #: ./plugins/Shop/templates/Allotments/index.php:48
 #: ./plugins/Shop/templates/Allotments/view.php:39
-#: ./plugins/Shop/templates/Articles/add.php:207
+#: ./plugins/Shop/templates/Articles/add.php:208
 #: ./plugins/Shop/templates/Articles/chart.php:159
-#: ./plugins/Shop/templates/Articles/edit.php:253
-#: ./plugins/Shop/templates/Articles/view.php:150
+#: ./plugins/Shop/templates/Articles/edit.php:254
+#: ./plugins/Shop/templates/Articles/view.php:155
 #: ./plugins/Shop/templates/Orders/index.php:331
 msgid "List Articles"
 msgstr ""
@@ -2346,45 +2384,46 @@ msgid "Delete Allotment"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:20
-#: ./plugins/Shop/templates/Articles/add.php:158
+#: ./plugins/Shop/templates/Articles/add.php:159
 #: ./plugins/Shop/templates/Articles/edit.php:20
-#: ./plugins/Shop/templates/Articles/edit.php:173
-#: ./plugins/Shop/templates/Articles/edit.php:228
+#: ./plugins/Shop/templates/Articles/edit.php:174
+#: ./plugins/Shop/templates/Articles/edit.php:229
 #: ./plugins/Shop/templates/Articles/view.php:71
 msgid "Visible"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:24
-#: ./plugins/Shop/templates/Articles/add.php:79
-#: ./plugins/Shop/templates/Articles/add.php:187
+#: ./plugins/Shop/templates/Articles/add.php:80
+#: ./plugins/Shop/templates/Articles/add.php:188
 #: ./plugins/Shop/templates/Articles/edit.php:24
-#: ./plugins/Shop/templates/Articles/edit.php:80
-#: ./plugins/Shop/templates/Articles/edit.php:201
-#: ./plugins/Shop/templates/Articles/edit.php:233
-#: ./plugins/Shop/templates/Articles/view.php:86
-#: ./plugins/Shop/templates/Articles/view.php:122
+#: ./plugins/Shop/templates/Articles/edit.php:81
+#: ./plugins/Shop/templates/Articles/edit.php:202
+#: ./plugins/Shop/templates/Articles/edit.php:234
+#: ./plugins/Shop/templates/Articles/view.php:91
+#: ./plugins/Shop/templates/Articles/view.php:127
 msgid "Sort Order"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:27
-#: ./plugins/Shop/templates/Articles/add.php:190
+#: ./plugins/Shop/templates/Articles/add.php:191
 #: ./plugins/Shop/templates/Articles/edit.php:27
-#: ./plugins/Shop/templates/Articles/edit.php:206
-#: ./plugins/Shop/templates/Articles/edit.php:236
+#: ./plugins/Shop/templates/Articles/edit.php:207
+#: ./plugins/Shop/templates/Articles/edit.php:237
 #: ./plugins/Shop/templates/Articles/index.php:19
 #: ./plugins/Shop/templates/Articles/view.php:32
-#: ./plugins/Shop/templates/Articles/view.php:123
-#: ./plugins/Shop/templates/Orders/storno.php:299
-#: ./plugins/Shop/templates/Orders/storno.php:402
-#: ./plugins/Shop/templates/Orders/storno.php:498
-#: ./plugins/Shop/templates/Orders/storno.php:595
+#: ./plugins/Shop/templates/Articles/view.php:128
+#: ./plugins/Shop/templates/Orders/edit_person.php:109
+#: ./plugins/Shop/templates/Orders/storno.php:329
+#: ./plugins/Shop/templates/Orders/storno.php:437
+#: ./plugins/Shop/templates/Orders/storno.php:538
+#: ./plugins/Shop/templates/Orders/storno.php:635
 #: ./plugins/Shop/templates/element/article_prices.php:47
 msgid "Price"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:47
 #: ./plugins/Shop/templates/Articles/edit.php:47
-#: ./plugins/Shop/templates/Articles/view.php:148
+#: ./plugins/Shop/templates/Articles/view.php:153
 msgid "Edit Article"
 msgstr ""
 
@@ -2405,17 +2444,17 @@ msgid "Cost"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:63
-#: ./plugins/Shop/templates/Articles/add.php:164
+#: ./plugins/Shop/templates/Articles/add.php:165
 #: ./plugins/Shop/templates/Articles/edit.php:64
-#: ./plugins/Shop/templates/Articles/edit.php:178
+#: ./plugins/Shop/templates/Articles/edit.php:179
 #: ./plugins/Shop/templates/Articles/view.php:51
-#: ./plugins/Shop/templates/Articles/view.php:124
+#: ./plugins/Shop/templates/Articles/view.php:129
 msgid "Available"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:66
 #: ./plugins/Shop/templates/Articles/edit.php:67
-#: ./plugins/Shop/templates/Articles/view.php:117
+#: ./plugins/Shop/templates/Articles/view.php:122
 msgid "Variants"
 msgstr ""
 
@@ -2429,55 +2468,60 @@ msgstr ""
 msgid "Types"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/add.php:87
-#: ./plugins/Shop/templates/Articles/edit.php:88
-#: ./plugins/Shop/templates/Articles/view.php:21
-msgid "Text"
+#: ./plugins/Shop/templates/Articles/add.php:79
+#: ./plugins/Shop/templates/Articles/edit.php:80
+msgid "Split availability by sex (personalized only)"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:88
 #: ./plugins/Shop/templates/Articles/edit.php:89
-msgid "Image"
+#: ./plugins/Shop/templates/Articles/view.php:21
+msgid "Text"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:89
 #: ./plugins/Shop/templates/Articles/edit.php:90
-msgid "Remove Photo"
+msgid "Image"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/add.php:90
 #: ./plugins/Shop/templates/Articles/edit.php:91
+msgid "Remove Photo"
+msgstr ""
+
+#: ./plugins/Shop/templates/Articles/add.php:91
+#: ./plugins/Shop/templates/Articles/edit.php:92
 msgid "Url"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/add.php:116
-#: ./plugins/Shop/templates/Articles/add.php:174
-#: ./plugins/Shop/templates/Articles/edit.php:122
-#: ./plugins/Shop/templates/Articles/edit.php:188
+#: ./plugins/Shop/templates/Articles/add.php:117
+#: ./plugins/Shop/templates/Articles/add.php:175
+#: ./plugins/Shop/templates/Articles/edit.php:123
+#: ./plugins/Shop/templates/Articles/edit.php:189
 #: ./plugins/Shop/templates/Articles/view.php:56
 msgid "Available From"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/add.php:125
-#: ./plugins/Shop/templates/Articles/add.php:183
-#: ./plugins/Shop/templates/Articles/edit.php:131
-#: ./plugins/Shop/templates/Articles/edit.php:197
+#: ./plugins/Shop/templates/Articles/add.php:126
+#: ./plugins/Shop/templates/Articles/add.php:184
+#: ./plugins/Shop/templates/Articles/edit.php:132
+#: ./plugins/Shop/templates/Articles/edit.php:198
 #: ./plugins/Shop/templates/Articles/view.php:61
 msgid "Available Until"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/add.php:131
-#: ./plugins/Shop/templates/Articles/edit.php:137
+#: ./plugins/Shop/templates/Articles/add.php:132
+#: ./plugins/Shop/templates/Articles/edit.php:138
 msgid "Waiting List Enabled"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/add.php:134
-#: ./plugins/Shop/templates/Articles/edit.php:140
+#: ./plugins/Shop/templates/Articles/add.php:135
+#: ./plugins/Shop/templates/Articles/edit.php:141
 msgid "Waiting List Limit"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/add.php:195
-#: ./plugins/Shop/templates/Articles/edit.php:241
+#: ./plugins/Shop/templates/Articles/add.php:196
+#: ./plugins/Shop/templates/Articles/edit.php:242
 msgid "Add Variant"
 msgstr ""
 
@@ -2497,10 +2541,11 @@ msgid "Per Day"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/index.php:15
-#: ./plugins/Shop/templates/Orders/storno.php:298
-#: ./plugins/Shop/templates/Orders/storno.php:401
-#: ./plugins/Shop/templates/Orders/view.php:192
-#: ./plugins/Shop/templates/Orders/view.php:266
+#: ./plugins/Shop/templates/Orders/edit_person.php:104
+#: ./plugins/Shop/templates/Orders/storno.php:328
+#: ./plugins/Shop/templates/Orders/storno.php:436
+#: ./plugins/Shop/templates/Orders/view.php:205
+#: ./plugins/Shop/templates/Orders/view.php:283
 msgid "Articles"
 msgstr ""
 
@@ -2513,7 +2558,7 @@ msgid "Until"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/index.php:35
-#: ./plugins/Shop/templates/Articles/view.php:125
+#: ./plugins/Shop/templates/Articles/view.php:130
 msgid "Sold"
 msgstr ""
 
@@ -2530,7 +2575,7 @@ msgid "Charts"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/index.php:117
-#: ./plugins/Shop/templates/Articles/view.php:151
+#: ./plugins/Shop/templates/Articles/view.php:156
 msgid "New Article"
 msgstr ""
 
@@ -2552,11 +2597,15 @@ msgstr ""
 msgid "Personalized"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/view.php:101
+#: ./plugins/Shop/templates/Articles/view.php:86
+msgid "Split by Sex"
+msgstr ""
+
+#: ./plugins/Shop/templates/Articles/view.php:106
 msgid "Photo"
 msgstr ""
 
-#: ./plugins/Shop/templates/Articles/view.php:149
+#: ./plugins/Shop/templates/Articles/view.php:154
 msgid "Delete Article"
 msgstr ""
 
@@ -2640,7 +2689,7 @@ msgid "Footer"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/edit_invoice.php:54
-#: ./plugins/Shop/templates/Orders/view.php:413
+#: ./plugins/Shop/templates/Orders/view.php:434
 msgid "Edit Invoice"
 msgstr ""
 
@@ -2657,7 +2706,7 @@ msgstr ""
 
 #: ./plugins/Shop/templates/Orders/edit_invoice.php:74
 #: ./plugins/Shop/templates/Orders/history.php:11
-#: ./plugins/Shop/templates/Orders/storno.php:608
+#: ./plugins/Shop/templates/Orders/storno.php:648
 #: ./plugins/Shop/templates/Shops/payment_received.php:63
 msgid "Discount"
 msgstr ""
@@ -2668,7 +2717,7 @@ msgstr ""
 
 #: ./plugins/Shop/templates/Orders/edit_invoice.php:98
 #: ./plugins/Shop/templates/Orders/index.php:152
-#: ./plugins/Shop/templates/Orders/storno.php:600
+#: ./plugins/Shop/templates/Orders/storno.php:640
 msgid "Refund"
 msgstr ""
 
@@ -2781,21 +2830,21 @@ msgstr ""
 #: ./plugins/Shop/templates/Orders/index.php:232
 #: ./plugins/Shop/templates/Orders/index.php:244
 #: ./plugins/Shop/templates/Orders/index.php:248
-#: ./plugins/Shop/templates/Orders/storno.php:294
-#: ./plugins/Shop/templates/Orders/storno.php:398
-#: ./plugins/Shop/templates/Orders/storno.php:495
+#: ./plugins/Shop/templates/Orders/storno.php:324
+#: ./plugins/Shop/templates/Orders/storno.php:433
+#: ./plugins/Shop/templates/Orders/storno.php:535
 #: ./plugins/Shop/templates/Orders/view.php:66
-#: ./plugins/Shop/templates/Orders/view.php:503
+#: ./plugins/Shop/templates/Orders/view.php:524
 msgid "Storno"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/index.php:292
-#: ./plugins/Shop/templates/Orders/view.php:391
+#: ./plugins/Shop/templates/Orders/view.php:412
 msgid "Search"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/index.php:298
-#: ./plugins/Shop/templates/Orders/view.php:397
+#: ./plugins/Shop/templates/Orders/view.php:418
 msgid "Invoice Number"
 msgstr ""
 
@@ -2984,53 +3033,53 @@ msgstr ""
 msgid "Corresp. Bank"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:231
+#: ./plugins/Shop/templates/Orders/storno.php:261
 msgid "Storno Order %s"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:241
+#: ./plugins/Shop/templates/Orders/storno.php:271
 msgid "Send Mail"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:253
+#: ./plugins/Shop/templates/Orders/storno.php:283
 msgid "Automatic Refund"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:266
+#: ./plugins/Shop/templates/Orders/storno.php:296
 msgid "Entire Order"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:277
+#: ./plugins/Shop/templates/Orders/storno.php:307
 msgid "Part of Order"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:290
+#: ./plugins/Shop/templates/Orders/storno.php:320
 msgid "Players"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:300
-#: ./plugins/Shop/templates/Orders/storno.php:403
-#: ./plugins/Shop/templates/Orders/storno.php:499
+#: ./plugins/Shop/templates/Orders/storno.php:330
+#: ./plugins/Shop/templates/Orders/storno.php:438
+#: ./plugins/Shop/templates/Orders/storno.php:539
 msgid "Fee"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:394
+#: ./plugins/Shop/templates/Orders/storno.php:429
 msgid "Accompanying Persons"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:491
+#: ./plugins/Shop/templates/Orders/storno.php:531
 msgid "Additional Items"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:497
+#: ./plugins/Shop/templates/Orders/storno.php:537
 msgid "Quantity"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:604
+#: ./plugins/Shop/templates/Orders/storno.php:644
 msgid "Storno Fee"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/storno.php:636
+#: ./plugins/Shop/templates/Orders/storno.php:676
 msgid "View Order"
 msgstr ""
 
@@ -3055,76 +3104,76 @@ msgstr ""
 msgid "Reminded:"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:186
-#: ./plugins/Shop/templates/Orders/view.php:261
+#: ./plugins/Shop/templates/Orders/view.php:199
+#: ./plugins/Shop/templates/Orders/view.php:278
 msgid "Pos"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:325
+#: ./plugins/Shop/templates/Orders/view.php:346
 msgid "Address"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:335
+#: ./plugins/Shop/templates/Orders/view.php:356
 msgid "Payment Details"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:373
+#: ./plugins/Shop/templates/Orders/view.php:394
 msgid "Comments"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:416
+#: ./plugins/Shop/templates/Orders/view.php:437
 msgid "Edit Address"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:419
+#: ./plugins/Shop/templates/Orders/view.php:440
 msgid "Set Delayed"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:427
+#: ./plugins/Shop/templates/Orders/view.php:448
 msgid "Set Pending"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:433
+#: ./plugins/Shop/templates/Orders/view.php:454
 msgid "Set Invoice"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:435
+#: ./plugins/Shop/templates/Orders/view.php:456
 msgid "Are you sure to set this order to Invoice?"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:440
+#: ./plugins/Shop/templates/Orders/view.php:461
 msgid "Set Incomplete"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:449
+#: ./plugins/Shop/templates/Orders/view.php:470
 msgid "Set Paid"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:459
+#: ./plugins/Shop/templates/Orders/view.php:480
 msgid "View Invoice"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:466
+#: ./plugins/Shop/templates/Orders/view.php:487
 msgid "Mail Invoice"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:476
+#: ./plugins/Shop/templates/Orders/view.php:497
 msgid "Mail Reminder"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:484
+#: ./plugins/Shop/templates/Orders/view.php:505
 msgid "View Voucher"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:491
+#: ./plugins/Shop/templates/Orders/view.php:512
 msgid "Mail Voucher"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:506
+#: ./plugins/Shop/templates/Orders/view.php:527
 msgid "Undo Storno"
 msgstr ""
 
-#: ./plugins/Shop/templates/Orders/view.php:511
+#: ./plugins/Shop/templates/Orders/view.php:532
 msgid "History"
 msgstr ""
 
