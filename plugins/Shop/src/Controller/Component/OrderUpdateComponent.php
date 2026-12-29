@@ -1085,6 +1085,7 @@ class OrderUpdateComponent extends Component {
 			'group' => array('Articles.name'),
 			'conditions' => array(
 				'OrderArticles.cancelled IS NULL',
+				'Articles.tournament_id' => $tid,
 				'Orders.order_status_id' => $stati['PEND']
 			)
 		));
@@ -1099,6 +1100,7 @@ class OrderUpdateComponent extends Component {
 			'group' => array('Articles.name'),
 			'conditions' => array(
 				'OrderArticles.cancelled IS NULL',
+				'Articles.tournament_id' => $tid,
 				'Orders.order_status_id' => $stati['WAIT']
 			)
 		));
@@ -1118,15 +1120,132 @@ class OrderUpdateComponent extends Component {
 		}
 		
 		$ret = array();
-		
-		foreach ($articles as $name) {			
+
+		foreach ($articles as $name) {
 			$ret[$name] =
 					!empty($available[$name]) && !$override[$name] &&
 					(
 						!empty($waiting[$name]) ||
-						($sold[$name] + $pending[$name] + $allotted[$name] + $cart[$name]) >= $available[$name]
+						// With an empty cart: is it full, i.e. would one more exceed it?
+						// With items in the cart: does the cart exceed it?
+						// So the last available unit can still be ordered.
+						($sold[$name] + $pending[$name] + $allotted[$name] + max($cart[$name], 1)) > $available[$name]
 					)
 			;
+		}
+
+		// Personal articles split by sex: half of available for men, the other
+		// half for women. Articles without person and allotments count against
+		// the total only (see above). Allotments (override) don't override the
+		// split, the person is known when an allotment is redeemed.
+		$this->splitOverbooked = [];
+
+		$splitArticles = $controller->Articles->find()
+			->select(['id', 'name', 'available'])
+			->where([
+				'Articles.tournament_id' => $tid,
+				'Articles.personal' => true,
+				'Articles.split_by_sex' => true,
+				'Articles.available IS NOT' => null
+			])
+			->all();
+
+		foreach ($splitArticles as $a) {
+			$half = intdiv((int) $a->available, 2);
+
+			$used = $this->_countBySex($a->id, [$stati['PAID'], $stati['INCO'], $stati['INVO'], $stati['PEND']]);
+			$wait = $this->_countBySex($a->id, [$stati['WAIT']]);
+			$inCart = $this->_countCartBySex($a->id);
+
+			$info = ['full' => [], 'cart' => []];
+
+			foreach (['M', 'F'] as $sex) {
+				// This half is already full (or has a waiting list)
+				$info['full'][$sex] = $wait[$sex] > 0 || $used[$sex] >= $half;
+
+				// The cart exceeds this half: the order goes to the waiting list
+				$info['cart'][$sex] = $inCart[$sex] > 0 &&
+					($wait[$sex] > 0 || $used[$sex] + $inCart[$sex] > $half);
+
+				if ($info['cart'][$sex])
+					$ret[$a->name] = true;
+			}
+
+			$this->splitOverbooked[$a->name] = $info;
+		}
+
+		return $ret;
+	}
+
+	// Result of the last calculateWaiting() for articles split by sex:
+	// [name => ['full' => ['M' => bool, 'F' => bool], 'cart' => ['M' => bool, 'F' => bool]]]
+	// full: the half for this sex is full, ordering it will put the order on the waiting list
+	// cart: the current cart exceeds the half for this sex
+	private $splitOverbooked = [];
+
+	public function getSplitOverbooked() : array {
+		return $this->splitOverbooked;
+	}
+
+	// Number of (not cancelled) units of an article with a person, by sex of the person
+	private function _countBySex(int $articleId, array $statusIds) : array {
+		$ret = ['M' => 0, 'F' => 0];
+
+		$rows = $this->getController()->OrderArticles->find()
+			->select([
+				'sex' => 'People.sex',
+				'count' => 'SUM(OrderArticles.quantity)'
+			])
+			->innerJoinWith('Orders')
+			->innerJoin(['People' => 'people'], ['People.id = OrderArticles.person_id'])
+			->where([
+				'OrderArticles.article_id' => $articleId,
+				'OrderArticles.cancelled IS' => null,
+				'Orders.order_status_id IN' => $statusIds
+			])
+			->group(['People.sex'])
+			->disableHydration()
+			->all();
+
+		foreach ($rows as $r) {
+			if (isset($ret[$r['sex']]))
+				$ret[$r['sex']] = (int) $r['count'];
+		}
+
+		return $ret;
+	}
+
+	// Number of units of an article in the cart, by sex of the person
+	private function _countCartBySex(int $articleId) : array {
+		$ret = ['M' => 0, 'F' => 0];
+
+		$controller = $this->getController();
+
+		if (!$controller->components()->has('Cart'))
+			return $ret;
+
+		// Sex of new people in the cart by their uniqid
+		$cartSex = [];
+		foreach ($controller->Cart->getPeople() as $p) {
+			if (!empty($p['uniqid']))
+				$cartSex[$p['uniqid']] = $p['sex'] ?? null;
+		}
+
+		$people = TableRegistry::getTableLocator()->get('People');
+
+		foreach ($controller->Cart->getItems() as $item) {
+			if ($item['article_id'] != $articleId)
+				continue;
+
+			$sex = null;
+
+			if (!empty($item['person_id']))
+				$sex = $people->find()->select(['sex'])->where(['id' => $item['person_id']])->first()?->sex;
+			else if (!empty($item['person_uid']))
+				$sex = $cartSex[$item['person_uid']] ?? null;
+
+			if (isset($ret[$sex]))
+				$ret[$sex] += (int) $item['quantity'];
 		}
 
 		return $ret;

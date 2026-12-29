@@ -100,6 +100,23 @@ $(document).ready(function() {
 			));
 		}
 	?>
+	<?php if (!empty($personalItems)) { ?>
+	<h4><?php echo __('Articles');?></h4>
+	<table>
+		<tr>
+			<th><?php echo __('Article');?></th>
+			<th><?php echo __('Description');?></th>
+			<th><?php echo __('Price');?></th>
+		</tr>
+		<?php foreach ($personalItems as $pi) { ?>
+		<tr>
+			<td><?php echo h($pi['article']['name']);?></td>
+			<td><?php echo h($pi['description']);?></td>
+			<td><?php echo number_format($pi['total'], 2);?></td>
+		</tr>
+		<?php } ?>
+	</table>
+	<?php } ?>
 </fieldset>
 <?php
 	echo $this->element('savecancel');

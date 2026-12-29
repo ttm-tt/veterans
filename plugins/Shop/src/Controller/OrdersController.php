@@ -906,6 +906,44 @@ class OrdersController extends ShopAppController {
 	}
 	
 			
+	// Not cancelled visible articles of the same order linked to the person
+	// of $personArticle (PLA / ACC): either via person_id (saved people) or
+	// via person_uid in detail (people not yet saved, PEND / WAIT)
+	private function _getLinkedArticles($allArticles, $personArticle, $articles) {
+		$pid = $personArticle['person_id'] ?? null;
+		$detail = empty($personArticle['detail']) ? null : unserialize($personArticle['detail']);
+		$uid = is_array($detail) ? ($detail['uniqid'] ?? null) : null;
+
+		$ret = [];
+
+		if (empty($pid) && empty($uid))
+			return $ret;
+
+		foreach ($allArticles as $oa) {
+			if ($oa['id'] == $personArticle['id'])
+				continue;
+
+			if (!empty($oa['cancelled']))
+				continue;
+
+			if (empty($articles[$oa['article_id']]['visible']))
+				continue;
+
+			$linked = !empty($pid) && $oa['person_id'] == $pid;
+
+			if (!$linked && !empty($uid) && empty($oa['person_id']) && !empty($oa['detail'])) {
+				$d = unserialize($oa['detail']);
+				$linked = is_array($d) && ($d['person_uid'] ?? null) === $uid;
+			}
+
+			if ($linked)
+				$ret[] = $oa;
+		}
+
+		return $ret;
+	}
+
+
 	private function _doStorno($id, $data) {
 		$this->loadModel('Shop.Articles');
 		$this->loadModel('Shop.OrderArticles');
@@ -1053,20 +1091,8 @@ class OrdersController extends ShopAppController {
 				$playerArticle['cancellation_fee'] = $cancellationFee;
 				$updateOrder['order_articles'][] = $playerArticle->toArray();
 
-				if (!empty($playerArticle['person_id'])) {
-					$linkedArticles = $this->OrderArticles->find('all', array(
-						'contain' => array('Articles'),
-						'conditions' => array(
-							'person_id' => $playerArticle['person_id'],
-							'Articles.visible' => 1,
-							'cancelled IS NULL'
-						),
-						'fields' => array('OrderArticles.id')
-					));
-
-					foreach ($linkedArticles as $la) {
-						$cancelledArticles[] = $allArticles[$la['order_articles']['id']];
-					}
+				foreach ($this->_getLinkedArticles($allArticles, $playerArticle, $articles) as $la) {
+					$cancelledArticles[] = $la;
 				}
 			}
 
@@ -1082,6 +1108,11 @@ class OrdersController extends ShopAppController {
 				$updateOrder['order_articles'][] = $playerArticle->toArray();
 
 				$updateOrder['total'] += $playerArticle['total'];
+
+				// Linked articles of not cancelled players remain in the order
+				foreach ($this->_getLinkedArticles($allArticles, $playerArticle, $articles) as $la) {
+					$updateOrder['total'] += $la['total'];
+				}
 			}
 
 			// Same for acc. persons
@@ -1116,20 +1147,8 @@ class OrdersController extends ShopAppController {
 				$accArticle['cancellation_fee'] = $cancellationFee;
 				$updateOrder['order_articles'][] = $accArticle->toArray();
 
-				if (!empty($accArticle['person_id'])) {
-					$linkedArticles = $this->OrderArticles->find('all', array(
-						'contain' => ['Articles'],
-						'conditions' => array(
-							'person_id' => $accArticle['person_id'],
-							'Articles.visible' => 1,
-							'cancelled IS NULL'
-						),
-						'fields' => array('OrderArticles.id')
-					));
-
-					foreach ($linkedArticles as $la) {
-						$cancelledArticles[] = $allArticles[$la['id']];
-					}
+				foreach ($this->_getLinkedArticles($allArticles, $accArticle, $articles) as $la) {
+					$cancelledArticles[] = $la;
 				}
 			}
 
@@ -1145,6 +1164,11 @@ class OrdersController extends ShopAppController {
 				$updateOrder['order_articles'][] = $accArticle->toArray();
 
 				$updateOrder['total'] += $accArticle['total'];
+
+				// Linked articles of not cancelled acc. persons remain in the order
+				foreach ($this->_getLinkedArticles($allArticles, $accArticle, $articles) as $la) {
+					$updateOrder['total'] += $la['total'];
+				}
 			}
 
 			// And now all linked articles (order by the person)
@@ -1755,8 +1779,44 @@ class OrdersController extends ShopAppController {
 		
 		$this->request = $this->request->withParsedBody($person);
 		
-		$this->set('order', $order);	
+		$this->set('order', $order);
 		$this->set('person', $person);
+
+		// Personal articles (e.g. XDBL) of this person in the same order.
+		// Saved people are linked via person_id, people not yet saved
+		// (PEND, WAIT) only via person_uid (= uniqid of the person) in detail.
+		$personalItems = [];
+		$uid = $person['uniqid'] ?? null;
+		$pid = $article['person_id'] ?? null;
+
+		if (!empty($uid) || !empty($pid)) {
+			$candidates = $this->OrderArticles->find('all', [
+				'contain' => ['Articles'],
+				'conditions' => [
+					'OrderArticles.order_id' => $article['order_id'],
+					'OrderArticles.id <>' => $article['id'],
+					'OrderArticles.cancelled IS' => null,
+					'Articles.personal' => true
+				],
+				'order' => ['Articles.sort_order' => 'ASC']
+			]);
+
+			foreach ($candidates as $oa) {
+				if (!empty($pid) && $oa['person_id'] == $pid) {
+					$personalItems[] = $oa;
+					continue;
+				}
+
+				if (empty($uid) || empty($oa['detail']))
+					continue;
+
+				$detail = unserialize($oa['detail']);
+				if (is_array($detail) && ($detail['person_uid'] ?? null) === $uid)
+					$personalItems[] = $oa;
+			}
+		}
+
+		$this->set('personalItems', $personalItems);
 
 		$this->loadModel('Competitions');
 		$maxYear = $this->Competitions->fieldByConditions(

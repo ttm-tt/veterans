@@ -80,7 +80,17 @@ use Cake\Utility\Hash;
 		
 		$linkedArticle = array();
 		$unlinkedArticle = array();
-		
+
+		// person_uid of personal articles of not yet saved people, else null
+		$personUid = function($item) {
+			if (empty($item['detail']))
+				return null;
+
+			$detail = unserialize($item['detail']);
+
+			return is_array($detail) && !empty($detail['person_uid']) ? $detail['person_uid'] : null;
+		};
+
 		foreach ($items as $item) {
 			$canUnstorno |= !empty($item['cancelled']);
 			
@@ -93,6 +103,9 @@ use Cake\Utility\Hash;
 					$linkedArticle[$item['person_id']] = array();
 
 				$linkedArticle[$item['person_id']][] = $item;
+			} else if ($item['article']['visible'] > 0 && ($puid = $personUid($item)) !== null) {
+				// Personal articles of not yet saved people (PEND, WAIT): linked via person_uid
+				$linkedArticle['u' . $puid][] = $item;
 			} else {
 				$unlinkedArticle[] = $item;
 			}
@@ -221,9 +234,13 @@ use Cake\Utility\Hash;
 					echo '<td ' . $cancelled . '>';
 					$items = array();
 					$pid = $person['person_id'];
+					$personItems = array_merge(
+						empty($pid) ? [] : ($linkedArticle[$pid] ?? []),
+						empty($person['uniqid']) ? [] : ($linkedArticle['u' . $person['uniqid']] ?? [])
+					);
 					
-					if (!empty($linkedArticle[$pid])) {
-						foreach ($linkedArticle[$pid] as $item) {
+					if (!empty($personItems)) {
+						foreach ($personItems as $item) {
 							// Ignore items cancelled before the order was paid
 							if (!empty($item['cancelled']) && (!$isPaid || $item['cancelled'] <= $datePaid))
 								continue;
@@ -286,9 +303,13 @@ use Cake\Utility\Hash;
 					echo '<td ' . $cancelled . '>';
 					$items = array();
 					$pid = $person['person_id'];
+					$personItems = array_merge(
+						empty($pid) ? [] : ($linkedArticle[$pid] ?? []),
+						empty($person['uniqid']) ? [] : ($linkedArticle['u' . $person['uniqid']] ?? [])
+					);
 					
-					if (!empty($linkedArticle[$pid])) {
-						foreach ($linkedArticle[$pid] as $item) {
+					if (!empty($personItems)) {
+						foreach ($personItems as $item) {
 							// Ignore items cancelled before the order was paid
 							if (!empty($item['cancelled']) && (!$isPaid || $item['cancelled'] <= $datePaid))
 								continue;

@@ -5,6 +5,7 @@ use App\Model\Table\TypesTable;
 use App\Model\Table\GroupsTable;
 use App\Model\Table\UsersTable;
 
+use Shop\Model\Entity\Article;
 use Shop\Model\Table\OrderStatusTable;
 use Shop\Model\Table\OrdersTable;
 
@@ -193,8 +194,10 @@ class ShopsController extends ShopAppController {
 		$this->loadModel('Shop.Articles');
 					
 		$articleList = Hash::combine($this->Articles->find('all', array(
-			'conditions' => ['tournament_id' => $tid],
-			'name IN' => ['PLA', 'ACC', 'COA']
+			'conditions' => [
+				'tournament_id' => $tid,
+				'name IN' => Article::PARTICIPANT_NAMES
+			]
 		))->toArray(), '{n}.name', '{n}');
 				
 		$types = array();
@@ -218,6 +221,7 @@ class ShopsController extends ShopAppController {
 			'group' => array('Articles.name'),
 			'conditions' => array(
 				'OrderArticles.cancelled IS NULL',
+				'Articles.tournament_id' => $tid,
 				'Orders.order_status_id' => OrderStatusTable::getWaitingListId()
 			)
 		))->toArray(), '{n}.article.name', '{n}.count');
@@ -666,7 +670,7 @@ class ShopsController extends ShopAppController {
 		$articleList = Hash::combine($this->Articles->find('all', array(
 			'conditions' => [
 				'tournament_id' => $tid,
-				'name  IN' => ['PLA', 'ACC', 'COA']
+				'name IN' => Article::PARTICIPANT_NAMES
 			]
 		))->toArray(), '{n}.name', '{n}');
 				
@@ -896,7 +900,8 @@ class ShopsController extends ShopAppController {
 					// 'Orders.order_status_id' => OrderStatusTable::getPaidId(),
 					'Orders.order_status_id IN' => [
 						OrderStatusTable::getPaidId(),
-						OrderStatusTable::getIncompleteId()
+						OrderStatusTable::getIncompleteId(),
+						OrderStatusTable::getInvoiceId()
 					],
 					'cancelled IS NULL',
 					'article_variant_id IS NOT NULL'
@@ -960,7 +965,8 @@ class ShopsController extends ShopAppController {
 				'OrderArticles.cancelled IS NULL',
 				'Orders.order_status_id IN' => [
 					OrderStatusTable::getPaidId(),
-					OrderStatusTable::getIncompleteId()
+					OrderStatusTable::getIncompleteId(),
+					OrderStatusTable::getInvoiceId()
 				]
 			)
 		));
@@ -970,6 +976,10 @@ class ShopsController extends ShopAppController {
 		$this->set('articles', Hash::combine($articles->toArray(), '{n}.id', '{n}'));
 		
 		$this->set('sold', $sold);
+
+		// Personal articles split by sex: warn if the half for men / women is full
+		$this->_calculateWaiting();
+		$this->_flashSplitOverbooked('full');
 
 		$items = $this->Cart->getItems();
 
@@ -1359,9 +1369,13 @@ class ShopsController extends ShopAppController {
 				continue;
 			
 			$waitingList |= $waiting[$name];
-			
-		}		
-		
+
+		}
+
+		// Tell why, if it is because of an article split by sex
+		if ($waitingList)
+			$this->_flashSplitOverbooked('cart');
+
 		if ($waitingList)
 			$this->Wizard->branch('WAIT');
 		else
@@ -3404,6 +3418,52 @@ class ShopsController extends ShopAppController {
 	// Calculate, which articles will put this order on the waiting list
 	private function _calculateWaiting() {
 		return $this->OrderUpdate->calculateWaiting();
+	}
+
+	// Messages for personal articles split by sex, based on the last _calculateWaiting()
+	// $what: 'full' - the half for men / women is full (before ordering)
+	//        'cart' - the cart exceeds the half, the order goes to the waiting list
+	private function _flashSplitOverbooked(string $what) {
+		$overbooked = $this->OrderUpdate->getSplitOverbooked();
+
+		if (empty($overbooked))
+			return;
+
+		$this->loadModel('Shop.Articles');
+		$descriptions = $this->Articles->find('list', array(
+			'keyField' => 'name',
+			'valueField' => 'description',
+			'conditions' => array(
+				'tournament_id' => $this->request->getSession()->read('Tournaments.id'),
+				'name IN' => array_keys($overbooked)
+			)
+		))->toArray();
+
+		foreach ($overbooked as $name => $info) {
+			$description = $descriptions[$name] ?? $name;
+
+			if ($what === 'full') {
+				if ($info['full']['M'])
+					$this->MultipleFlash->setFlash(__d('user',
+						'{0} is overbooked for men, ordering it for a man will put your registration on the waiting list',
+						$description), 'warning');
+
+				if ($info['full']['F'])
+					$this->MultipleFlash->setFlash(__d('user',
+						'{0} is overbooked for women, ordering it for a woman will put your registration on the waiting list',
+						$description), 'warning');
+			} else if ($what === 'cart') {
+				if ($info['cart']['M'])
+					$this->MultipleFlash->setFlash(__d('user',
+						'{0} is overbooked for men, your registration will be put on the waiting list',
+						$description), 'warning');
+
+				if ($info['cart']['F'])
+					$this->MultipleFlash->setFlash(__d('user',
+						'{0} is overbooked for women, your registration will be put on the waiting list',
+						$description), 'warning');
+			}
+		}
 	}
 	
 	// Count participants grouped by type

@@ -76,6 +76,7 @@ function addVariant() {
 					echo $this->Form->control('visible', array('type' => 'checkbox'));
 					echo $this->Form->control('personal', array('type' => 'checkbox', 'label' => __('Personalized (bound to one person)')));
 					echo $this->Form->control('type_names', array('label' => __('Types')));
+					echo $this->Form->control('split_by_sex', array('type' => 'checkbox', 'label' => __('Split availability by sex (personalized only)')));
 					echo $this->Form->control('sort_order',array('label' =>  __('Sort Order')));
 				?>
 			</div>

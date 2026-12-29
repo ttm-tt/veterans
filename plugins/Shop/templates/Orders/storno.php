@@ -45,12 +45,16 @@ use Cake\Core\Configure;
 			$fee += $shopSettings['cancellation_fee'] * $oa['total'] / 100.;
 		}
 
+		$puid = null;
+
 		if ( !empty($oa['detail']) ) {
 			$detail = unserialize($oa['detail']);
-			
+
 			// Personal articles of not yet saved people only have person_uid
 			if (isset($detail['last_name']))
 				$oa['sortkey'] = $detail['last_name'] . ', ' . ($detail['first_name'] ?? '');
+			else if (is_array($detail) && !empty($detail['person_uid']))
+				$puid = $detail['person_uid'];
 		}
 
 		if ($articles[$oa->article_id]['name'] == 'PLA') {
@@ -62,11 +66,37 @@ use Cake\Core\Configure;
 				$linkedArticles[$oa['person_id']] = array();
 			
 			$linkedArticles[$oa['person_id']][] = $oa;
+		} else if ($articles[$oa->article_id]['visible'] > 0 && $puid !== null) {
+			// Personal articles of not yet saved people (PEND, WAIT): linked via person_uid
+			$linkedArticles['u' . $puid][] = $oa;
 		} else {
 			$unlinkedArticles[] = $oa;
 		}
 	}
 	
+	// Linked articles whose person is not in this order (e.g. XDBL for an
+	// already registered player) are shown under "Additional Items",
+	// otherwise they could not be cancelled
+	$personKeys = array();
+	foreach (array_merge($playerArticles, $accArticles) as $pa) {
+		if (!empty($pa['person_id']))
+			$personKeys[$pa['person_id']] = true;
+
+		$pd = empty($pa['detail']) ? null : unserialize($pa['detail']);
+		if (is_array($pd) && !empty($pd['uniqid']))
+			$personKeys['u' . $pd['uniqid']] = true;
+	}
+
+	foreach (array_keys($linkedArticles) as $key) {
+		if (isset($personKeys[$key]))
+			continue;
+
+		foreach ($linkedArticles[$key] as $la)
+			$unlinkedArticles[] = $la;
+
+		unset($linkedArticles[$key]);
+	}
+
 	uasort($playerArticles, function($a, $b) {
 		if (empty($a['sortkey']))
 			return (empty($b['sortkey']) ? 0 : -1);
@@ -346,14 +376,19 @@ $(document).ready(function() {
 						<td <?php echo $cancelled;?><?php if (count($linkedArticles) === 0) echo 'style="display:none;"';?>>
 							<?php
 								$items = array();
-								if (!empty($linkedArticles[$pa['person_id']])) {
-									foreach ($linkedArticles[$pa['person_id']] as $item) {
+								$personItems = array_merge(
+									empty($pa['person_id']) ? [] : ($linkedArticles[$pa['person_id']] ?? []),
+									empty($person['uniqid']) ? [] : ($linkedArticles['u' . $person['uniqid']] ?? [])
+								);
+
+								if (!empty($personItems)) {
+									foreach ($personItems as $item) {
 										// Ignore items cancelled before the order was paid
 										if (!empty($item['cancelled']) && (!$isPaid || $item['cancelled'] <= $datePaid))
 											continue;
 
 										$subTotal += $item['total'];
-										$items[] = $item['Article']['name'];
+										$items[] = $articles[$item['article_id']]['name'];
 									}
 								}
 
@@ -444,8 +479,13 @@ $(document).ready(function() {
 						<td <?php if (count($linkedArticles) === 0) echo 'style="display:none;"';?>>
 							<?php
 								$items = array();
-								if (!empty($linkedArticles[$aa['person_id']])) {
-									foreach ($linkedArticles[$aa['person_id']] as $item) {
+								$personItems = array_merge(
+									empty($aa['person_id']) ? [] : ($linkedArticles[$aa['person_id']] ?? []),
+									empty($person['uniqid']) ? [] : ($linkedArticles['u' . $person['uniqid']] ?? [])
+								);
+
+								if (!empty($personItems)) {
+									foreach ($personItems as $item) {
 										// Ignore items cancelled before the order was paid
 										if (!empty($item['cancelled']) && (!$isPaid || $item['cancelled'] <= $datePaid))
 											continue;
