@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-29 20:37+0100\n"
+"POT-Creation-Date: 2026-12-30 09:59+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -34,11 +34,11 @@ msgstr ""
 #: ./src/Controller/RegistrationsController.php:654
 #: ./src/Controller/RegistrationsController.php:1476
 #: ./src/Controller/RegistrationsController.php:1577
-#: ./src/Controller/RegistrationsController.php:1830
-#: ./src/Controller/RegistrationsController.php:1986
-#: ./src/Controller/RegistrationsController.php:2049
-#: ./src/Controller/RegistrationsController.php:2713
-#: ./src/Controller/RegistrationsController.php:2863
+#: ./src/Controller/RegistrationsController.php:1839
+#: ./src/Controller/RegistrationsController.php:1995
+#: ./src/Controller/RegistrationsController.php:2058
+#: ./src/Controller/RegistrationsController.php:2722
+#: ./src/Controller/RegistrationsController.php:2872
 #: ./plugins/Shop/src/Controller/AllotmentsController.php:72
 #: ./plugins/Shop/src/Controller/ArticlesController.php:31
 #: ./plugins/Shop/src/Controller/ArticlesController.php:251
@@ -129,8 +129,8 @@ msgstr ""
 
 #: ./src/Controller/Component/RegistrationUpdateComponent.php:497
 #: ./src/Controller/RegistrationsController.php:1600
-#: ./src/Controller/RegistrationsController.php:2012
-#: ./src/Controller/RegistrationsController.php:2072
+#: ./src/Controller/RegistrationsController.php:2021
+#: ./src/Controller/RegistrationsController.php:2081
 msgid "You are not allowed to edit this registration"
 msgstr ""
 
@@ -274,8 +274,8 @@ msgstr ""
 #: ./src/Controller/RegistrationsController.php:127
 #: ./src/Controller/RegistrationsController.php:1538
 #: ./src/Controller/RegistrationsController.php:1705
-#: ./src/Controller/RegistrationsController.php:2030
-#: ./src/Controller/RegistrationsController.php:2112
+#: ./src/Controller/RegistrationsController.php:2039
+#: ./src/Controller/RegistrationsController.php:2121
 msgid "The registration could not be saved."
 msgstr ""
 
@@ -330,52 +330,53 @@ msgid "Could not update person"
 msgstr ""
 
 #: ./src/Controller/RegistrationsController.php:1720
-#: ./src/Controller/RegistrationsController.php:1802
+#: ./src/Controller/RegistrationsController.php:1729
+#: ./src/Controller/RegistrationsController.php:1811
 #: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:498
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:723
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:732
 #: ./plugins/Shop/src/Controller/OrdersController.php:1605
 #: ./plugins/Shop/src/Controller/ShopsController.php:2495
 msgid "Could not update order"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1726
+#: ./src/Controller/RegistrationsController.php:1735
 msgid "Registration updated"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1730
-#: ./src/Controller/RegistrationsController.php:1808
+#: ./src/Controller/RegistrationsController.php:1739
+#: ./src/Controller/RegistrationsController.php:1817
 #: ./plugins/Shop/src/Controller/OrdersController.php:1562
 msgid "Could not save changes"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1772
-#: ./src/Controller/RegistrationsController.php:1991
-#: ./src/Controller/RegistrationsController.php:2040
+#: ./src/Controller/RegistrationsController.php:1781
+#: ./src/Controller/RegistrationsController.php:2000
+#: ./src/Controller/RegistrationsController.php:2049
 msgid "Invalid id for registration"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1794
+#: ./src/Controller/RegistrationsController.php:1803
 msgid "Registration could not be deleted"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1812
+#: ./src/Controller/RegistrationsController.php:1821
 msgid "Registration deleted"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:1838
+#: ./src/Controller/RegistrationsController.php:1847
 msgid "Invalid id for partner requests"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2033
+#: ./src/Controller/RegistrationsController.php:2042
 msgid "You have accepted {0} as the partner for {1}"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2109
+#: ./src/Controller/RegistrationsController.php:2118
 msgid "You have rejected {0} as a partner for {1}"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2435
-#: ./src/Controller/RegistrationsController.php:2436
+#: ./src/Controller/RegistrationsController.php:2444
+#: ./src/Controller/RegistrationsController.php:2445
 #: ./templates/Registrations/count.php:85
 #: ./plugins/Shop/templates/Articles/chart.php:142
 #: ./plugins/Shop/templates/Orders/storno.php:660
@@ -383,15 +384,15 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2725
+#: ./src/Controller/RegistrationsController.php:2734
 msgid "Men before Women"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2726
+#: ./src/Controller/RegistrationsController.php:2735
 msgid "Women before Men"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2727
+#: ./src/Controller/RegistrationsController.php:2736
 #: ./templates/Nations/view.php:3
 #: ./templates/People/add.php:129
 #: ./templates/People/edit.php:157
@@ -409,7 +410,7 @@ msgstr ""
 msgid "Association"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2728
+#: ./src/Controller/RegistrationsController.php:2737
 #: ./templates/Competitions/view.php:5
 #: ./templates/Groups/view.php:9
 #: ./templates/Nations/view.php:5
@@ -432,33 +433,34 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2729
+#: ./src/Controller/RegistrationsController.php:2738
 msgid "Age category ascending"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2730
+#: ./src/Controller/RegistrationsController.php:2739
 msgid "Age category descending"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2731
+#: ./src/Controller/RegistrationsController.php:2740
 #: ./templates/People/add.php:95
 #: ./templates/People/view.php:64
 msgid "Extern ID"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2858
+#: ./src/Controller/RegistrationsController.php:2867
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:1116
 msgid "You are not allowed to do this"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2890
+#: ./src/Controller/RegistrationsController.php:2899
 msgid "There is no article XDBL in this tournament"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:2969
+#: ./src/Controller/RegistrationsController.php:2978
 msgid "%d players entered into mixed, %d failed. Details see %s"
 msgstr ""
 
-#: ./src/Controller/RegistrationsController.php:3495
+#: ./src/Controller/RegistrationsController.php:3504
 #: ./plugins/Shop/src/Controller/ArticlesController.php:495
 msgid "Only JPG, GIF and PNG images are allowed."
 msgstr ""
@@ -746,7 +748,7 @@ msgstr ""
 #: ./templates/Groups/index.php:30
 #: ./templates/Nations/index.php:48
 #: ./templates/People/index.php:142
-#: ./templates/Registrations/edit_participant.php:615
+#: ./templates/Registrations/edit_participant.php:621
 #: ./templates/Tournaments/index.php:56
 #: ./templates/Types/index.php:28
 #: ./templates/Users/index.php:76
@@ -1950,8 +1952,11 @@ msgstr ""
 
 #: ./plugins/Shop/src/Controller/ArticlesController.php:142
 #: ./plugins/Shop/src/Controller/ArticlesController.php:314
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:673
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:694
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:669
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:682
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:703
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:1129
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:1139
 #: ./plugins/Shop/src/Controller/OrdersController.php:1733
 msgid "Invalid article"
 msgstr ""
@@ -1980,7 +1985,7 @@ msgid "Article was not deleted"
 msgstr ""
 
 #: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:487
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:765
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:774
 msgid "Could not update order article"
 msgstr ""
 
@@ -1997,19 +2002,15 @@ msgstr ""
 msgid "Could not assign the article"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:639
-msgid "Person has no order"
-msgstr ""
-
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:684
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:693
 msgid "Articles can only be deleted or restored in invoices"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:699
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:708
 msgid "{0} cannot be assigned to this person"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:823
+#: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:885
 msgid "Could not unassign the article"
 msgstr ""
 

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: veterans\n"
-"POT-Creation-Date: 2026-12-29 20:37+0100\n"
+"POT-Creation-Date: 2026-12-30 09:59+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Christoph Theis <theis@gmx.at>\n"
 "Language-Team: \n"
@@ -292,7 +292,7 @@ msgid "Save & Cont."
 msgstr "Speichern & Weiter"
 
 #: templates/Registrations/add_participant.php:278
-#: templates/Registrations/edit_participant.php:662
+#: templates/Registrations/edit_participant.php:685
 #: templates/Registrations/index.php:551
 #: templates/Registrations/requests.php:84
 msgid "List Registrations"
@@ -435,23 +435,31 @@ msgstr "Email"
 msgid "Phone"
 msgstr "Telefon"
 
-#: templates/Registrations/edit_participant.php:634
+#: templates/Registrations/edit_participant.php:640
 msgid "Personalized Items (assigned)"
 msgstr "Personalisierte Artikel (zugeordnet)"
 
-#: templates/Registrations/edit_participant.php:638
+#: templates/Registrations/edit_participant.php:645
+msgid "Personalized Items (from other orders)"
+msgstr "Personalisierte Artikel (aus anderen Bestellungen)"
+
+#: templates/Registrations/edit_participant.php:653
+msgid "(none)"
+msgstr "(keine)"
+
+#: templates/Registrations/edit_participant.php:661
 msgid "Personalized Items (unassigned)"
 msgstr "Personalisierte Artikel (nicht zugeordnet)"
 
-#: templates/Registrations/edit_participant.php:642
+#: templates/Registrations/edit_participant.php:665
 msgid "Other Items"
 msgstr "Weitere Artikel"
 
-#: templates/Registrations/edit_participant.php:647
+#: templates/Registrations/edit_participant.php:670
 msgid "Deleted Items"
 msgstr "Gelöschte Artikel"
 
-#: templates/Registrations/edit_participant.php:665
+#: templates/Registrations/edit_participant.php:688
 #: templates/Registrations/index.php:554
 #: templates/Registrations/requests.php:86
 msgid "List Partner Wanted"
@@ -3114,9 +3122,6 @@ msgstr ""
 
 #~ msgid "Accommodations"
 #~ msgstr "Unterbringung"
-
-#~ msgid "none"
-#~ msgstr "keine"
 
 #~ msgid "Hotel"
 #~ msgstr "Hotel"

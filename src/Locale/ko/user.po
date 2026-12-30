@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-29 20:37+0100\n"
-"PO-Revision-Date: 2026-12-29 20:48+0100\n"
+"POT-Creation-Date: 2026-12-30 09:59+0100\n"
+"PO-Revision-Date: 2026-12-30 10:24+0100\n"
 "Last-Translator: Christoph Theis <theis@gmx.at>\n"
 "Language-Team: \n"
 "Language: ko_KR\n"
@@ -289,7 +289,7 @@ msgid "Save & Cont."
 msgstr "저장 후 다음 단계"
 
 #: templates/Registrations/add_participant.php:278
-#: templates/Registrations/edit_participant.php:662
+#: templates/Registrations/edit_participant.php:685
 #: templates/Registrations/index.php:551
 #: templates/Registrations/requests.php:84
 msgid "List Registrations"
@@ -431,23 +431,31 @@ msgstr "이메일"
 msgid "Phone"
 msgstr "휴대전화"
 
-#: templates/Registrations/edit_participant.php:634
+#: templates/Registrations/edit_participant.php:640
 msgid "Personalized Items (assigned)"
 msgstr "개인 지정 항목 (배정됨)"
 
-#: templates/Registrations/edit_participant.php:638
+#: templates/Registrations/edit_participant.php:645
+msgid "Personalized Items (from other orders)"
+msgstr "개인 지정 항목 (다른 주문에서)"
+
+#: templates/Registrations/edit_participant.php:653
+msgid "(none)"
+msgstr "(없음)"
+
+#: templates/Registrations/edit_participant.php:661
 msgid "Personalized Items (unassigned)"
 msgstr "개인 지정 항목 (미배정)"
 
-#: templates/Registrations/edit_participant.php:642
+#: templates/Registrations/edit_participant.php:665
 msgid "Other Items"
 msgstr "기타 항목"
 
-#: templates/Registrations/edit_participant.php:647
+#: templates/Registrations/edit_participant.php:670
 msgid "Deleted Items"
 msgstr "삭제된 항목"
 
-#: templates/Registrations/edit_participant.php:665
+#: templates/Registrations/edit_participant.php:688
 #: templates/Registrations/index.php:554
 #: templates/Registrations/requests.php:86
 msgid "List Partner Wanted"

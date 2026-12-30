@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: veterans\n"
-"POT-Creation-Date: 2026-12-29 20:37+0100\n"
+"POT-Creation-Date: 2026-12-30 09:59+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Christoph Theis <theis@gmx.at>\n"
 "Language-Team: \n"
@@ -288,7 +288,7 @@ msgid "Save & Cont."
 msgstr "Save & Cont."
 
 #: templates/Registrations/add_participant.php:278
-#: templates/Registrations/edit_participant.php:662
+#: templates/Registrations/edit_participant.php:685
 #: templates/Registrations/index.php:551
 #: templates/Registrations/requests.php:84
 msgid "List Registrations"
@@ -430,23 +430,33 @@ msgstr "Email"
 msgid "Phone"
 msgstr "Phone"
 
-#: templates/Registrations/edit_participant.php:634
+#: templates/Registrations/edit_participant.php:640
 msgid "Personalized Items (assigned)"
 msgstr "Personalized Items (assigned)"
 
-#: templates/Registrations/edit_participant.php:638
+#: templates/Registrations/edit_participant.php:645
+#| msgid "Personalized Items (assigned)"
+msgid "Personalized Items (from other orders)"
+msgstr "Personalized Items (from other orders)"
+
+#: templates/Registrations/edit_participant.php:653
+#| msgid "none"
+msgid "(none)"
+msgstr "(none)"
+
+#: templates/Registrations/edit_participant.php:661
 msgid "Personalized Items (unassigned)"
 msgstr "Personalized Items (unassigned)"
 
-#: templates/Registrations/edit_participant.php:642
+#: templates/Registrations/edit_participant.php:665
 msgid "Other Items"
 msgstr "Other Items"
 
-#: templates/Registrations/edit_participant.php:647
+#: templates/Registrations/edit_participant.php:670
 msgid "Deleted Items"
 msgstr "Deleted Items"
 
-#: templates/Registrations/edit_participant.php:665
+#: templates/Registrations/edit_participant.php:688
 #: templates/Registrations/index.php:554
 #: templates/Registrations/requests.php:86
 msgid "List Partner Wanted"
@@ -481,7 +491,6 @@ msgid "Not in all events"
 msgstr "Not in all events"
 
 #: templates/Registrations/index.php:100
-#| msgid "New Article"
 msgid "Personal Article"
 msgstr "Personal Article"
 
@@ -947,9 +956,6 @@ msgid "You cannot pay for this registration at this moment"
 msgstr "You cannot pay for this registration at this moment"
 
 #: plugins/Shop/src/Controller/ShopsController.php:3447
-#| msgid ""
-#| "Players are already sold out and adding more will put your registration "
-#| "on the waiting list"
 msgid ""
 "{0} is overbooked for men, ordering it for a man will put your registration "
 "on the waiting list"
@@ -958,9 +964,6 @@ msgstr ""
 "on the waiting list"
 
 #: plugins/Shop/src/Controller/ShopsController.php:3452
-#| msgid ""
-#| "Players are already sold out and adding more will put your registration "
-#| "on the waiting list"
 msgid ""
 "{0} is overbooked for women, ordering it for a woman will put your "
 "registration on the waiting list"
@@ -969,14 +972,12 @@ msgstr ""
 "registration on the waiting list"
 
 #: plugins/Shop/src/Controller/ShopsController.php:3457
-#| msgid "If you confirm your order it will be put on a waiting list."
 msgid ""
 "{0} is overbooked for men, your registration will be put on the waiting list"
 msgstr ""
 "{0} is overbooked for men, your registration will be put on the waiting list"
 
 #: plugins/Shop/src/Controller/ShopsController.php:3462
-#| msgid "If you confirm your order it will be put on a waiting list."
 msgid ""
 "{0} is overbooked for women, your registration will be put on the waiting "
 "list"
@@ -3075,9 +3076,6 @@ msgstr "Please print this voucher and present it at the accreditation desk."
 
 #~ msgid "Accommodations"
 #~ msgstr "Accommodations"
-
-#~ msgid "none"
-#~ msgstr "none"
 
 #~ msgid "Hotel"
 #~ msgstr "Hotel"

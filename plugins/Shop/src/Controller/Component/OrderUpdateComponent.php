@@ -634,16 +634,12 @@ class OrderUpdateComponent extends Component {
 	 */
 	private function _applyUnits($pid, $type, array $units) : bool {
 		$personArticle = $this->_getPersonArticle($pid);
-		
-		if ($personArticle === null) {
-			$this->MultipleFlash->setFlash(__('Person has no order'), 'error');
-			return false;
-		}
-		
-		$orderId = $personArticle->order_id;
-		$order = $this->Orders->get($orderId);
-		
-		$isInvoice = $order->order_status_id == OrderStatusTable::getInvoiceId();
+
+		// Without an own order only personal articles of other orders can be changed
+		$orderId = $personArticle->order_id ?? null;
+		$order = $orderId === null ? null : $this->Orders->get($orderId);
+
+		$isInvoice = $order !== null && $order->order_status_id == OrderStatusTable::getInvoiceId();
 		$isRoot = UsersTable::hasRootPrivileges($this->getController()->_getCurrentUser());
 		$ct = date('Y-m-d H:i:s');
 		
@@ -669,14 +665,27 @@ class OrderUpdateComponent extends Component {
 					->where(['OrderArticles.id' => $oaId])
 					->first();
 				
-				if ($oa === null || $oa->order_id != $orderId || $oa->article->is_participant) {
+				if ($oa === null || $oa->article->is_participant) {
 					$this->MultipleFlash->setFlash(__('Invalid article'), 'error');
 					return false;
 				}
-				
+
+				// Personal article of the person from another order:
+				// it can only be unassigned (see _getPersonRows())
+				$foreign = ($orderId === null || $oa->order_id != $orderId);
+
+				if ($foreign && (
+						!$oa->article->personal ||
+						$oa->person_id != $pid ||
+						!empty($oa->cancelled) ||
+						!in_array($box, ['assigned', 'unassigned'], true))) {
+					$this->MultipleFlash->setFlash(__('Invalid article'), 'error');
+					return false;
+				}
+
 				$article = $oa->article;
 				$changes = [];
-				
+
 				// Delete / restore
 				$cancel = ($box === 'deleted');
 				if ($cancel !== !empty($oa->cancelled)) {
@@ -716,7 +725,7 @@ class OrderUpdateComponent extends Component {
 			}
 		}
 		
-		if ($totalDelta != 0.) {
+		if ($totalDelta != 0. && $order !== null) {
 			$order->total += $totalDelta;
 			
 			if (!$this->Orders->save($order, ['modified' => $ct])) {
@@ -769,17 +778,28 @@ class OrderUpdateComponent extends Component {
 	
 	
 	/**
-	 * Order articles of the current order of a person for edit_participant,
-	 * including cancelled ones, but without participant articles (PLA, ACC, ...).
+	 * Order articles of a person for edit_participant, without participant
+	 * articles (PLA, ACC, ...), from two sources:
+	 * - person: personal articles assigned to the person, from all orders
+	 *           (person LEFT JOIN order articles), see _getPersonRows()
+	 *           -> boxes assigned / deleted
+	 * - order:  the other articles of the current order (the one with the
+	 *           participant article): unassigned personal articles, personal
+	 *           articles of other people and non-personal articles
+	 *           -> boxes unassigned / other / deleted
+	 * Cancelled ones are included for the current order only.
 	 *
 	 * @return array ['rows' => order articles with article, 'status' => OrderStatus.name, 'type' => type of person]
 	 */
 	private function _getOrderRows($pid) : array {
 		$personArticle = $this->_getPersonArticle($pid);
-		
+
+		// Personal articles of the person, from all orders
+		$personRows = $this->_getPersonRows($pid, $personArticle->order_id ?? null);
+
 		if ($personArticle === null)
-			return ['rows' => [], 'status' => null, 'type' => null];
-		
+			return ['rows' => $personRows, 'status' => null, 'type' => $this->_getPersonType($pid)];
+
 		$order = $this->Orders->find()
 			->contain(['OrderStatus'])
 			->where(['Orders.id' => $personArticle->order_id])
@@ -790,17 +810,59 @@ class OrderUpdateComponent extends Component {
 			->where([
 				'OrderArticles.order_id' => $personArticle->order_id,
 				'OrderArticles.quantity >' => 0,
-				'Articles.name NOT IN' => Article::PARTICIPANT_NAMES
+				'Articles.name NOT IN' => Article::PARTICIPANT_NAMES,
+				// Without the personal articles of this person, they are in $personRows
+				'OR' => [
+					'Articles.personal' => false,
+					'OrderArticles.person_id IS' => null,
+					'OrderArticles.person_id <>' => $pid
+				]
 			])
 			->order(['Articles.sort_order' => 'ASC', 'OrderArticles.id' => 'ASC'])
 			->all()
 			->toList();
 		
 		return [
-			'rows' => $rows, 
+			'rows' => array_merge($personRows, $rows),
 			'status' => $order->order_status->name ?? null,
 			'type' => $personArticle->article->name
 		];
+	}
+
+
+	/**
+	 * Personal order articles assigned to a person, from all orders, e.g. also
+	 * XDBL bought later in a separate order. Cancelled ones only from the
+	 * current order (they can be restored there by root in INVO only).
+	 * For articles of other orders the label of their order is set as
+	 * "foreign_order", they can only be unassigned (see _applyUnits()).
+	 */
+	private function _getPersonRows($pid, $currentOrderId) : array {
+		$rows = $this->OrderArticles->find()
+			->contain(['Articles', 'Orders'])
+			->where([
+				'OrderArticles.person_id' => $pid,
+				'OrderArticles.quantity >' => 0,
+				'Articles.personal' => true,
+				'Articles.name NOT IN' => Article::PARTICIPANT_NAMES,
+				'OR' => [
+					'OrderArticles.cancelled IS' => null,
+					'OrderArticles.order_id' => $currentOrderId ?? 0
+				]
+			])
+			->order(['Articles.sort_order' => 'ASC', 'OrderArticles.id' => 'ASC'])
+			->all()
+			->toList();
+
+		foreach ($rows as $oa) {
+			if ($currentOrderId !== null && $oa->order_id == $currentOrderId)
+				continue;
+
+			$oa->foreign_order = empty($oa->order->invoice) ? '#' . $oa->order_id : $oa->order->invoice;
+			$oa->setDirty('foreign_order', false);
+		}
+
+		return $rows;
 	}
 	
 	
@@ -913,9 +975,177 @@ class OrderUpdateComponent extends Component {
 		
 		return $unassigned;
 	}
-	
-	
-	public function setVarsForRegistration($pid = null) {		
+
+
+	/**
+	 * Only root may assign personal articles of other orders (for now)
+	 */
+	private function _mayAssignForeign() : bool {
+		return UsersTable::hasRootPrivileges($this->getController()->_getCurrentUser());
+	}
+
+
+	/**
+	 * Type of a person (Article::PARTICIPANT_NAMES): name of the participant
+	 * article, or, if the person has no order, from the registration
+	 */
+	private function _getPersonType($pid) : ?string {
+		$personArticle = $this->_getPersonArticle($pid);
+
+		if ($personArticle !== null)
+			return $personArticle->article->name;
+
+		$tid = $this->getController()->getRequest()->getSession()->read('Tournaments.id');
+
+		$typeId = $this->Registrations->fieldByConditions('type_id', [
+			'person_id' => $pid,
+			'tournament_id' => $tid
+		]);
+
+		if ($typeId == TypesTable::getPlayerId())
+			return 'PLA';
+		if ($typeId == TypesTable::getAccId())
+			return 'ACC';
+		if ($typeId == TypesTable::getCoachId())
+			return 'COA';
+
+		return null;
+	}
+
+
+	/**
+	 * Order states in which unassigned personal articles of other orders
+	 * may be assigned
+	 */
+	private function _getForeignStatusIds() : array {
+		return [
+			OrderStatusTable::getPaidId(),
+			OrderStatusTable::getIncompleteId(),
+			OrderStatusTable::getInvoiceId()
+		];
+	}
+
+
+	/**
+	 * Personal articles the person doesn't have yet, with the other orders
+	 * containing unassigned (not cancelled) units of them, e.g. XDBL bought
+	 * later in a separate order without a person:
+	 * [article_id => ['article' => Article, 'orders' => [order_id => label]]]
+	 *
+	 * The current order of the person is excluded, its unassigned articles
+	 * are shown in the box "unassigned".
+	 */
+	private function _getForeignUnassigned($pid) : array {
+		if (!$this->_mayAssignForeign())
+			return [];
+
+		$tid = $this->getController()->getRequest()->getSession()->read('Tournaments.id');
+		$type = $this->_getPersonType($pid);
+		$personArticle = $this->_getPersonArticle($pid);
+		$currentOrderId = $personArticle->order_id ?? 0;
+
+		// Personal articles the person already has
+		$have = $this->OrderArticles->find('list', [
+				'keyField' => 'article_id',
+				'valueField' => 'article_id'
+			])
+			->where([
+				'person_id' => $pid,
+				'cancelled IS' => null
+			])
+			->toArray();
+
+		$rows = $this->OrderArticles->find()
+			->contain(['Articles', 'Orders' => ['InvoiceAddresses']])
+			->where([
+				'Articles.tournament_id' => $tid,
+				'Articles.personal' => true,
+				'OrderArticles.person_id IS' => null,
+				'OrderArticles.cancelled IS' => null,
+				'OrderArticles.quantity >' => 0,
+				'OrderArticles.order_id <>' => $currentOrderId,
+				'Orders.order_status_id IN' => $this->_getForeignStatusIds()
+			])
+			->order(['Articles.sort_order' => 'ASC', 'Orders.invoice' => 'ASC', 'Orders.id' => 'ASC']);
+
+		$ret = [];
+		$counts = [];
+
+		foreach ($rows as $oa) {
+			$article = $oa->article;
+
+			if (isset($have[$article->id]) || !$article->allowsType($type))
+				continue;
+
+			$aid = $article->id;
+			$oid = $oa->order_id;
+
+			if (!isset($ret[$aid]))
+				$ret[$aid] = ['article' => $article, 'orders' => []];
+
+			$counts[$aid][$oid] = ($counts[$aid][$oid] ?? 0) + $oa->quantity;
+
+			$order = $oa->order;
+			$label = empty($order->invoice) ? '#' . $order->id : $order->invoice;
+
+			$address = $order->invoice_address ?? null;
+			if ($address !== null)
+				$label .= ' - ' . $address->last_name . ', ' . $address->first_name;
+
+			$ret[$aid]['orders'][$oid] = $label . ' (' . $counts[$aid][$oid] . ')';
+		}
+
+		return $ret;
+	}
+
+
+	/**
+	 * Assign one unassigned unit of a personal article from another order
+	 * to the person, see _getForeignUnassigned() and edit_participant.php.
+	 * If the order article has more units, one is split off.
+	 *
+	 * @param array $assign [article_id => order_id], empty order_id: nothing to do
+	 */
+	public function assignFromOrders($pid, array $assign) : bool {
+		$assign = array_filter($assign);
+
+		if (count($assign) === 0)
+			return true;
+
+		if (!$this->_mayAssignForeign()) {
+			$this->MultipleFlash->setFlash(__('You are not allowed to do this'), 'error');
+			return false;
+		}
+
+		// Re-read the possible choices, which also checks article, type,
+		// order state and that the person doesn't have the article yet
+		$foreign = $this->_getForeignUnassigned($pid);
+
+		foreach ($assign as $aid => $oid) {
+			$aid = (int) $aid;
+			$oid = (int) $oid;
+
+			if (!isset($foreign[$aid]['orders'][$oid])) {
+				$this->MultipleFlash->setFlash(__('Invalid article'), 'error');
+				return false;
+			}
+
+			$assigned = $this->_assignUnassigned($oid, $aid, $pid);
+
+			if ($assigned === false)
+				return false;
+
+			if ($assigned === null) {
+				$this->MultipleFlash->setFlash(__('Invalid article'), 'error');
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+
+	public function setVarsForRegistration($pid = null) {
 		$tid = $this->getController()->getRequest()->getSession()->read('Tournaments.id');
 		
 		$orderArticles = array();
@@ -955,6 +1185,9 @@ class OrderUpdateComponent extends Component {
 			$this->getController()->set('orderRows', $orderRows['rows']);
 			$this->getController()->set('orderStatus', $orderRows['status']);
 			$this->getController()->set('personType', $orderRows['type']);
+
+			// Unassigned personal articles of other orders (root only)
+			$this->getController()->set('foreignUnassigned', $this->_getForeignUnassigned($pid));
 		}
 		
 		// Articles in the order(s) are shown even if not available anymore

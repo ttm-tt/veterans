@@ -161,15 +161,16 @@ $(document).ready(function() {
 		unit.find('a.item-delete').toggle(box !== 'deleted');
 		
 		if (boxes[box] && boxes[box].length) {
+			var from = unit.closest('fieldset');
+
 			boxes[box].append(unit);
-			
-			// Show the box, if it was hidden because it was empty.
-			// Assigned and unassigned belong together.
+
+			// Show the box, if it was hidden because it was empty
 			boxes[box].show();
-			if (box === 'assigned' || box === 'unassigned') {
-				boxes.assigned.show();
-				boxes.unassigned.show();
-			}
+
+			// Hide the box the unit came from, if it is empty now
+			if (from.length && !from.is(boxes[box]) && from.find('div.item-unit').length === 0)
+				from.hide();
 		}
 	}
 	
@@ -546,7 +547,7 @@ if (false) {
 		// The articles of the current order, one entry per item (unit), in four
 		// boxes. Articles which are not in the order don't show up at all,
 		// new articles are not added when editing (OrderUpdate::$allowNewArticles).
-		// - assigned:   personal articles of this person
+		// - assigned:   personal articles of this person, from all orders
 		// - unassigned: personal articles without person, which may be assigned
 		//               to this person (type_names)
 		// - other:      non-personal articles (and personal ones of other people)
@@ -587,10 +588,16 @@ if (false) {
 			}
 			
 			// Assigned / unassigned: the person is clear from the box
-			$label = ($box === 'assigned' || $box === 'unassigned') ? 
-					$oa->description : 
+			$label = ($box === 'assigned' || $box === 'unassigned') ?
+					$oa->description :
 					$this->OrderArticle->description($oa);
-			
+
+			// Personal article from another order (see OrderUpdate::_getPersonRows()):
+			// show the order, it can only be unassigned, not deleted
+			$foreignOrder = $oa->foreign_order ?? null;
+			if ($foreignOrder !== null)
+				$label .= ' (' . h($foreignOrder) . ')';
+
 			for ($q = 0; $q < $oa->quantity; ++$q) {
 				$cbId = 'unit-' . $i++;
 				
@@ -611,7 +618,7 @@ if (false) {
 						(($box === 'assigned' || $box === 'other') ? ' checked="checked"' : '') . '>';
 				
 				// Trash icon (if allowed), right aligned
-				if ($canDelete)
+				if ($canDelete && $foreignOrder === null)
 					$html .= '<a href="#" class="item-delete" title="' . h(__('Delete')) . '">&#128465;</a>';
 				
 				$html .= '</div></div>';
@@ -625,16 +632,33 @@ if (false) {
 		
 		// Empty boxes are hidden, but stay in the page, so JS can show them
 		// again when a unit is moved there (e.g. restored).
-		// Assigned and unassigned are shown / hidden together.
 		$hidden = ' style="display: none;"';
-		$hidePersonal = empty($units['assigned']) && empty($units['unassigned']);
+		$hideAssigned = empty($units['assigned']);
+		$hideUnassigned = empty($units['unassigned']);
 		$hideOther = empty($units['other']);
 	?>
-	<fieldset id="items-assigned"<?= $hidePersonal ? $hidden : '' ?>>
+	<fieldset id="items-assigned"<?= $hideAssigned ? $hidden : '' ?>>
 		<legend><?php echo __d('user', 'Personalized Items (assigned)');?></legend>
 		<?= implode('', $units['assigned'] ?? []) ?>
 	</fieldset>
-	<fieldset id="items-unassigned"<?= $hidePersonal ? $hidden : '' ?>>
+	<?php if (!empty($foreignUnassigned)) { ?>
+	<fieldset id="items-foreign">
+		<legend><?php echo __d('user', 'Personalized Items (from other orders)');?></legend>
+		<?php
+			// One unassigned unit of the selected order is assigned (split off)
+			foreach ($foreignUnassigned as $aid => $fu) {
+				echo $this->Form->control('AssignFrom.' . $aid, [
+					'type' => 'select',
+					'label' => h($fu['article']->name),
+					'options' => $fu['orders'],
+					'empty' => __d('user', '(none)'),
+					'value' => ''
+				]);
+			}
+		?>
+	</fieldset>
+	<?php } ?>
+	<fieldset id="items-unassigned"<?= $hideUnassigned ? $hidden : '' ?>>
 		<legend><?php echo __d('user', 'Personalized Items (unassigned)');?></legend>
 		<?= implode('', $units['unassigned'] ?? []) ?>
 	</fieldset>

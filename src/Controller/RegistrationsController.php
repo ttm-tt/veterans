@@ -1720,6 +1720,15 @@ class RegistrationsController extends AppController {
 				$this->MultipleFlash->setFlash(__('Could not update order'), 'error');
 				$commit = false;
 			}
+
+			// Personal articles of other orders (root only),
+			// see edit_participant.php: [article_id => order_id]
+			$assignFrom = (isset($data['AssignFrom']) && is_array($data['AssignFrom'])) ? $data['AssignFrom'] : [];
+
+			if ($commit && !$this->OrderUpdate->assignFromOrders($pid, $assignFrom)) {
+				$this->MultipleFlash->setFlash(__('Could not update order'), 'error');
+				$commit = false;
+			}
 			
 			if ($commit) {
 				if ($db->commit()) {
