@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: veterans\n"
-"POT-Creation-Date: 2026-12-30 09:59+0100\n"
+"POT-Creation-Date: 2026-12-30 22:54+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Christoph Theis <theis@gmx.at>\n"
 "Language-Team: \n"
@@ -173,7 +173,7 @@ msgstr "Name"
 #: templates/Registrations/add_participant.php:226
 #: templates/Registrations/count.php:16
 #: templates/Registrations/csv/export_count.php:4
-#: templates/Registrations/edit_participant.php:281
+#: templates/Registrations/edit_participant.php:282
 #: templates/Registrations/index.php:41 templates/Registrations/index.php:240
 #: templates/Registrations/requests.php:8
 #: plugins/Shop/templates/Shops/add_person.php:212
@@ -193,13 +193,13 @@ msgid "Doubles"
 msgstr "Doubles"
 
 #: templates/Pages/participants.php:50
-#: templates/Registrations/edit_participant.php:451
+#: templates/Registrations/edit_participant.php:452
 #: templates/Registrations/index.php:266
 msgid "Double Partner"
 msgstr "Double Partner"
 
 #: templates/Pages/participants.php:53
-#: templates/Registrations/edit_participant.php:480
+#: templates/Registrations/edit_participant.php:481
 #: templates/Registrations/index.php:269
 #: templates/Registrations/requests.php:15
 #: plugins/Shop/templates/element/shop_people.php:74
@@ -207,7 +207,7 @@ msgid "Mixed"
 msgstr "Mixed"
 
 #: templates/Pages/participants.php:54
-#: templates/Registrations/edit_participant.php:496
+#: templates/Registrations/edit_participant.php:497
 #: templates/Registrations/index.php:270
 msgid "Mixed Partner"
 msgstr "Mixed Partner"
@@ -226,9 +226,9 @@ msgstr "Select Type"
 
 #: templates/Registrations/add_participant.php:152
 #: templates/Registrations/count.php:45
-#: templates/Registrations/edit_participant.php:291
-#: templates/Registrations/edit_participant.php:295
-#: templates/Registrations/edit_participant.php:303
+#: templates/Registrations/edit_participant.php:292
+#: templates/Registrations/edit_participant.php:296
+#: templates/Registrations/edit_participant.php:304
 #: templates/Registrations/index.php:49 templates/Registrations/index.php:247
 #: plugins/Shop/templates/Shops/add_person.php:183
 #: plugins/Shop/templates/element/voucher.php:41
@@ -237,14 +237,14 @@ msgstr "Type"
 
 #: templates/Registrations/add_participant.php:158
 #: templates/Registrations/edit.php:114
-#: templates/Registrations/edit_participant.php:271
+#: templates/Registrations/edit_participant.php:272
 #: plugins/Shop/templates/Shops/add_person.php:192
 msgid "Given Name"
 msgstr "Given Name"
 
 #: templates/Registrations/add_participant.php:163
 #: templates/Registrations/edit.php:119
-#: templates/Registrations/edit_participant.php:276
+#: templates/Registrations/edit_participant.php:277
 #: templates/Registrations/index.php:117
 #: plugins/Shop/templates/Shops/add_person.php:198
 msgid "Family Name"
@@ -252,23 +252,23 @@ msgstr "Family Name"
 
 #: templates/Registrations/add_participant.php:173
 #: templates/Registrations/edit.php:158
-#: templates/Registrations/edit_participant.php:321
+#: templates/Registrations/edit_participant.php:322
 #: plugins/Shop/templates/Shops/add_person.php:206
 msgid "Select gender"
 msgstr "Select gender"
 
 #: templates/Registrations/add_participant.php:174
 #: templates/Registrations/edit.php:152 templates/Registrations/edit.php:159
-#: templates/Registrations/edit_participant.php:315
-#: templates/Registrations/edit_participant.php:322
+#: templates/Registrations/edit_participant.php:316
+#: templates/Registrations/edit_participant.php:323
 #: plugins/Shop/templates/Shops/add_person.php:208
 msgid "Man"
 msgstr "Man"
 
 #: templates/Registrations/add_participant.php:174
 #: templates/Registrations/edit.php:152 templates/Registrations/edit.php:159
-#: templates/Registrations/edit_participant.php:315
-#: templates/Registrations/edit_participant.php:322
+#: templates/Registrations/edit_participant.php:316
+#: templates/Registrations/edit_participant.php:323
 #: plugins/Shop/templates/Shops/add_person.php:208
 msgid "Woman"
 msgstr "Woman"
@@ -288,7 +288,7 @@ msgid "Save & Cont."
 msgstr "Save & Cont."
 
 #: templates/Registrations/add_participant.php:278
-#: templates/Registrations/edit_participant.php:685
+#: templates/Registrations/edit_participant.php:686
 #: templates/Registrations/index.php:551
 #: templates/Registrations/requests.php:84
 msgid "List Registrations"
@@ -349,68 +349,68 @@ msgstr "Total"
 
 #: templates/Registrations/edit_participant.php:26
 #: templates/Registrations/edit_participant.php:45
-#: templates/Registrations/edit_participant.php:459
-#: templates/Registrations/edit_participant.php:504
+#: templates/Registrations/edit_participant.php:460
+#: templates/Registrations/edit_participant.php:505
 #: templates/Registrations/index.php:428 templates/Registrations/index.php:454
 msgid "Partner wanted"
 msgstr "Partner wanted"
 
-#: templates/Registrations/edit_participant.php:243
+#: templates/Registrations/edit_participant.php:244
 msgid "Edit Registration"
 msgstr "Edit Registration"
 
-#: templates/Registrations/edit_participant.php:260
+#: templates/Registrations/edit_participant.php:261
 #: plugins/Shop/templates/Shops/buy.php:336
 msgid "Person"
 msgstr "Person"
 
-#: templates/Registrations/edit_participant.php:336
+#: templates/Registrations/edit_participant.php:337
 #: plugins/Shop/templates/Shops/add_person.php:231
 msgid "Date Born"
 msgstr "Date Born"
 
-#: templates/Registrations/edit_participant.php:411
+#: templates/Registrations/edit_participant.php:412
 #: templates/Registrations/index.php:262
 #: templates/Registrations/requests.php:11
 msgid "Single"
 msgstr "Single"
 
-#: templates/Registrations/edit_participant.php:416
+#: templates/Registrations/edit_participant.php:417
 msgid "Not Playing Singles"
 msgstr "Not Playing Singles"
 
-#: templates/Registrations/edit_participant.php:434
+#: templates/Registrations/edit_participant.php:435
 #: templates/Registrations/index.php:265
 #: templates/Registrations/requests.php:13
 msgid "Double"
 msgstr "Double"
 
-#: templates/Registrations/edit_participant.php:439
+#: templates/Registrations/edit_participant.php:440
 msgid "Not Playing Doubles"
 msgstr "Not Playing Doubles"
 
-#: templates/Registrations/edit_participant.php:441
+#: templates/Registrations/edit_participant.php:442
 msgid "Double Partner Category"
 msgstr "Double Partner Category"
 
-#: templates/Registrations/edit_participant.php:466
-#: templates/Registrations/edit_participant.php:511
+#: templates/Registrations/edit_participant.php:467
+#: templates/Registrations/edit_participant.php:512
 msgid "Partner confirmed"
 msgstr "Partner confirmed"
 
-#: templates/Registrations/edit_participant.php:484
+#: templates/Registrations/edit_participant.php:485
 msgid "Not Playing Mixed"
 msgstr "Not Playing Mixed"
 
-#: templates/Registrations/edit_participant.php:486
+#: templates/Registrations/edit_participant.php:487
 msgid "Mixed Partner Category"
 msgstr "Mixed Partner Category"
 
-#: templates/Registrations/edit_participant.php:519
+#: templates/Registrations/edit_participant.php:520
 msgid "Not Playing Teams"
 msgstr "Not Playing Teams"
 
-#: templates/Registrations/edit_participant.php:525
+#: templates/Registrations/edit_participant.php:526
 #: templates/Users/forgot_password.php:10 templates/Users/login.php:17
 #: plugins/Shop/templates/Shops/add_person.php:293
 #: plugins/Shop/templates/Shops/address.php:202
@@ -421,7 +421,7 @@ msgstr "Not Playing Teams"
 msgid "Email"
 msgstr "Email"
 
-#: templates/Registrations/edit_participant.php:529
+#: templates/Registrations/edit_participant.php:530
 #: plugins/Shop/templates/Shops/success.php:106
 #: plugins/Shop/templates/element/receipt.php:168
 #: plugins/Shop/templates/element/shop_address.php:58
@@ -430,33 +430,31 @@ msgstr "Email"
 msgid "Phone"
 msgstr "Phone"
 
-#: templates/Registrations/edit_participant.php:640
+#: templates/Registrations/edit_participant.php:641
 msgid "Personalized Items (assigned)"
 msgstr "Personalized Items (assigned)"
 
-#: templates/Registrations/edit_participant.php:645
-#| msgid "Personalized Items (assigned)"
+#: templates/Registrations/edit_participant.php:646
 msgid "Personalized Items (from other orders)"
 msgstr "Personalized Items (from other orders)"
 
-#: templates/Registrations/edit_participant.php:653
-#| msgid "none"
+#: templates/Registrations/edit_participant.php:654
 msgid "(none)"
 msgstr "(none)"
 
-#: templates/Registrations/edit_participant.php:661
+#: templates/Registrations/edit_participant.php:662
 msgid "Personalized Items (unassigned)"
 msgstr "Personalized Items (unassigned)"
 
-#: templates/Registrations/edit_participant.php:665
+#: templates/Registrations/edit_participant.php:666
 msgid "Other Items"
 msgstr "Other Items"
 
-#: templates/Registrations/edit_participant.php:670
+#: templates/Registrations/edit_participant.php:671
 msgid "Deleted Items"
 msgstr "Deleted Items"
 
-#: templates/Registrations/edit_participant.php:688
+#: templates/Registrations/edit_participant.php:689
 #: templates/Registrations/index.php:554
 #: templates/Registrations/requests.php:86
 msgid "List Partner Wanted"
@@ -529,7 +527,7 @@ msgid "Right click to choose columns"
 msgstr "Right click to choose columns"
 
 #: templates/Registrations/index.php:245
-#: plugins/Shop/src/Controller/ShopsController.php:205
+#: plugins/Shop/src/Controller/ShopsController.php:215
 msgid "Player"
 msgstr "Player"
 
@@ -716,25 +714,25 @@ msgstr "The order could be be stored"
 msgid "[{0}] Cancellation of registration {1} from {2}"
 msgstr "[{0}] Cancellation of registration {1} from {2}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:207
+#: plugins/Shop/src/Controller/ShopsController.php:217
 msgid "Accompanying Person"
 msgstr "Accompanying Person"
 
-#: plugins/Shop/src/Controller/ShopsController.php:209
+#: plugins/Shop/src/Controller/ShopsController.php:219
 msgid "Coach"
 msgstr "Coach"
 
-#: plugins/Shop/src/Controller/ShopsController.php:242
-#: plugins/Shop/src/Controller/ShopsController.php:262
-#: plugins/Shop/src/Controller/ShopsController.php:716
-#: plugins/Shop/src/Controller/ShopsController.php:735
+#: plugins/Shop/src/Controller/ShopsController.php:252
+#: plugins/Shop/src/Controller/ShopsController.php:272
+#: plugins/Shop/src/Controller/ShopsController.php:726
+#: plugins/Shop/src/Controller/ShopsController.php:745
 msgid ""
 "You cannot register players after registration closed for players on {0}"
 msgstr ""
 "You cannot register players after registration closed for players on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:250
-#: plugins/Shop/src/Controller/ShopsController.php:722
+#: plugins/Shop/src/Controller/ShopsController.php:260
+#: plugins/Shop/src/Controller/ShopsController.php:732
 msgid ""
 "You cannot register players at the moment. Registration will open soon. "
 "Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
@@ -742,17 +740,17 @@ msgstr ""
 "You cannot register players at the moment. Registration will open soon. "
 "Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
 
-#: plugins/Shop/src/Controller/ShopsController.php:255
-#: plugins/Shop/src/Controller/ShopsController.php:730
+#: plugins/Shop/src/Controller/ShopsController.php:265
+#: plugins/Shop/src/Controller/ShopsController.php:740
 msgid ""
 "You cannot register players before registration opens for players on {0}"
 msgstr ""
 "You cannot register players before registration opens for players on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:276
-#: plugins/Shop/src/Controller/ShopsController.php:296
-#: plugins/Shop/src/Controller/ShopsController.php:747
-#: plugins/Shop/src/Controller/ShopsController.php:766
+#: plugins/Shop/src/Controller/ShopsController.php:286
+#: plugins/Shop/src/Controller/ShopsController.php:306
+#: plugins/Shop/src/Controller/ShopsController.php:757
+#: plugins/Shop/src/Controller/ShopsController.php:776
 msgid ""
 "You cannot register accompanying people after registration closed for "
 "accompanying people on {0}"
@@ -760,8 +758,8 @@ msgstr ""
 "You cannot register accompanying people after registration closed for "
 "accompanying people on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:284
-#: plugins/Shop/src/Controller/ShopsController.php:753
+#: plugins/Shop/src/Controller/ShopsController.php:294
+#: plugins/Shop/src/Controller/ShopsController.php:763
 msgid ""
 "You cannot register accompanying people at the moment. Registration will "
 "open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more "
@@ -771,8 +769,8 @@ msgstr ""
 "open soon. Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more "
 "information."
 
-#: plugins/Shop/src/Controller/ShopsController.php:289
-#: plugins/Shop/src/Controller/ShopsController.php:761
+#: plugins/Shop/src/Controller/ShopsController.php:299
+#: plugins/Shop/src/Controller/ShopsController.php:771
 msgid ""
 "You cannot register accompanying people before registration opens for "
 "accompanying people on {0}"
@@ -780,17 +778,17 @@ msgstr ""
 "You cannot register accompanying people before registration opens for "
 "accompanying people on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:310
-#: plugins/Shop/src/Controller/ShopsController.php:330
-#: plugins/Shop/src/Controller/ShopsController.php:778
-#: plugins/Shop/src/Controller/ShopsController.php:797
+#: plugins/Shop/src/Controller/ShopsController.php:320
+#: plugins/Shop/src/Controller/ShopsController.php:340
+#: plugins/Shop/src/Controller/ShopsController.php:788
+#: plugins/Shop/src/Controller/ShopsController.php:807
 msgid ""
 "You cannot register coaches after registration closed for coaches on {0}"
 msgstr ""
 "You cannot register coaches after registration closed for coaches on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:318
-#: plugins/Shop/src/Controller/ShopsController.php:784
+#: plugins/Shop/src/Controller/ShopsController.php:328
+#: plugins/Shop/src/Controller/ShopsController.php:794
 msgid ""
 "You cannot register coaches at the moment. Registration will open soon. "
 "Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
@@ -798,18 +796,18 @@ msgstr ""
 "You cannot register coaches at the moment. Registration will open soon. "
 "Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
 
-#: plugins/Shop/src/Controller/ShopsController.php:323
-#: plugins/Shop/src/Controller/ShopsController.php:792
+#: plugins/Shop/src/Controller/ShopsController.php:333
+#: plugins/Shop/src/Controller/ShopsController.php:802
 msgid ""
 "You cannot register coaches before registration opens for coaches on {0}"
 msgstr ""
 "You cannot register coaches before registration opens for coaches on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:341
+#: plugins/Shop/src/Controller/ShopsController.php:351
 msgid "The registration for players has been closed"
 msgstr "The registration for players has been closed"
 
-#: plugins/Shop/src/Controller/ShopsController.php:350
+#: plugins/Shop/src/Controller/ShopsController.php:360
 msgid ""
 "Players are already sold out and adding more will put your registration on "
 "the waiting list"
@@ -817,12 +815,12 @@ msgstr ""
 "Players are already sold out and adding more will put your registration on "
 "the waiting list"
 
-#: plugins/Shop/src/Controller/ShopsController.php:359
-#: plugins/Shop/src/Controller/ShopsController.php:377
+#: plugins/Shop/src/Controller/ShopsController.php:369
+#: plugins/Shop/src/Controller/ShopsController.php:387
 msgid "The registration for accompanying persons has been closed"
 msgstr "The registration for accompanying persons has been closed"
 
-#: plugins/Shop/src/Controller/ShopsController.php:368
+#: plugins/Shop/src/Controller/ShopsController.php:378
 msgid ""
 "Accompanying persons are already sold out and adding more will put your "
 "registration on the waiting list"
@@ -830,7 +828,7 @@ msgstr ""
 "Accompanying persons are already sold out and adding more will put your "
 "registration on the waiting list"
 
-#: plugins/Shop/src/Controller/ShopsController.php:386
+#: plugins/Shop/src/Controller/ShopsController.php:396
 msgid ""
 "Coaches are already sold out and adding more will put your registration on "
 "the waiting list"
@@ -838,27 +836,27 @@ msgstr ""
 "Coaches are already sold out and adding more will put your registration on "
 "the waiting list"
 
-#: plugins/Shop/src/Controller/ShopsController.php:492
+#: plugins/Shop/src/Controller/ShopsController.php:502
 msgid "You must fill out all required fields"
 msgstr "You must fill out all required fields"
 
-#: plugins/Shop/src/Controller/ShopsController.php:503
+#: plugins/Shop/src/Controller/ShopsController.php:513
 msgid "You must enter the date of birth for players"
 msgstr "You must enter the date of birth for players"
 
-#: plugins/Shop/src/Controller/ShopsController.php:508
+#: plugins/Shop/src/Controller/ShopsController.php:518
 msgid "The date of birth is not valid"
 msgstr "The date of birth is not valid"
 
-#: plugins/Shop/src/Controller/ShopsController.php:513
+#: plugins/Shop/src/Controller/ShopsController.php:523
 msgid "You must be born in %d or earlier"
 msgstr "You must be born in %d or earlier"
 
-#: plugins/Shop/src/Controller/ShopsController.php:519
+#: plugins/Shop/src/Controller/ShopsController.php:529
 msgid "Wrong birthday given"
 msgstr "Wrong birthday given"
 
-#: plugins/Shop/src/Controller/ShopsController.php:557
+#: plugins/Shop/src/Controller/ShopsController.php:567
 msgid ""
 "You must agree to the privacy policy when entering an email address or a "
 "phone number"
@@ -866,15 +864,15 @@ msgstr ""
 "You must agree to the privacy policy when entering an email address or a "
 "phone number"
 
-#: plugins/Shop/src/Controller/ShopsController.php:605
+#: plugins/Shop/src/Controller/ShopsController.php:615
 msgid "The phone number is invalid"
 msgstr "The phone number is invalid"
 
-#: plugins/Shop/src/Controller/ShopsController.php:613
+#: plugins/Shop/src/Controller/ShopsController.php:623
 msgid "The email address has an invalid format"
 msgstr "The email address has an invalid format"
 
-#: plugins/Shop/src/Controller/ShopsController.php:693
+#: plugins/Shop/src/Controller/ShopsController.php:703
 msgid ""
 "You cannot register people at the moment. Registration will open soon. "
 "Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
@@ -882,80 +880,80 @@ msgstr ""
 "You cannot register people at the moment. Registration will open soon. "
 "Please visit <a href=\"{0}\" target=\"_blank\">{0}</a> for more information."
 
-#: plugins/Shop/src/Controller/ShopsController.php:698
+#: plugins/Shop/src/Controller/ShopsController.php:708
 msgid "You cannot register people before registration opens on {0}"
 msgstr "You cannot register people before registration opens on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:704
+#: plugins/Shop/src/Controller/ShopsController.php:714
 msgid "You cannot register people after registration closed on {0}"
 msgstr "You cannot register people after registration closed on {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:867
+#: plugins/Shop/src/Controller/ShopsController.php:877
 msgid "You have to register people"
 msgstr "You have to register people"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1049
+#: plugins/Shop/src/Controller/ShopsController.php:1059
 msgid "You have to register people or buy something"
 msgstr "You have to register people or buy something"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1272
+#: plugins/Shop/src/Controller/ShopsController.php:1282
 msgid "Given name cannot be empty"
 msgstr "Given name cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1277
+#: plugins/Shop/src/Controller/ShopsController.php:1287
 msgid "Family name cannot be empty"
 msgstr "Family name cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1282
+#: plugins/Shop/src/Controller/ShopsController.php:1292
 msgid "Street name cannot be empty"
 msgstr "Street name cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1287
+#: plugins/Shop/src/Controller/ShopsController.php:1297
 msgid "Zip code cannot be empty"
 msgstr "Zip code cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1292
+#: plugins/Shop/src/Controller/ShopsController.php:1302
 msgid "City cannot be empty"
 msgstr "City cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1297
+#: plugins/Shop/src/Controller/ShopsController.php:1307
 msgid "Country cannot be empty"
 msgstr "Country cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1302
+#: plugins/Shop/src/Controller/ShopsController.php:1312
 msgid "Email address cannot be empty"
 msgstr "Email address cannot be empty"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1344
+#: plugins/Shop/src/Controller/ShopsController.php:1354
 msgid "You must agree to the terms and conditions"
 msgstr "You must agree to the terms and conditions"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1744
+#: plugins/Shop/src/Controller/ShopsController.php:1754
 msgid "[{0}] Your registration {1} from {2}"
 msgstr "[{0}] Your registration {1} from {2}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1872
+#: plugins/Shop/src/Controller/ShopsController.php:1882
 msgid "[{0}] Your voucher for your registration {1} from {2}"
 msgstr "[{0}] Your voucher for your registration {1} from {2}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2141
+#: plugins/Shop/src/Controller/ShopsController.php:2151
 msgid "The order was not found"
 msgstr "The order was not found"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2212
-#: plugins/Shop/src/Controller/ShopsController.php:2220
+#: plugins/Shop/src/Controller/ShopsController.php:2222
+#: plugins/Shop/src/Controller/ShopsController.php:2230
 msgid "Invalid registration"
 msgstr "Invalid registration"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2225
+#: plugins/Shop/src/Controller/ShopsController.php:2235
 msgid "The registration was already paid for"
 msgstr "The registration was already paid for"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2235
+#: plugins/Shop/src/Controller/ShopsController.php:2245
 msgid "You cannot pay for this registration at this moment"
 msgstr "You cannot pay for this registration at this moment"
 
-#: plugins/Shop/src/Controller/ShopsController.php:3447
+#: plugins/Shop/src/Controller/ShopsController.php:3649
 msgid ""
 "{0} is overbooked for men, ordering it for a man will put your registration "
 "on the waiting list"
@@ -963,7 +961,7 @@ msgstr ""
 "{0} is overbooked for men, ordering it for a man will put your registration "
 "on the waiting list"
 
-#: plugins/Shop/src/Controller/ShopsController.php:3452
+#: plugins/Shop/src/Controller/ShopsController.php:3654
 msgid ""
 "{0} is overbooked for women, ordering it for a woman will put your "
 "registration on the waiting list"
@@ -971,13 +969,13 @@ msgstr ""
 "{0} is overbooked for women, ordering it for a woman will put your "
 "registration on the waiting list"
 
-#: plugins/Shop/src/Controller/ShopsController.php:3457
+#: plugins/Shop/src/Controller/ShopsController.php:3659
 msgid ""
 "{0} is overbooked for men, your registration will be put on the waiting list"
 msgstr ""
 "{0} is overbooked for men, your registration will be put on the waiting list"
 
-#: plugins/Shop/src/Controller/ShopsController.php:3462
+#: plugins/Shop/src/Controller/ShopsController.php:3664
 msgid ""
 "{0} is overbooked for women, your registration will be put on the waiting "
 "list"

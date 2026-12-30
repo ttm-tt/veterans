@@ -326,6 +326,9 @@
 			);?>
 		</li>
 		<li><?php echo $this->Html->link(__('Import'), array('controller' => 'shops', 'action' => 'import'));?></li>
+		<?php if (\Shop\BankImport\BankImportFactory::isEnabled()) : ?>
+		<li><?php echo $this->Html->link(__('Import Bank Statement'), array('controller' => 'shops', 'action' => 'bank_import'));?></li>
+		<?php endif; ?>
 		<li><?php echo $this->Html->link(__('Export'), array('action' => 'export.csv'));?></li>
 		<li><?php echo $this->Html->link(__('Export Players'), array('action' => 'export_players.csv'));?></li>
 		<li><?php echo $this->Html->link(__('List Articles'), array('controller' => 'articles', 'action' => 'index'));?></li>

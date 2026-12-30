@@ -8,6 +8,10 @@ use App\Model\Table\UsersTable;
 use Shop\Model\Entity\Article;
 use Shop\Model\Table\OrderStatusTable;
 use Shop\Model\Table\OrdersTable;
+use Shop\BankImport\BankImportException;
+use Shop\BankImport\BankImportFactory;
+use Shop\BankImport\PaymentMatcher;
+use Shop\QR\QRCode;
 
 use Cake\Mailer\Email;
 use CakePdf\Pdf\CakePdf;
@@ -25,8 +29,12 @@ use GeoIp2\Database\Reader;
 
 use Psr\Http\Message\UploadedFileInterface;
 
-use Box\Spout\Reader\Common\Creator\ReaderFactory;
-use Box\Spout\Common\Type;
+use OpenSpout\Reader\CSV\Options as CsvOptions;
+use OpenSpout\Reader\CSV\Reader as CsvReader;
+use OpenSpout\Reader\ODS\Options as OdsOptions;
+use OpenSpout\Reader\ODS\Reader as OdsReader;
+use OpenSpout\Reader\XLSX\Options as XlsxOptions;
+use OpenSpout\Reader\XLSX\Reader as XlsxReader;
 
 class ShopsController extends ShopAppController {
 
@@ -68,6 +76,8 @@ class ShopsController extends ShopAppController {
 		
 		// TODO: Remove from ShopsController
 		$this->Auth->deny([
+			'bank_import',
+			'bank_import_download',
 			'import',
 			'setDelayed',
 			'setPaid',
@@ -2441,7 +2451,8 @@ class ShopsController extends ShopAppController {
 				'id' => $id,
 				'order_status_id' => $stati['PAID'],
 				'paid' => $total,
-				'invoice_paid' => date('Y-m-d H:i:s')
+				'invoice_paid' => date('Y-m-d H:i:s'),
+				'payment_received' => $order->payment_received ?? date('Y-m-d')
 			));
 
 			if ($this->_saveCart($order)) {
@@ -2486,6 +2497,8 @@ class ShopsController extends ShopAppController {
 				$ct = date('Y-m-d H:i:s');
 				if (empty($order['invoice_paid']))
 					$order['invoice_paid'] = $ct;
+				if (empty($order['payment_received']))
+					$order['payment_received'] = date('Y-m-d');
 			}
 
 			if ($this->Orders->save($order)) {
@@ -2604,7 +2617,9 @@ class ShopsController extends ShopAppController {
 	}
 	
 	// Called from payment engine when payment was successful
-	public function _onSuccess($orderId, $status = 'PAID') {
+	// $amount: amount received, null for the total (payment providers)
+	// $paymentReceived: date (Y-m-d) when the money was received, null for today
+	public function _onSuccess($orderId, $status = 'PAID', $amount = null, $paymentReceived = null) {
 		$this->loadModel('Shop.OrderStatus');
 		
 		$stati = $this->OrderStatus->find('list', array(
@@ -2617,9 +2632,13 @@ class ShopsController extends ShopAppController {
 		$oldOrderStatusId = $order->order_status_id;
 		$order->order_status_id = $stati[$status];
 		$order->invoice_paid = date('Y-m-d H:i:s');
-		$order->paid = $order->total;
+		$order->paid = ($amount === null ? $order->total : $order->paid + $amount);
 		
-		$this->Orders->save($order);		
+		if ($status === 'PAID')
+			$order->payment_received = $paymentReceived ?? date('Y-m-d');
+		
+		if (!$this->Orders->save($order))
+			return false;
 		
 		// Save people and items, if not done yet (e.g. Invoice)
 		if ( $status === 'PAID' && !in_array($oldOrderStatusId, [
@@ -2628,6 +2647,8 @@ class ShopsController extends ShopAppController {
 		}			
 		
 		$this->_sendConfirmationMail($orderId);	
+		
+		return true;
 	}
 	
 	// Called from payment engine when payment was not successful
@@ -3108,6 +3129,170 @@ class ShopsController extends ShopAppController {
 		return $this->RegistrationUpdate->_selectEvent($person, $type, $tid);
 	}
 	
+	/**
+	 * Import a bank statement (format configured in Shop.BankImport) and set
+	 * orders to PAID where the amount matches exactly. Everything else is only
+	 * reported and must be resolved by the organizer.
+	 * The uploaded file is not stored.
+	 */
+	public function bank_import() {
+		if ($this->request->getData('cancel') !== null) {
+			return $this->redirect(array('controller' => 'orders', 'action' => 'index'));
+		}
+		
+		if (!BankImportFactory::isEnabled()) {
+			$this->MultipleFlash->setFlash(__('Bank import is not configured'), 'error');
+			return $this->redirect(array('controller' => 'orders', 'action' => 'index'));
+		}
+		
+		if (!$this->request->getSession()->check('Tournaments.id')) {
+			$this->MultipleFlash->setFlash(__('You must select a tournament first'), 'error');
+			return $this->redirect(array('controller' => 'orders', 'action' => 'index'));
+		}
+		
+		if (!$this->request->is(['post', 'put']))
+			return;
+		
+		$file = $this->request->getData('File');
+		if (!($file instanceof UploadedFileInterface) || $file->getError() !== UPLOAD_ERR_OK) {
+			$this->MultipleFlash->setFlash(__('Could not upload file'), 'error');
+			return;
+		}
+		
+		try {
+			$importer = BankImportFactory::create();
+			$statement = $importer->parse((string) $file->getStream());
+		} catch (BankImportException $ex) {
+			$this->MultipleFlash->setFlash(__('Could not read bank statement: {0}', $ex->getMessage()), 'error');
+			return;
+		}
+		
+		// The statement must be from the account of the shop
+		$shopIban = QRCode::normalizeIban((string) ($this->_shopSettings['iban'] ?? ''));
+		if (!empty($statement['account']) && $shopIban !== '' && $statement['account'] !== $shopIban) {
+			$this->MultipleFlash->setFlash(__('The bank statement is not from the account of the shop'), 'error');
+			return;
+		}
+		
+		$tid = $this->request->getSession()->read('Tournaments.id');
+		
+		$this->loadModel('Shop.Orders');
+		$this->loadModel('Shop.OrderStatus');
+		$this->loadModel('Shop.OrderPayments');
+		$this->OrderPayments->setTable('shop_order_payment_details');
+		
+		$stati = $this->OrderStatus->find('list', array('fields' => array('name', 'id')))->toArray();
+		$statusNames = array_flip($stati);
+		
+		$orders = $this->Orders->find()
+			->where([
+				'Orders.tournament_id' => $tid,
+				'Orders.invoice IS NOT' => null,
+				'Orders.invoice !=' => ''
+			])
+			->all()
+		;
+		
+		$matcher = new PaymentMatcher($orders, $stati, (string) ($this->_shopSettings['currency'] ?? 'EUR'));
+		
+		$results = [];
+		$count = [PaymentMatcher::RESULT_OK => 0, PaymentMatcher::RESULT_NOK => 0, PaymentMatcher::RESULT_SKIP => 0];
+		
+		foreach ($statement['entries'] as $entry) {
+			// Restart execution timer, setting an order to PAID registers players and sends mails
+			set_time_limit(60);
+			
+			$result = $matcher->match($entry);
+			$order = $result['order'];
+			
+			$result['status_before'] = $order ? ($statusNames[$order->order_status_id] ?? '') : '';
+			$result['status_after'] = $result['status_before'];
+			
+			if ($result['result'] === PaymentMatcher::RESULT_OK) {
+				$this->OrderPayments->save($this->OrderPayments->newEntity([
+					'order_id' => $order->id,
+					'payment' => 'banktransfer',
+					'value' => json_encode([
+						'source' => $statement['format'],
+						'importer' => $importer->getName(),
+						'file' => $file->getClientFilename(),
+						'entry' => $entry
+					])
+				]));
+				
+				if ($this->_onSuccess($order->id, 'PAID', (float) $entry['amount'], $entry['booking_date'])) {
+					$result['status_after'] = 'PAID';
+				} else {
+					$result['result'] = PaymentMatcher::RESULT_NOK;
+					$result['reason'] = 'ERROR';
+				}
+			}
+			
+			$count[$result['result']]++;
+			$results[] = $result;
+		}
+		
+		// Keep the result in the session for the download of the result file.
+		// The data is not stored on the server otherwise.
+		$rows = [];
+		foreach ($results as $result) {
+			$entry = $result['entry'];
+			$order = $result['order'];
+			
+			$rows[] = [
+				'booking_date' => $entry['booking_date'],
+				'amount' => $entry['amount'],
+				'currency' => $entry['currency'],
+				'name' => $entry['name'],
+				'iban' => $entry['iban'],
+				'text' => $entry['text'],
+				'invoice' => $order ? $order->invoice : '',
+				'order_id' => $order ? $order->id : '',
+				'outstanding' => $order ? number_format($order->outstanding, 2, '.', '') : '',
+				'status_before' => $result['status_before'],
+				'status_after' => $result['status_after'],
+				'result' => $result['result'],
+				'reason' => $result['reason'] ?? '',
+			];
+		}
+		
+		$this->request->getSession()->write('Shop.BankImport.result', [
+			'file' => $file->getClientFilename(),
+			'created' => date('Y-m-d H:i:s'),
+			'rows' => $rows
+		]);
+		
+		$this->set('results', $results);
+		$this->set('count', $count);
+		$this->set('format', $statement['format']);
+		
+		$this->MultipleFlash->setFlash(
+			__('Bank statement imported: {0} paid, {1} to check, {2} skipped', 
+					$count[PaymentMatcher::RESULT_OK], $count[PaymentMatcher::RESULT_NOK], $count[PaymentMatcher::RESULT_SKIP]),
+			$count[PaymentMatcher::RESULT_NOK] > 0 ? 'warning' : 'success'
+		);
+		
+		$this->render('bank_import_result');
+	}
+	
+	/**
+	 * Download the result of the last bank import as CSV (bank_import_download.csv)
+	 */
+	public function bank_import_download() {
+		$result = $this->request->getSession()->read('Shop.BankImport.result');
+		
+		if (empty($result)) {
+			$this->MultipleFlash->setFlash(__('No bank import result available'), 'error');
+			return $this->redirect(array('action' => 'bank_import'));
+		}
+		
+		$this->set('rows', $result['rows']);
+		
+		$this->response = $this->response->withDownload(
+				'bank-import-' . date('Ymd-His', strtotime($result['created'])) . '.csv'
+		);
+	}
+	
 	public function import() {
 		if ($this->request->getData('cancel') !== null) {
 			return $this->redirect(array('controller' => 'orders', 'action' => 'index'));
@@ -3120,21 +3305,21 @@ class ShopsController extends ShopAppController {
 	
 			switch ($data['File']->getClientMediaType()) {
 				case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' :
-					$type = Type::XLSX;
+					$type = 'xlsx';
 					break;
 				
 				case 'text/csv' :
-					$type = Type::CSV;
+					$type = 'csv';
 					break;
 				
 				case 'application/vnd.oasis.opendocument.spreadsheet' :
-					$type = Type::ODS;
+					$type = 'ods';
 					break;
 				
 				default :
 					// CSV files may be sent as 'vnd.ms-excel'
 					if (strpos($data['File']->getClientFilename(), '.csv') > 0) {
-						$type = Type::CSV;
+						$type = 'csv';
 						break;
 					}
 					
@@ -3142,10 +3327,26 @@ class ShopsController extends ShopAppController {
 					return $this->redirect(['action' => 'index']);
 			}
 			
-			$reader = ReaderFactory::createFromType($type);
-			if ($type === Type::CSV)
-				$reader->setEncoding('UTF-8');
-			$reader->setShouldFormatDates(false);
+			switch ($type) {
+				case 'xlsx' :
+					$options = new XlsxOptions();
+					$options->SHOULD_FORMAT_DATES = false;
+					$reader = new XlsxReader($options);
+					break;
+				
+				case 'ods' :
+					$options = new OdsOptions();
+					$options->SHOULD_FORMAT_DATES = false;
+					$reader = new OdsReader($options);
+					break;
+				
+				default :
+					$options = new CsvOptions();
+					$options->ENCODING = 'UTF-8';
+					$reader = new CsvReader($options);
+					break;
+			}
+			
 			$file = $this->_openFile($data['File'], 'rb');
 			$reader->open(stream_get_meta_data($file)['uri']);
 			$sheet = null;
@@ -3154,6 +3355,7 @@ class ShopsController extends ShopAppController {
 
 			$this->_doImport($sheet, $data['Order']['email']);
 
+			$reader->close();
 			fclose($file);
 			
 			return $this->redirect(array('controller' => 'orders', 'action' => 'index'));
@@ -3293,7 +3495,7 @@ class ShopsController extends ShopAppController {
 			if ($country === 'CH')
 				$country = 'SUI';
 			
-			if ($birth instanceof \DateTime) {
+			if ($birth instanceof \DateTimeInterface) {
 				$birth = $birth->format('Y-m-d');
 			} 
 			

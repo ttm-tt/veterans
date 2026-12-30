@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: veterans\n"
-"POT-Creation-Date: 2026-12-30 09:59+0100\n"
+"POT-Creation-Date: 2026-12-30 22:54+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Christoph Theis <theis@gmx.at>\n"
 "Language-Team: \n"
@@ -46,10 +46,11 @@ msgstr "Invalid competition"
 #: plugins/Shop/src/Controller/OrdersController.php:1846
 #: plugins/Shop/src/Controller/OrdersController.php:1906
 #: plugins/Shop/src/Controller/OrdersController.php:2002
-#: plugins/Shop/src/Controller/ShopsController.php:2004
-#: plugins/Shop/src/Controller/ShopsController.php:2398
-#: plugins/Shop/src/Controller/ShopsController.php:2512
-#: plugins/Shop/src/Controller/ShopsController.php:2560
+#: plugins/Shop/src/Controller/ShopsController.php:2014
+#: plugins/Shop/src/Controller/ShopsController.php:2408
+#: plugins/Shop/src/Controller/ShopsController.php:2525
+#: plugins/Shop/src/Controller/ShopsController.php:2573
+#: plugins/Shop/src/Controller/ShopsController.php:3149
 msgid "You must select a tournament first"
 msgstr "You must select a tournament first"
 
@@ -327,7 +328,8 @@ msgstr "Could not update person"
 #: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:498
 #: plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:732
 #: plugins/Shop/src/Controller/OrdersController.php:1605
-#: plugins/Shop/src/Controller/ShopsController.php:2495
+#: plugins/Shop/src/Controller/ShopsController.php:2508
+#: plugins/Shop/templates/Shops/bank_import_result.php:12
 msgid "Could not update order"
 msgstr "Could not update order"
 
@@ -414,6 +416,7 @@ msgstr "Association"
 #: plugins/Shop/templates/Orders/storno.php:434
 #: plugins/Shop/templates/Orders/view.php:200
 #: plugins/Shop/templates/Orders/view.php:279
+#: plugins/Shop/templates/Shops/bank_import_result.php:27
 msgid "Name"
 msgstr "Name"
 
@@ -583,7 +586,7 @@ msgstr "Para TT Class"
 #: templates/Competitions/add.php:32 templates/Competitions/edit.php:35
 #: templates/Competitions/view.php:41 templates/People/view.php:55
 #: templates/Registrations/add_participant.php:204
-#: templates/Registrations/edit_participant.php:369
+#: templates/Registrations/edit_participant.php:370
 #: plugins/Shop/templates/Shops/add_person.php:259
 msgid "Need ITTF paralympic classification"
 msgstr "Need ITTF paralympic classification"
@@ -689,7 +692,7 @@ msgstr "Edit"
 
 #: templates/Competitions/index.php:90 templates/Groups/index.php:30
 #: templates/Nations/index.php:48 templates/People/index.php:142
-#: templates/Registrations/edit_participant.php:621
+#: templates/Registrations/edit_participant.php:622
 #: templates/Tournaments/index.php:56 templates/Types/index.php:28
 #: templates/Users/index.php:76 plugins/Shop/templates/Allotments/index.php:33
 #: plugins/Shop/templates/Articles/index.php:105
@@ -895,7 +898,7 @@ msgstr "Man"
 
 #: templates/People/add.php:84 templates/People/edit.php:104
 #: templates/Registrations/add_participant.php:182
-#: templates/Registrations/edit_participant.php:346
+#: templates/Registrations/edit_participant.php:347
 #: templates/Tournaments/add.php:35 templates/Tournaments/add.php:43
 #: templates/Tournaments/add.php:51 templates/Tournaments/add.php:59
 #: templates/Tournaments/add.php:67 templates/Tournaments/add.php:76
@@ -919,7 +922,7 @@ msgstr "Year"
 
 #: templates/People/add.php:85 templates/People/edit.php:105
 #: templates/Registrations/add_participant.php:183
-#: templates/Registrations/edit_participant.php:347
+#: templates/Registrations/edit_participant.php:348
 #: templates/Tournaments/add.php:36 templates/Tournaments/add.php:44
 #: templates/Tournaments/add.php:52 templates/Tournaments/add.php:60
 #: templates/Tournaments/add.php:68 templates/Tournaments/add.php:77
@@ -943,7 +946,7 @@ msgstr "Month"
 
 #: templates/People/add.php:86 templates/People/edit.php:106
 #: templates/Registrations/add_participant.php:184
-#: templates/Registrations/edit_participant.php:348
+#: templates/Registrations/edit_participant.php:349
 #: templates/Tournaments/add.php:37 templates/Tournaments/add.php:45
 #: templates/Tournaments/add.php:53 templates/Tournaments/add.php:61
 #: templates/Tournaments/add.php:69 templates/Tournaments/add.php:78
@@ -967,42 +970,42 @@ msgstr "Day"
 
 #: templates/People/add.php:89 templates/People/edit.php:109
 #: templates/Registrations/add_participant.php:187
-#: templates/Registrations/edit_participant.php:351
+#: templates/Registrations/edit_participant.php:352
 #: plugins/Shop/templates/Orders/edit_person.php:78
 msgid "Date Born"
 msgstr "Date Born"
 
 #: templates/People/add.php:100 templates/People/edit.php:124
 #: templates/Registrations/add_participant.php:195
-#: templates/Registrations/edit_participant.php:360
+#: templates/Registrations/edit_participant.php:361
 #: plugins/Shop/templates/Shops/add_person.php:248
 msgid "Paralympic athlete"
 msgstr "Paralympic athlete"
 
 #: templates/People/add.php:108 templates/People/edit.php:132
 #: templates/Registrations/add_participant.php:203
-#: templates/Registrations/edit_participant.php:368
+#: templates/Registrations/edit_participant.php:369
 #: plugins/Shop/templates/Shops/add_person.php:258
 msgid "Select your ITTF paralympic classification"
 msgstr "Select your ITTF paralympic classification"
 
 #: templates/People/add.php:112 templates/People/edit.php:138
 #: templates/Registrations/add_participant.php:210
-#: templates/Registrations/edit_participant.php:376
+#: templates/Registrations/edit_participant.php:377
 #: plugins/Shop/templates/Shops/add_person.php:267
 msgid "Wheelchair Required"
 msgstr "Wheelchair Required"
 
 #: templates/People/add.php:115 templates/People/edit.php:141
 #: templates/Registrations/add_participant.php:214
-#: templates/Registrations/edit_participant.php:380
+#: templates/Registrations/edit_participant.php:381
 #: plugins/Shop/templates/Shops/add_person.php:271
 msgid "Wheel chair completely"
 msgstr "Wheel chair completely"
 
 #: templates/People/add.php:116 templates/People/edit.php:142
 #: templates/Registrations/add_participant.php:215
-#: templates/Registrations/edit_participant.php:381
+#: templates/Registrations/edit_participant.php:382
 #: plugins/Shop/templates/Shops/add_person.php:272
 msgid "Wheel chair ramp"
 msgstr "Wheel chair ramp"
@@ -1183,6 +1186,7 @@ msgstr "Phone"
 #: templates/People/view.php:96 plugins/Shop/templates/Orders/history.php:7
 #: plugins/Shop/templates/Orders/index.php:138
 #: plugins/Shop/templates/Orders/settings.php:32
+#: plugins/Shop/templates/Shops/bank_import_result.php:30
 msgid "Invoice"
 msgstr "Invoice"
 
@@ -1220,7 +1224,7 @@ msgstr "Select Person"
 #: templates/Registrations/add.php:105 templates/Registrations/edit.php:128
 #: templates/Registrations/edit.php:132 templates/Registrations/edit.php:136
 #: templates/Registrations/edit.php:140
-#: templates/Registrations/edit_participant.php:299
+#: templates/Registrations/edit_participant.php:300
 #: templates/Registrations/index.php:49 templates/Registrations/view.php:32
 #: templates/Types/view.php:3
 msgid "Function"
@@ -1244,7 +1248,7 @@ msgid "List Registrations"
 msgstr "List Registrations"
 
 #: templates/Registrations/add_participant.php:213
-#: templates/Registrations/edit_participant.php:379
+#: templates/Registrations/edit_participant.php:380
 #: plugins/Shop/templates/Shops/add_person.php:270
 msgid "Wheel chair not required"
 msgstr "Wheel chair not required"
@@ -1294,7 +1298,7 @@ msgid "List Partner Wanted"
 msgstr "List Partner Wanted"
 
 #: templates/Registrations/count.php:138
-#: plugins/Shop/templates/Orders/index.php:329
+#: plugins/Shop/templates/Orders/index.php:332
 msgid "Export"
 msgstr "Export"
 
@@ -1333,7 +1337,7 @@ msgstr "Mixed Partner"
 msgid "Items"
 msgstr "Items"
 
-#: templates/Registrations/edit_participant.php:395
+#: templates/Registrations/edit_participant.php:396
 #: plugins/Shop/templates/Shops/add_person.php:285
 msgid "Want to participate in able-bodied singles"
 msgstr "Want to participate in able-bodied singles"
@@ -1406,6 +1410,7 @@ msgstr "Import Registrations"
 #: templates/Registrations/import_partner.php:11
 #: templates/Registrations/index.php:572
 #: plugins/Shop/templates/Orders/index.php:328
+#: plugins/Shop/templates/Shops/bank_import.php:15
 #: plugins/Shop/templates/Shops/import.php:17
 msgid "Import"
 msgstr "Import"
@@ -1708,6 +1713,8 @@ msgstr "Delete User"
 #: plugins/Shop/templates/Orders/storno.php:677
 #: plugins/Shop/templates/Orders/storno_pending.php:30
 #: plugins/Shop/templates/Orders/view.php:533
+#: plugins/Shop/templates/Shops/bank_import.php:22
+#: plugins/Shop/templates/Shops/bank_import_result.php:73
 #: plugins/Shop/templates/Shops/import.php:24
 #: plugins/Shop/templates/Shops/payment_received.php:131
 #: plugins/Shop/templates/Shops/send_reminder.php:51
@@ -1846,22 +1853,23 @@ msgstr "Done"
 #: plugins/Shop/src/Controller/OrdersController.php:1617
 #: plugins/Shop/src/Controller/OrdersController.php:1706
 #: plugins/Shop/src/Controller/OrdersController.php:1719
-#: plugins/Shop/src/Controller/ShopsController.php:2256
-#: plugins/Shop/src/Controller/ShopsController.php:2332
-#: plugins/Shop/src/Controller/ShopsController.php:2393
-#: plugins/Shop/src/Controller/ShopsController.php:2507
-#: plugins/Shop/src/Controller/ShopsController.php:2555
+#: plugins/Shop/src/Controller/ShopsController.php:2266
+#: plugins/Shop/src/Controller/ShopsController.php:2342
+#: plugins/Shop/src/Controller/ShopsController.php:2403
+#: plugins/Shop/src/Controller/ShopsController.php:2520
+#: plugins/Shop/src/Controller/ShopsController.php:2568
 msgid "Invalid order"
 msgstr "Invalid order"
 
 #: plugins/Shop/src/Controller/OrdersController.php:810
 #: plugins/Shop/src/Controller/OrdersController.php:1473
-#: plugins/Shop/src/Controller/ShopsController.php:2274
-#: plugins/Shop/src/Controller/ShopsController.php:2380
-#: plugins/Shop/src/Controller/ShopsController.php:2435
-#: plugins/Shop/src/Controller/ShopsController.php:2456
-#: plugins/Shop/src/Controller/ShopsController.php:2532
-#: plugins/Shop/src/Controller/ShopsController.php:2580
+#: plugins/Shop/src/Controller/ShopsController.php:2284
+#: plugins/Shop/src/Controller/ShopsController.php:2390
+#: plugins/Shop/src/Controller/ShopsController.php:2445
+#: plugins/Shop/src/Controller/ShopsController.php:2467
+#: plugins/Shop/src/Controller/ShopsController.php:2545
+#: plugins/Shop/src/Controller/ShopsController.php:2593
+#: plugins/Shop/templates/Shops/bank_import_result.php:11
 msgid "Invalid order status"
 msgstr "Invalid order status"
 
@@ -1898,8 +1906,8 @@ msgid "Order storno undone"
 msgstr "Order storno undone"
 
 #: plugins/Shop/src/Controller/OrdersController.php:1602
-#: plugins/Shop/src/Controller/ShopsController.php:2448
-#: plugins/Shop/src/Controller/ShopsController.php:2492
+#: plugins/Shop/src/Controller/ShopsController.php:2459
+#: plugins/Shop/src/Controller/ShopsController.php:2505
 msgid "Order updated"
 msgstr "Order updated"
 
@@ -1931,80 +1939,106 @@ msgstr "The settings have been saved"
 msgid "The settings could not be saved. Please, try again."
 msgstr "The settings could not be saved. Please, try again."
 
-#: plugins/Shop/src/Controller/ShopsController.php:158
+#: plugins/Shop/src/Controller/ShopsController.php:168
 msgid "Unsubscribe successful"
 msgstr "Unsubscribe successful"
 
-#: plugins/Shop/src/Controller/ShopsController.php:659
+#: plugins/Shop/src/Controller/ShopsController.php:669
 msgid "No tournaments defined yet"
 msgstr "No tournaments defined yet"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1918
+#: plugins/Shop/src/Controller/ShopsController.php:1928
 msgid "{0} Mails have been sent"
 msgstr "{0} Mails have been sent"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1921
-#: plugins/Shop/src/Controller/ShopsController.php:2105
+#: plugins/Shop/src/Controller/ShopsController.php:1931
+#: plugins/Shop/src/Controller/ShopsController.php:2115
 msgid "Mail has been sent"
 msgstr "Mail has been sent"
 
-#: plugins/Shop/src/Controller/ShopsController.php:1929
-#: plugins/Shop/src/Controller/ShopsController.php:2097
+#: plugins/Shop/src/Controller/ShopsController.php:1939
+#: plugins/Shop/src/Controller/ShopsController.php:2107
 #: plugins/Shop/src/Payment/DibsPayment.php:244
 #: plugins/Shop/src/Payment/PaypalExpressPayment.php:211
 msgid "Invalid order id given"
 msgstr "Invalid order id given"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2054
+#: plugins/Shop/src/Controller/ShopsController.php:2064
 msgid "Send reminders to registrations older than {0}"
 msgstr "Send reminders to registrations older than {0}"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2086
+#: plugins/Shop/src/Controller/ShopsController.php:2096
 msgid "{0} reminders sent"
 msgstr "{0} reminders sent"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2174
-#: plugins/Shop/src/Controller/ShopsController.php:2182
+#: plugins/Shop/src/Controller/ShopsController.php:2184
+#: plugins/Shop/src/Controller/ShopsController.php:2192
 msgid "Invalid receipt id given"
 msgstr "Invalid receipt id given"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2272
+#: plugins/Shop/src/Controller/ShopsController.php:2282
 msgid "Order set to \"Payment delayed\""
 msgstr "Order set to \"Payment delayed\""
 
-#: plugins/Shop/src/Controller/ShopsController.php:2324
+#: plugins/Shop/src/Controller/ShopsController.php:2334
 msgid "{0} orders from waiting list set to pending"
 msgstr "{0} orders from waiting list set to pending"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2350
-#: plugins/Shop/src/Controller/ShopsController.php:2357
-#: plugins/Shop/src/Controller/ShopsController.php:2369
+#: plugins/Shop/src/Controller/ShopsController.php:2360
+#: plugins/Shop/src/Controller/ShopsController.php:2367
+#: plugins/Shop/src/Controller/ShopsController.php:2379
 msgid "Order reset to \"Pending\" and invoice sent"
 msgstr "Order reset to \"Pending\" and invoice sent"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2362
+#: plugins/Shop/src/Controller/ShopsController.php:2372
 msgid "Order reset to \"Pending\""
 msgstr "Order reset to \"Pending\""
 
-#: plugins/Shop/src/Controller/ShopsController.php:2378
+#: plugins/Shop/src/Controller/ShopsController.php:2388
 msgid "Order set to \"Pending\" and invoice sent"
 msgstr "Order set to \"Pending\" and invoice sent"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2450
-#: plugins/Shop/src/Controller/ShopsController.php:2543
-#: plugins/Shop/src/Controller/ShopsController.php:2591
+#: plugins/Shop/src/Controller/ShopsController.php:2461
+#: plugins/Shop/src/Controller/ShopsController.php:2556
+#: plugins/Shop/src/Controller/ShopsController.php:2604
 msgid "Could not save cart"
 msgstr "Could not save cart"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2541
+#: plugins/Shop/src/Controller/ShopsController.php:2554
 msgid "Order converted to invoice"
 msgstr "Order converted to invoice"
 
-#: plugins/Shop/src/Controller/ShopsController.php:2589
+#: plugins/Shop/src/Controller/ShopsController.php:2602
 msgid "Order converted to incomplete"
 msgstr "Order converted to incomplete"
 
-#: plugins/Shop/src/Controller/ShopsController.php:3141
+#: plugins/Shop/src/Controller/ShopsController.php:3144
+msgid "Bank import is not configured"
+msgstr "Bank import is not configured"
+
+#: plugins/Shop/src/Controller/ShopsController.php:3158
+#| msgid "Could not update user"
+msgid "Could not upload file"
+msgstr "Could not upload file"
+
+#: plugins/Shop/src/Controller/ShopsController.php:3166
+#| msgid "Could not refund payment: {0}"
+msgid "Could not read bank statement: {0}"
+msgstr "Could not read bank statement: {0}"
+
+#: plugins/Shop/src/Controller/ShopsController.php:3173
+msgid "The bank statement is not from the account of the shop"
+msgstr "The bank statement is not from the account of the shop"
+
+#: plugins/Shop/src/Controller/ShopsController.php:3270
+msgid "Bank statement imported: {0} paid, {1} to check, {2} skipped"
+msgstr "Bank statement imported: {0} paid, {1} to check, {2} skipped"
+
+#: plugins/Shop/src/Controller/ShopsController.php:3285
+msgid "No bank import result available"
+msgstr "No bank import result available"
+
+#: plugins/Shop/src/Controller/ShopsController.php:3326
 msgid "Unknown mime type {0}"
 msgstr "Unknown mime type {0}"
 
@@ -2180,7 +2214,7 @@ msgstr "New Allotment"
 #: plugins/Shop/templates/Articles/chart.php:159
 #: plugins/Shop/templates/Articles/edit.php:254
 #: plugins/Shop/templates/Articles/view.php:155
-#: plugins/Shop/templates/Orders/index.php:331
+#: plugins/Shop/templates/Orders/index.php:334
 msgid "List Articles"
 msgstr "List Articles"
 
@@ -2281,6 +2315,7 @@ msgstr "Split availability by sex (personalized only)"
 #: plugins/Shop/templates/Articles/add.php:88
 #: plugins/Shop/templates/Articles/edit.php:89
 #: plugins/Shop/templates/Articles/view.php:21
+#: plugins/Shop/templates/Shops/bank_import_result.php:29
 msgid "Text"
 msgstr "Text"
 
@@ -2385,7 +2420,7 @@ msgid "New Article"
 msgstr "New Article"
 
 #: plugins/Shop/templates/Articles/index.php:126
-#: plugins/Shop/templates/Orders/index.php:332
+#: plugins/Shop/templates/Orders/index.php:335
 msgid "Settings"
 msgstr "Settings"
 
@@ -2500,6 +2535,7 @@ msgstr "Edit Invoice"
 
 #: plugins/Shop/templates/Orders/edit_invoice.php:59
 #: plugins/Shop/templates/Orders/index.php:143
+#: plugins/Shop/templates/Shops/bank_import_result.php:25
 #: plugins/Shop/templates/Shops/payment_received.php:48
 msgid "Amount"
 msgstr "Amount"
@@ -2527,6 +2563,7 @@ msgid "Refund"
 msgstr "Refund"
 
 #: plugins/Shop/templates/Orders/edit_invoice.php:108
+#: plugins/Shop/templates/Shops/bank_import_result.php:31
 #: plugins/Shop/templates/Shops/payment_received.php:89
 msgid "Outstanding"
 msgstr "Outstanding"
@@ -2546,6 +2583,7 @@ msgstr "Select gender"
 #: plugins/Shop/templates/Orders/history.php:5
 #: plugins/Shop/templates/Orders/index.php:13
 #: plugins/Shop/templates/Orders/index.php:139
+#: plugins/Shop/templates/Shops/bank_import_result.php:32
 #: plugins/Shop/templates/Shops/payment_received.php:95
 msgid "Status"
 msgstr "Status"
@@ -2678,6 +2716,13 @@ msgid "Are you sure you want to accept the waiting list?"
 msgstr "Are you sure you want to accept the waiting list?"
 
 #: plugins/Shop/templates/Orders/index.php:330
+#: plugins/Shop/templates/Shops/bank_import.php:4
+#: plugins/Shop/templates/Shops/bank_import_result.php:72
+#| msgid "Bank Street"
+msgid "Import Bank Statement"
+msgstr "Import Bank Statement"
+
+#: plugins/Shop/templates/Orders/index.php:333
 msgid "Export Players"
 msgstr "Export Players"
 
@@ -2775,6 +2820,7 @@ msgid "Add. Footer"
 msgstr "Add. Footer"
 
 #: plugins/Shop/templates/Orders/settings.php:166
+#: plugins/Shop/templates/Shops/bank_import_result.php:26
 msgid "Currency"
 msgstr "Currency"
 
@@ -2823,6 +2869,7 @@ msgid "Account Holder"
 msgstr "Account Holder"
 
 #: plugins/Shop/templates/Orders/settings.php:196
+#: plugins/Shop/templates/Shops/bank_import_result.php:28
 msgid "IBAN"
 msgstr "IBAN"
 
@@ -2982,13 +3029,78 @@ msgstr "Undo Storno"
 msgid "History"
 msgstr "History"
 
-#: plugins/Shop/templates/Shops/import.php:4
-msgid "Import Orders"
-msgstr "Import Orders"
+#: plugins/Shop/templates/Shops/bank_import.php:5
+msgid ""
+"Orders are set to paid if the invoice number is found and the amount matches "
+"exactly. All other bookings are only listed and must be checked manually."
+msgstr ""
+"Orders are set to paid if the invoice number is found and the amount matches "
+"exactly. All other bookings are only listed and must be checked manually."
 
+#: plugins/Shop/templates/Shops/bank_import.php:9
 #: plugins/Shop/templates/Shops/import.php:8
 msgid "File"
 msgstr "File"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:5
+msgid "Batch booking, cannot be assigned"
+msgstr "Batch booking, cannot be assigned"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:6
+#| msgid "Your invoice number is %s."
+msgid "No invoice number found"
+msgstr "No invoice number found"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:7
+#| msgid "Your invoice number is %s."
+msgid "More than one invoice number found"
+msgstr "More than one invoice number found"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:8
+#| msgid "Currency"
+msgid "Wrong currency"
+msgstr "Wrong currency"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:9
+#| msgid "Email do not match"
+msgid "Amount does not match"
+msgstr "Amount does not match"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:10
+#| msgid "The prefix is already in use"
+msgid "Order is already paid"
+msgstr "Order is already paid"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:16
+#| msgid "Bank Street"
+msgid "Bank Statement Import"
+msgstr "Bank Statement Import"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:19
+msgid "{0} paid, {1} to check, {2} skipped"
+msgstr "{0} paid, {1} to check, {2} skipped"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:24
+#| msgid "Storno Date"
+msgid "Booking Date"
+msgstr "Booking Date"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:33
+msgid "Result"
+msgstr "Result"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:34
+msgid "Reason"
+msgstr "Reason"
+
+#: plugins/Shop/templates/Shops/bank_import_result.php:71
+#| msgid "Download invoice"
+msgid "Download Result"
+msgstr "Download Result"
+
+#: plugins/Shop/templates/Shops/import.php:4
+msgid "Import Orders"
+msgstr "Import Orders"
 
 #: plugins/Shop/templates/Shops/pay.php:37
 msgid "Confirm"
@@ -3416,9 +3528,6 @@ msgstr "Reminder"
 #~ msgid "Thank you for your registration."
 #~ msgstr "Thank you for your registration."
 
-#~ msgid "Your invoice number is %s."
-#~ msgstr "Your invoice number is %s."
-
 #~ msgid "You have entered the following players and accompanying persons:"
 #~ msgstr "You have entered the following players and accompanying persons:"
 
@@ -3690,9 +3799,6 @@ msgstr "Reminder"
 #~ msgid "You must fill in your username / email address"
 #~ msgstr "You must fill in your username / email address"
 
-#~ msgid "Email do not match"
-#~ msgstr "Email do not match"
-
 #~ msgid "Username and email do not match"
 #~ msgstr "Username and email do not match"
 
@@ -3950,9 +4056,6 @@ msgstr "Reminder"
 #~ "Once we have received your payment instructions on how to proceed will be "
 #~ "sent to you."
 
-#~ msgid "Download invoice"
-#~ msgstr "Download invoice"
-
 #~ msgid "Banking Account"
 #~ msgstr "Banking Account"
 
@@ -4085,9 +4188,6 @@ msgstr "Reminder"
 
 #~ msgid "Order refunded"
 #~ msgstr "Order refunded"
-
-#~ msgid "Storno Date"
-#~ msgstr "Cancel Date"
 
 #~ msgid "Price per unit"
 #~ msgstr "Price per unit"

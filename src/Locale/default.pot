@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-30 09:59+0100\n"
+"POT-Creation-Date: 2026-12-30 22:54+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -49,10 +49,11 @@ msgstr ""
 #: ./plugins/Shop/src/Controller/OrdersController.php:1846
 #: ./plugins/Shop/src/Controller/OrdersController.php:1906
 #: ./plugins/Shop/src/Controller/OrdersController.php:2002
-#: ./plugins/Shop/src/Controller/ShopsController.php:2004
-#: ./plugins/Shop/src/Controller/ShopsController.php:2398
-#: ./plugins/Shop/src/Controller/ShopsController.php:2512
-#: ./plugins/Shop/src/Controller/ShopsController.php:2560
+#: ./plugins/Shop/src/Controller/ShopsController.php:2014
+#: ./plugins/Shop/src/Controller/ShopsController.php:2408
+#: ./plugins/Shop/src/Controller/ShopsController.php:2525
+#: ./plugins/Shop/src/Controller/ShopsController.php:2573
+#: ./plugins/Shop/src/Controller/ShopsController.php:3149
 msgid "You must select a tournament first"
 msgstr ""
 
@@ -335,7 +336,8 @@ msgstr ""
 #: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:498
 #: ./plugins/Shop/src/Controller/Component/OrderUpdateComponent.php:732
 #: ./plugins/Shop/src/Controller/OrdersController.php:1605
-#: ./plugins/Shop/src/Controller/ShopsController.php:2495
+#: ./plugins/Shop/src/Controller/ShopsController.php:2508
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:12
 msgid "Could not update order"
 msgstr ""
 
@@ -430,6 +432,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Orders/storno.php:434
 #: ./plugins/Shop/templates/Orders/view.php:200
 #: ./plugins/Shop/templates/Orders/view.php:279
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:27
 msgid "Name"
 msgstr ""
 
@@ -611,7 +614,7 @@ msgstr ""
 #: ./templates/Competitions/view.php:41
 #: ./templates/People/view.php:55
 #: ./templates/Registrations/add_participant.php:204
-#: ./templates/Registrations/edit_participant.php:369
+#: ./templates/Registrations/edit_participant.php:370
 #: ./plugins/Shop/templates/Shops/add_person.php:259
 msgid "Need ITTF paralympic classification"
 msgstr ""
@@ -748,7 +751,7 @@ msgstr ""
 #: ./templates/Groups/index.php:30
 #: ./templates/Nations/index.php:48
 #: ./templates/People/index.php:142
-#: ./templates/Registrations/edit_participant.php:621
+#: ./templates/Registrations/edit_participant.php:622
 #: ./templates/Tournaments/index.php:56
 #: ./templates/Types/index.php:28
 #: ./templates/Users/index.php:76
@@ -1000,7 +1003,7 @@ msgstr ""
 #: ./templates/People/add.php:84
 #: ./templates/People/edit.php:104
 #: ./templates/Registrations/add_participant.php:182
-#: ./templates/Registrations/edit_participant.php:346
+#: ./templates/Registrations/edit_participant.php:347
 #: ./templates/Tournaments/add.php:35
 #: ./templates/Tournaments/add.php:43
 #: ./templates/Tournaments/add.php:51
@@ -1031,7 +1034,7 @@ msgstr ""
 #: ./templates/People/add.php:85
 #: ./templates/People/edit.php:105
 #: ./templates/Registrations/add_participant.php:183
-#: ./templates/Registrations/edit_participant.php:347
+#: ./templates/Registrations/edit_participant.php:348
 #: ./templates/Tournaments/add.php:36
 #: ./templates/Tournaments/add.php:44
 #: ./templates/Tournaments/add.php:52
@@ -1062,7 +1065,7 @@ msgstr ""
 #: ./templates/People/add.php:86
 #: ./templates/People/edit.php:106
 #: ./templates/Registrations/add_participant.php:184
-#: ./templates/Registrations/edit_participant.php:348
+#: ./templates/Registrations/edit_participant.php:349
 #: ./templates/Tournaments/add.php:37
 #: ./templates/Tournaments/add.php:45
 #: ./templates/Tournaments/add.php:53
@@ -1093,7 +1096,7 @@ msgstr ""
 #: ./templates/People/add.php:89
 #: ./templates/People/edit.php:109
 #: ./templates/Registrations/add_participant.php:187
-#: ./templates/Registrations/edit_participant.php:351
+#: ./templates/Registrations/edit_participant.php:352
 #: ./plugins/Shop/templates/Orders/edit_person.php:78
 msgid "Date Born"
 msgstr ""
@@ -1101,7 +1104,7 @@ msgstr ""
 #: ./templates/People/add.php:100
 #: ./templates/People/edit.php:124
 #: ./templates/Registrations/add_participant.php:195
-#: ./templates/Registrations/edit_participant.php:360
+#: ./templates/Registrations/edit_participant.php:361
 #: ./plugins/Shop/templates/Shops/add_person.php:248
 msgid "Paralympic athlete"
 msgstr ""
@@ -1109,7 +1112,7 @@ msgstr ""
 #: ./templates/People/add.php:108
 #: ./templates/People/edit.php:132
 #: ./templates/Registrations/add_participant.php:203
-#: ./templates/Registrations/edit_participant.php:368
+#: ./templates/Registrations/edit_participant.php:369
 #: ./plugins/Shop/templates/Shops/add_person.php:258
 msgid "Select your ITTF paralympic classification"
 msgstr ""
@@ -1117,7 +1120,7 @@ msgstr ""
 #: ./templates/People/add.php:112
 #: ./templates/People/edit.php:138
 #: ./templates/Registrations/add_participant.php:210
-#: ./templates/Registrations/edit_participant.php:376
+#: ./templates/Registrations/edit_participant.php:377
 #: ./plugins/Shop/templates/Shops/add_person.php:267
 msgid "Wheelchair Required"
 msgstr ""
@@ -1125,7 +1128,7 @@ msgstr ""
 #: ./templates/People/add.php:115
 #: ./templates/People/edit.php:141
 #: ./templates/Registrations/add_participant.php:214
-#: ./templates/Registrations/edit_participant.php:380
+#: ./templates/Registrations/edit_participant.php:381
 #: ./plugins/Shop/templates/Shops/add_person.php:271
 msgid "Wheel chair completely"
 msgstr ""
@@ -1133,7 +1136,7 @@ msgstr ""
 #: ./templates/People/add.php:116
 #: ./templates/People/edit.php:142
 #: ./templates/Registrations/add_participant.php:215
-#: ./templates/Registrations/edit_participant.php:381
+#: ./templates/Registrations/edit_participant.php:382
 #: ./plugins/Shop/templates/Shops/add_person.php:272
 msgid "Wheel chair ramp"
 msgstr ""
@@ -1340,6 +1343,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Orders/history.php:7
 #: ./plugins/Shop/templates/Orders/index.php:138
 #: ./plugins/Shop/templates/Orders/settings.php:32
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:30
 msgid "Invoice"
 msgstr ""
 
@@ -1386,7 +1390,7 @@ msgstr ""
 #: ./templates/Registrations/edit.php:132
 #: ./templates/Registrations/edit.php:136
 #: ./templates/Registrations/edit.php:140
-#: ./templates/Registrations/edit_participant.php:299
+#: ./templates/Registrations/edit_participant.php:300
 #: ./templates/Registrations/index.php:49
 #: ./templates/Registrations/view.php:32
 #: ./templates/Types/view.php:3
@@ -1414,7 +1418,7 @@ msgid "List Registrations"
 msgstr ""
 
 #: ./templates/Registrations/add_participant.php:213
-#: ./templates/Registrations/edit_participant.php:379
+#: ./templates/Registrations/edit_participant.php:380
 #: ./plugins/Shop/templates/Shops/add_person.php:270
 msgid "Wheel chair not required"
 msgstr ""
@@ -1462,7 +1466,7 @@ msgid "List Partner Wanted"
 msgstr ""
 
 #: ./templates/Registrations/count.php:138
-#: ./plugins/Shop/templates/Orders/index.php:329
+#: ./plugins/Shop/templates/Orders/index.php:332
 msgid "Export"
 msgstr ""
 
@@ -1507,7 +1511,7 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: ./templates/Registrations/edit_participant.php:395
+#: ./templates/Registrations/edit_participant.php:396
 #: ./plugins/Shop/templates/Shops/add_person.php:285
 msgid "Want to participate in able-bodied singles"
 msgstr ""
@@ -1580,6 +1584,7 @@ msgstr ""
 #: ./templates/Registrations/import_partner.php:11
 #: ./templates/Registrations/index.php:572
 #: ./plugins/Shop/templates/Orders/index.php:328
+#: ./plugins/Shop/templates/Shops/bank_import.php:15
 #: ./plugins/Shop/templates/Shops/import.php:17
 msgid "Import"
 msgstr ""
@@ -1903,6 +1908,8 @@ msgstr ""
 #: ./plugins/Shop/templates/Orders/storno.php:677
 #: ./plugins/Shop/templates/Orders/storno_pending.php:30
 #: ./plugins/Shop/templates/Orders/view.php:533
+#: ./plugins/Shop/templates/Shops/bank_import.php:22
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:73
 #: ./plugins/Shop/templates/Shops/import.php:24
 #: ./plugins/Shop/templates/Shops/payment_received.php:131
 #: ./plugins/Shop/templates/Shops/send_reminder.php:51
@@ -2042,22 +2049,23 @@ msgstr ""
 #: ./plugins/Shop/src/Controller/OrdersController.php:1617
 #: ./plugins/Shop/src/Controller/OrdersController.php:1706
 #: ./plugins/Shop/src/Controller/OrdersController.php:1719
-#: ./plugins/Shop/src/Controller/ShopsController.php:2256
-#: ./plugins/Shop/src/Controller/ShopsController.php:2332
-#: ./plugins/Shop/src/Controller/ShopsController.php:2393
-#: ./plugins/Shop/src/Controller/ShopsController.php:2507
-#: ./plugins/Shop/src/Controller/ShopsController.php:2555
+#: ./plugins/Shop/src/Controller/ShopsController.php:2266
+#: ./plugins/Shop/src/Controller/ShopsController.php:2342
+#: ./plugins/Shop/src/Controller/ShopsController.php:2403
+#: ./plugins/Shop/src/Controller/ShopsController.php:2520
+#: ./plugins/Shop/src/Controller/ShopsController.php:2568
 msgid "Invalid order"
 msgstr ""
 
 #: ./plugins/Shop/src/Controller/OrdersController.php:810
 #: ./plugins/Shop/src/Controller/OrdersController.php:1473
-#: ./plugins/Shop/src/Controller/ShopsController.php:2274
-#: ./plugins/Shop/src/Controller/ShopsController.php:2380
-#: ./plugins/Shop/src/Controller/ShopsController.php:2435
-#: ./plugins/Shop/src/Controller/ShopsController.php:2456
-#: ./plugins/Shop/src/Controller/ShopsController.php:2532
-#: ./plugins/Shop/src/Controller/ShopsController.php:2580
+#: ./plugins/Shop/src/Controller/ShopsController.php:2284
+#: ./plugins/Shop/src/Controller/ShopsController.php:2390
+#: ./plugins/Shop/src/Controller/ShopsController.php:2445
+#: ./plugins/Shop/src/Controller/ShopsController.php:2467
+#: ./plugins/Shop/src/Controller/ShopsController.php:2545
+#: ./plugins/Shop/src/Controller/ShopsController.php:2593
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:11
 msgid "Invalid order status"
 msgstr ""
 
@@ -2094,8 +2102,8 @@ msgid "Order storno undone"
 msgstr ""
 
 #: ./plugins/Shop/src/Controller/OrdersController.php:1602
-#: ./plugins/Shop/src/Controller/ShopsController.php:2448
-#: ./plugins/Shop/src/Controller/ShopsController.php:2492
+#: ./plugins/Shop/src/Controller/ShopsController.php:2459
+#: ./plugins/Shop/src/Controller/ShopsController.php:2505
 msgid "Order updated"
 msgstr ""
 
@@ -2127,80 +2135,104 @@ msgstr ""
 msgid "The settings could not be saved. Please, try again."
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:158
+#: ./plugins/Shop/src/Controller/ShopsController.php:168
 msgid "Unsubscribe successful"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:659
+#: ./plugins/Shop/src/Controller/ShopsController.php:669
 msgid "No tournaments defined yet"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1918
+#: ./plugins/Shop/src/Controller/ShopsController.php:1928
 msgid "{0} Mails have been sent"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1921
-#: ./plugins/Shop/src/Controller/ShopsController.php:2105
+#: ./plugins/Shop/src/Controller/ShopsController.php:1931
+#: ./plugins/Shop/src/Controller/ShopsController.php:2115
 msgid "Mail has been sent"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:1929
-#: ./plugins/Shop/src/Controller/ShopsController.php:2097
+#: ./plugins/Shop/src/Controller/ShopsController.php:1939
+#: ./plugins/Shop/src/Controller/ShopsController.php:2107
 #: ./plugins/Shop/src/Payment/DibsPayment.php:244
 #: ./plugins/Shop/src/Payment/PaypalExpressPayment.php:211
 msgid "Invalid order id given"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2054
+#: ./plugins/Shop/src/Controller/ShopsController.php:2064
 msgid "Send reminders to registrations older than {0}"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2086
+#: ./plugins/Shop/src/Controller/ShopsController.php:2096
 msgid "{0} reminders sent"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2174
-#: ./plugins/Shop/src/Controller/ShopsController.php:2182
+#: ./plugins/Shop/src/Controller/ShopsController.php:2184
+#: ./plugins/Shop/src/Controller/ShopsController.php:2192
 msgid "Invalid receipt id given"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2272
+#: ./plugins/Shop/src/Controller/ShopsController.php:2282
 msgid "Order set to \"Payment delayed\""
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2324
+#: ./plugins/Shop/src/Controller/ShopsController.php:2334
 msgid "{0} orders from waiting list set to pending"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2350
-#: ./plugins/Shop/src/Controller/ShopsController.php:2357
-#: ./plugins/Shop/src/Controller/ShopsController.php:2369
+#: ./plugins/Shop/src/Controller/ShopsController.php:2360
+#: ./plugins/Shop/src/Controller/ShopsController.php:2367
+#: ./plugins/Shop/src/Controller/ShopsController.php:2379
 msgid "Order reset to \"Pending\" and invoice sent"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2362
+#: ./plugins/Shop/src/Controller/ShopsController.php:2372
 msgid "Order reset to \"Pending\""
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2378
+#: ./plugins/Shop/src/Controller/ShopsController.php:2388
 msgid "Order set to \"Pending\" and invoice sent"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2450
-#: ./plugins/Shop/src/Controller/ShopsController.php:2543
-#: ./plugins/Shop/src/Controller/ShopsController.php:2591
+#: ./plugins/Shop/src/Controller/ShopsController.php:2461
+#: ./plugins/Shop/src/Controller/ShopsController.php:2556
+#: ./plugins/Shop/src/Controller/ShopsController.php:2604
 msgid "Could not save cart"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2541
+#: ./plugins/Shop/src/Controller/ShopsController.php:2554
 msgid "Order converted to invoice"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:2589
+#: ./plugins/Shop/src/Controller/ShopsController.php:2602
 msgid "Order converted to incomplete"
 msgstr ""
 
-#: ./plugins/Shop/src/Controller/ShopsController.php:3141
+#: ./plugins/Shop/src/Controller/ShopsController.php:3144
+msgid "Bank import is not configured"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3158
+msgid "Could not upload file"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3166
+msgid "Could not read bank statement: {0}"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3173
+msgid "The bank statement is not from the account of the shop"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3270
+msgid "Bank statement imported: {0} paid, {1} to check, {2} skipped"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3285
+msgid "No bank import result available"
+msgstr ""
+
+#: ./plugins/Shop/src/Controller/ShopsController.php:3326
 msgid "Unknown mime type {0}"
 msgstr ""
 
@@ -2376,7 +2408,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Articles/chart.php:159
 #: ./plugins/Shop/templates/Articles/edit.php:254
 #: ./plugins/Shop/templates/Articles/view.php:155
-#: ./plugins/Shop/templates/Orders/index.php:331
+#: ./plugins/Shop/templates/Orders/index.php:334
 msgid "List Articles"
 msgstr ""
 
@@ -2477,6 +2509,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Articles/add.php:88
 #: ./plugins/Shop/templates/Articles/edit.php:89
 #: ./plugins/Shop/templates/Articles/view.php:21
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:29
 msgid "Text"
 msgstr ""
 
@@ -2581,7 +2614,7 @@ msgid "New Article"
 msgstr ""
 
 #: ./plugins/Shop/templates/Articles/index.php:126
-#: ./plugins/Shop/templates/Orders/index.php:332
+#: ./plugins/Shop/templates/Orders/index.php:335
 msgid "Settings"
 msgstr ""
 
@@ -2696,6 +2729,7 @@ msgstr ""
 
 #: ./plugins/Shop/templates/Orders/edit_invoice.php:59
 #: ./plugins/Shop/templates/Orders/index.php:143
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:25
 #: ./plugins/Shop/templates/Shops/payment_received.php:48
 msgid "Amount"
 msgstr ""
@@ -2723,6 +2757,7 @@ msgid "Refund"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/edit_invoice.php:108
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:31
 #: ./plugins/Shop/templates/Shops/payment_received.php:89
 msgid "Outstanding"
 msgstr ""
@@ -2742,6 +2777,7 @@ msgstr ""
 #: ./plugins/Shop/templates/Orders/history.php:5
 #: ./plugins/Shop/templates/Orders/index.php:13
 #: ./plugins/Shop/templates/Orders/index.php:139
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:32
 #: ./plugins/Shop/templates/Shops/payment_received.php:95
 msgid "Status"
 msgstr ""
@@ -2874,6 +2910,12 @@ msgid "Are you sure you want to accept the waiting list?"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/index.php:330
+#: ./plugins/Shop/templates/Shops/bank_import.php:4
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:72
+msgid "Import Bank Statement"
+msgstr ""
+
+#: ./plugins/Shop/templates/Orders/index.php:333
 msgid "Export Players"
 msgstr ""
 
@@ -2971,6 +3013,7 @@ msgid "Add. Footer"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/settings.php:166
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:26
 msgid "Currency"
 msgstr ""
 
@@ -3019,6 +3062,7 @@ msgid "Account Holder"
 msgstr ""
 
 #: ./plugins/Shop/templates/Orders/settings.php:196
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:28
 msgid "IBAN"
 msgstr ""
 
@@ -3178,12 +3222,65 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: ./plugins/Shop/templates/Shops/import.php:4
-msgid "Import Orders"
+#: ./plugins/Shop/templates/Shops/bank_import.php:5
+msgid "Orders are set to paid if the invoice number is found and the amount matches exactly. All other bookings are only listed and must be checked manually."
 msgstr ""
 
+#: ./plugins/Shop/templates/Shops/bank_import.php:9
 #: ./plugins/Shop/templates/Shops/import.php:8
 msgid "File"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:5
+msgid "Batch booking, cannot be assigned"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:6
+msgid "No invoice number found"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:7
+msgid "More than one invoice number found"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:8
+msgid "Wrong currency"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:9
+msgid "Amount does not match"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:10
+msgid "Order is already paid"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:16
+msgid "Bank Statement Import"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:19
+msgid "{0} paid, {1} to check, {2} skipped"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:24
+msgid "Booking Date"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:33
+msgid "Result"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:34
+msgid "Reason"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/bank_import_result.php:71
+msgid "Download Result"
+msgstr ""
+
+#: ./plugins/Shop/templates/Shops/import.php:4
+msgid "Import Orders"
 msgstr ""
 
 #: ./plugins/Shop/templates/Shops/pay.php:37
